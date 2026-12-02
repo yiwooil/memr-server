@@ -84,6 +84,12 @@ public class ChartServlet extends HttpServlet {
 		}else if (mode.equals("17")){
 			// 간호기록지 저장
 			resultString = putNrChart(request);
+		}else if (mode.equals("18")){
+			// 간호정보조사지 조회
+			resultString = getNrAdmAss(request);
+		}else if (mode.equals("19")){
+			// 간호정보조사지 저장
+			resultString = putNrAdmAss(request);
 		}
 		
 		response.setContentType("text/html;charset=utf-8");
@@ -353,6 +359,38 @@ public class ChartServlet extends HttpServlet {
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			new LogWrite().errorWrite(getClass().getSimpleName(), "putNrChart", "Exception", e.getLocalizedMessage());
+			return ExceptionHelper.toJSONString(e);
+		}
+	}
+	
+	private String getNrAdmAss(HttpServletRequest request) {
+		String paraKeys[] = new String[] {"hospitalid","pid","bededt"};
+		MFGet instance = MFGetNrAdmAss.getInstance();
+		try {
+			return instance.getData(Utility.getParaMap(paraKeys, request));
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			new LogWrite().errorWrite(getClass().getSimpleName(), "getNrAdmAss", "Exception", e.getLocalizedMessage());
+			return ExceptionHelper.toJSONString(e);
+		}
+	}
+	
+	private String putNrAdmAss(HttpServletRequest request) {
+		String paraKeys[] = new String[] {
+				"hospitalid", "userid", "pid", "bededt",
+				"dx", "tel", "ad_path", "ad_method", "ad_ad_tpr", "height", "job", "religion",
+				"edu_l", "ad_obj", "ill_st", "mj_dx", "so_desc", "old_ill", "fhx", "med_st",
+				"c_food", "c_anti", "anti", "pregnancy", "ad_op_his", "respirator", "dong",
+				"paralysis", "deformaition", "sight", "hearing", "skin_st", "skin_color", "css",
+				"css_st", "css_comm", "css_emotion", "stool", "urin", "sleep", "algol", "smoking",
+				"evacuate", "bloodban", "svc_nm", "empid"
+		};
+		MFPut instance = MFPutNrAdmAss.getInstance();
+		try {
+			return instance.putData(Utility.getParaMap(paraKeys, request));
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			new LogWrite().errorWrite(getClass().getSimpleName(), "putNrAdmAss", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		}
 	}
