@@ -28,6 +28,9 @@ public class CommonCodeServlet extends HttpServlet {
 			resultString=getScanClassList(request);
 		} else if (mode.equals("4")) {
 			resultString=getStructedText(request);
+		} else if (mode.equals("5")) {
+			// 직원리스트
+			resultString=getEmpList(request);
 		}
 		response.setContentType("text/html;charset=utf-8");
 		PrintWriter out = response.getWriter();
@@ -97,4 +100,17 @@ public class CommonCodeServlet extends HttpServlet {
 			return ExceptionHelper.toJSONString(e);
 		}	
 	}
+	
+	private String getEmpList(HttpServletRequest request) {
+		String paraKeys[] = new String[] {"hospitalid"};
+		MFGet instance = MFGetEmpList.getInstance();
+		try {
+			return instance.getData(Utility.getParaMap(paraKeys, request));
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			new LogWrite().errorWrite(getClass().getSimpleName(), "getEmpList", "Exception", e.getLocalizedMessage());
+			return ExceptionHelper.toJSONString(e);
+		}	
+	}
+	
 }
