@@ -21,11 +21,11 @@ public class MFGetCertificatePreSavedListAll implements MFGet {
 		String hospitalId = (String)param.get("hospitalid");
 		String searchText = (String)param.get("searchtext");
 		String sortOrder  = (String)param.get("sortorder");
-		String dept       = (String)param.get("dept"); // 2026.02.20 WOOIL - Áø·á°ú
-		String pdrid      = (String)param.get("pdrid"); // 2026.02.20 WOOIL - ÀÇ»ç
+		String dept       = (String)param.get("dept"); // 2026.02.20 WOOIL - ì§„ë£Œê³¼
+		String pdrid      = (String)param.get("pdrid"); // 2026.02.20 WOOIL - ì˜ì‚¬
 		
 		if(searchText==null) searchText = "";
-		if(searchText.length()<2) searchText = ""; // ÃÖ¼ÒÇÑ µÎ ±ÛÀÚÀÌ»óÀÌ¾î¾ß ÇÔ.
+		if(searchText.length()<2) searchText = ""; // ìµœì†Œí•œ ë‘ ê¸€ìì´ìƒì´ì–´ì•¼ í•¨.
 		String searchPid = "";
 		if(!"".equalsIgnoreCase(searchText)){
 			searchPid = searchText;
@@ -44,18 +44,18 @@ public class MFGetCertificatePreSavedListAll implements MFGet {
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		
-		// 2024.06.21 WOOIL - ÀÔ¿øÈ¯ÀÚÀÎ °æ¿ì TA04¿¡¼­ DPTCD¿Í DRID(PDRID)¸¦ °¡Á®¿Ô¾ú´Âµ¥ ÀÌ¸¦ TG02T¿¡¼­ °¡Á®¿Àµµ·Ï ¼öÁ¤.
+		// 2024.06.21 WOOIL - ì…ì›í™˜ìì¸ ê²½ìš° TA04ì—ì„œ DPTCDì™€ DRID(PDRID)ë¥¼ ê°€ì ¸ì™”ì—ˆëŠ”ë° ì´ë¥¼ TG02Tì—ì„œ ê°€ì ¸ì˜¤ë„ë¡ ìˆ˜ì •.
 		SqlHelper sqlHelper;
 		try {
 			sqlHelper = new SqlHelper(hospitalId);
 			String sql = "";
 			sql += "select a01.pnm" + "\r\n";
 			sql += "     , a01.psex" + "\r\n";
-			sql += "     , isnull(g02t.dptcd,'') as dptcd" + "\r\n"; // 2024.06.21 WOOIL - Áø·á°ú
-			sql += "     , isnull(g02t.drid,'') as drid" + "\r\n"; // 2024.06.21 WOOIL - ÀÇ»ç
+			sql += "     , isnull(g02t.dptcd,'') as dptcd" + "\r\n"; // 2024.06.21 WOOIL - ì§„ë£Œê³¼
+			sql += "     , isnull(g02t.drid,'') as drid" + "\r\n"; // 2024.06.21 WOOIL - ì˜ì‚¬
 			sql += "     , g02t.exdt as bededt" + "\r\n";
 			sql += "     , g02t.pid" + "\r\n";
-			sql += "     , g02t.exdt as bedodt" + "\r\n"; // ¿Ü·¡´Â Áø·áÀÏ½Ã.. ÀÌ°÷¿¡¼­´Â ±¸ÇÒ ¼ö ¾ø´Ù.
+			sql += "     , g02t.exdt as bedodt" + "\r\n"; // ì™¸ë˜ëŠ” ì§„ë£Œì¼ì‹œ.. ì´ê³³ì—ì„œëŠ” êµ¬í•  ìˆ˜ ì—†ë‹¤.
 			sql += "     , convert(varchar,dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112))) as age" + "\r\n";
 			sql += "     , '' as ward" + "\r\n";
 			sql += "     , isnull((select a09.dptnm from ta09 a09 where a09.dptcd=g02t.dptcd),'') as dptnm" + "\r\n"; // 2024.06.21 WOOIL -
@@ -75,37 +75,37 @@ public class MFGetCertificatePreSavedListAll implements MFGet {
 			sql += "     , g02t.bdiv as pre_saved_bdiv" + "\r\n";
 			sql += "     , case when g02t.pid like 'T%' then 1 else 0 end as sort_col" + "\r\n";
 			//
-			sql += "     , '' as a04_dptcd" + "\r\n"; // 2024.06.21 WOOIL - Áø·á°ú(TA04) ¿Ü·¡´Â ¾øÀ½.
-			sql += "     , '' as a04_pdrid" + "\r\n"; // 2024.06.21 WOOIL - ÀÇ»ç(TA04) ¿Ü·¡´Â ¾øÀ½.
+			sql += "     , '' as a04_dptcd" + "\r\n"; // 2024.06.21 WOOIL - ì§„ë£Œê³¼(TA04) ì™¸ë˜ëŠ” ì—†ìŒ.
+			sql += "     , '' as a04_pdrid" + "\r\n"; // 2024.06.21 WOOIL - ì˜ì‚¬(TA04) ì™¸ë˜ëŠ” ì—†ìŒ.
 			sql += "     , '' as a04_qfycd" + "\r\n";
-			sql += "     , '' as a04_dptnm" + "\r\n"; // 2024.06.21 WOOIL - ¿Ü·¡´Â ¾øÀ½.
-			sql += "     , '' as a04_pdrnm" + "\r\n"; // 2024.06.21 WOOIL - ¿Ü·¡´Â ¾øÀ½.
+			sql += "     , '' as a04_dptnm" + "\r\n"; // 2024.06.21 WOOIL - ì™¸ë˜ëŠ” ì—†ìŒ.
+			sql += "     , '' as a04_pdrnm" + "\r\n"; // 2024.06.21 WOOIL - ì™¸ë˜ëŠ” ì—†ìŒ.
 			sql += "     , '' as a04_qfycdnm" + "\r\n";
 			sql += "  from tg02t g02t inner join ta01 a01 on a01.pid=g02t.pid " + "\r\n";
 			sql += " where isnull(g02t.delfg,'')=''" + "\r\n";
 			if(!"".equalsIgnoreCase(dept)){
-				sql += "   and g02t.dptcd='" + dept + "'" + "\r\n"; // Áø·á°ú
+				sql += "   and g02t.dptcd='" + dept + "'" + "\r\n"; // ì§„ë£Œê³¼
 			}
 			if(!"".equalsIgnoreCase(pdrid)){
-				sql += "   and g02t.drid='" + pdrid + "'" + "\r\n"; // ÀÇ»ç
+				sql += "   and g02t.drid='" + pdrid + "'" + "\r\n"; // ì˜ì‚¬
 			}
 			if(!"".equalsIgnoreCase(searchText)){
-				sql += "   and (g02t.pid = '" + searchPid + "'" + "\r\n"; // È¯ÀÚID·Î °Ë»ö
-				sql += "       or a01.pnm like '" + searchText + "%'" + "\r\n"; // È¯ÀÚ¸íÀ¸·Î °Ë»ö
-				sql += "       or g02t.exdt =  '" + searchText + "'" + "\r\n"; // ÀÏÀÚ·Î
+				sql += "   and (g02t.pid = '" + searchPid + "'" + "\r\n"; // í™˜ìIDë¡œ ê²€ìƒ‰
+				sql += "       or a01.pnm like '" + searchText + "%'" + "\r\n"; // í™˜ìëª…ìœ¼ë¡œ ê²€ìƒ‰
+				sql += "       or g02t.exdt =  '" + searchText + "'" + "\r\n"; // ì¼ìë¡œ
 				sql += "       )" + "\r\n";
 			}
 
 			if("1".equals(sortOrder)){
 				sql += " order by g02t.exdt desc";
-				sql += "        , case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - Å×½ºÆ®È¯ÀÚ°¡ ¸Ç µÚ·Î °¡µµ·Ï
+				sql += "        , case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - í…ŒìŠ¤íŠ¸í™˜ìê°€ ë§¨ ë’¤ë¡œ ê°€ë„ë¡
 				sql += "        , a01.pnm,g02t.pid,g02t.seq desc";
 			} else if("2".equals(sortOrder)){
 				sql += " order by g02t.rptnm2";
-				sql += "        , case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - Å×½ºÆ®È¯ÀÚ°¡ ¸Ç µÚ·Î °¡µµ·Ï
+				sql += "        , case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - í…ŒìŠ¤íŠ¸í™˜ìê°€ ë§¨ ë’¤ë¡œ ê°€ë„ë¡
 				sql += "        , a01.pnm,g02t.pid,g02t.seq desc";
 			} else { 
-				sql += " order by case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - Å×½ºÆ®È¯ÀÚ°¡ ¸Ç µÚ·Î °¡µµ·Ï
+				sql += " order by case when g02t.pid like 'T%' then 1 else 0 end" + "\r\n"; // 2023.03.29 WOOIL - í…ŒìŠ¤íŠ¸í™˜ìê°€ ë§¨ ë’¤ë¡œ ê°€ë„ë¡
 				sql += "        , a01.pnm,g02t.pid,g02t.exdt desc,g02t.seq desc";
 			}
 			String rsString = sqlHelper.executeQuery(sql,para,null);
@@ -123,10 +123,10 @@ public class MFGetCertificatePreSavedListAll implements MFGet {
 				String exdt = rs.getString(i, "exdt");
 				
 				if ("O".equalsIgnoreCase(bdiv)) {
-					rs.putValue(i, "ward", "¿Ü·¡");
+					rs.putValue(i, "ward", "ì™¸ë˜");
 				} else if ("I".equalsIgnoreCase(bdiv)) {
-					rs.putValue(i, "ward", "º´µ¿");
-					// ÀÔ¿ø È¯ÀÚ¸é TA04¸¦ ÀĞ¾î¼­ Ãß°¡ Á¤º¸¸¦ ¾ò´Â´Ù.
+					rs.putValue(i, "ward", "ë³‘ë™");
+					// ì…ì› í™˜ìë©´ TA04ë¥¼ ì½ì–´ì„œ ì¶”ê°€ ì •ë³´ë¥¼ ì–»ëŠ”ë‹¤.
 					
 					String sqlA04 = "";
 					sqlA04 += "select a04.bededt" + "\r\n";

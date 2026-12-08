@@ -50,10 +50,10 @@ public class MFGetCertificateGroupList implements MFGet {
 			int cnt = rsGroup.getRecordCount();
 			for(int idx=0;idx<cnt;idx++){
 				String ccfGroup = rsGroup.getString(idx, "ccf_group");
-				if("".equalsIgnoreCase(ccfGroup)) ccfGroup = "±âÅ¸"; // ºó°ªÀº ±âº» "±âÅ¸"
-				String[] aGroup = ccfGroup.split(";"); // ¿©·¯ ±×·ì¿¡ Æ÷ÇÔµÉ ¼ö ÀÖ´Ù(³»°ú;¿Ü°ú)
+				if("".equalsIgnoreCase(ccfGroup)) ccfGroup = "ê¸°íƒ€"; // ë¹ˆê°’ì€ ê¸°ë³¸ "ê¸°íƒ€"
+				String[] aGroup = ccfGroup.split(";"); // ì—¬ëŸ¬ ê·¸ë£¹ì— í¬í•¨ë  ìˆ˜ ìžˆë‹¤(ë‚´ê³¼;ì™¸ê³¼)
 				for(int i=0;i<aGroup.length;i++){
-					if("±âÅ¸".equalsIgnoreCase(aGroup[i])){
+					if("ê¸°íƒ€".equalsIgnoreCase(aGroup[i])){
 						etc_yn=true;
 					}else if(mapGroup.containsKey(aGroup[i])==false){
 						//rowCount++;
@@ -72,20 +72,20 @@ public class MFGetCertificateGroupList implements MFGet {
 				rowData.add(columns);						
 			}
 			
-			// 2024.08.01 WOOIL - ±âÅ¸¸¦ ¸Ç µÚ·Î ¿À°Ô ¸¸µç´Ù.
+			// 2024.08.01 WOOIL - ê¸°íƒ€ë¥¼ ë§¨ ë’¤ë¡œ ì˜¤ê²Œ ë§Œë“ ë‹¤.
 			if(etc_yn==true){
 				rowCount++;
 				columns = new JSONObject();	
-				columns.put("ccf_group", "±âÅ¸");
+				columns.put("ccf_group", "ê¸°íƒ€");
 				rowData.add(columns);						
 			}
 			
-			// ¸®ÅÏ°ª°ú ¸Þ½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹ÝÈ¯ÀÚ·á
+			// ë°˜í™˜ìžë£Œ
 			result.add(status);
 			result.add(rowData);
 			

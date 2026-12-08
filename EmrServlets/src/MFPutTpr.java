@@ -37,7 +37,7 @@ public class MFPutTpr implements MFPut {
 		try {
 			int idx=0;
 			if(isTpr(hospitalId,pid,bededt,chkdate,chktime)==true){
-				// ¾÷µ¥ÀÌÆ®
+				// ì—…ë°ì´íŠ¸
 				sqlHelper = new SqlHelper(hospitalId);
 				boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 				String sql="";
@@ -67,12 +67,12 @@ public class MFPutTpr implements MFPut {
 					para.put(++idx, chkdate);
 					para.put(++idx, chktime);
 				}
-				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - UPDATE ½ÃÀÛ(" + sql + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - UPDATE ì‹œì‘(" + sql + ")");
 				String updResult=sqlHelper.executeUpdate(sql,para);
-				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - UPDATE Á¾·á(" + updResult + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - UPDATE ì¢…ë£Œ(" + updResult + ")");
 			}
 			else {
-				// »õ·Î »ğÀÔ
+				// ìƒˆë¡œ ì‚½ì…
 				sqlHelper = new SqlHelper(hospitalId);
 				boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 				String sql="";
@@ -102,9 +102,9 @@ public class MFPutTpr implements MFPut {
 					para.put(++idx, rr);
 					para.put(++idx, userid);
 				}
-				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - INSERT ½ÃÀÛ(" + sql + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - INSERT ì‹œì‘(" + sql + ")");
 				String insResult=sqlHelper.executeUpdate(sql,para);
-				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - INSERT Á¾·á(" + insResult + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFPutTpr - INSERT ì¢…ë£Œ(" + insResult + ")");
 				
 			}
 		}

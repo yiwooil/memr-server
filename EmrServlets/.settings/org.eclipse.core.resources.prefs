@@ -1,5 +1,5 @@
 eclipse.preferences.version=1
-encoding//src=MS949
+encoding//src=UTF-8
 encoding//src/BCGetHospitalList.java=UTF-8
 encoding//src/MFGetCcfItemList.java=UTF-8
 encoding//src/MFGetCcfValues.java=UTF-8

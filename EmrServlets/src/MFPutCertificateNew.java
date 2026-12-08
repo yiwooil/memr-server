@@ -24,10 +24,10 @@ public class MFPutCertificateNew implements MFPut {
 		String ccfGroup = (String)param.get("ccf_group");
 		String emrScanClass = (String)param.get("emr_scan_class");
 		
-		if("".equalsIgnoreCase(ccfGroup)) ccfGroup = "±âÅ¸";
+		if("".equalsIgnoreCase(ccfGroup)) ccfGroup = "ê¸°íƒ€";
 		
 		boolean isNew=false;
-		if("".equalsIgnoreCase(ccfId)) isNew=true; // ccfid°¡ ¾øÀ¸¸é ½Å±ÔÀúÀå¸ðµåÀÓ.
+		if("".equalsIgnoreCase(ccfId)) isNew=true; // ccfidê°€ ì—†ìœ¼ë©´ ì‹ ê·œì €ìž¥ëª¨ë“œìž„.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		
@@ -38,7 +38,7 @@ public class MFPutCertificateNew implements MFPut {
 			boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 			int maxIdx=0;
 			if(isNew==true){
-				// ccfid¸¦ ±¸ÇÑ´Ù.
+				// ccfidë¥¼ êµ¬í•œë‹¤.
 				int maxMst3cd=0;
 				String sql = "";
 				if(interfaceTableYn){
@@ -60,19 +60,19 @@ public class MFPutCertificateNew implements MFPut {
 					maxMst3cd = rs.getInt(0, "max_mst3cd");
 				}
 				ccfId = Integer.toString(maxMst3cd+1);
-				// ¸¶Áö¸· Ãâ·Â¼ø¼­¸¦ ±¸ÇÑ´Ù.
+				// ë§ˆì§€ë§‰ ì¶œë ¥ìˆœì„œë¥¼ êµ¬í•œë‹¤.
 				if(interfaceTableYn){
 					sql =
 						"select isnull(max(convert(numeric,disp_order)),0) as max_idx" +
 					    "  from consent_form_mast" +
-						" where case when isnull(ccf_group,'')='' then '±âÅ¸' else ccf_group end = ?";
+						" where case when isnull(ccf_group,'')='' then 'ê¸°íƒ€' else ccf_group end = ?";
 				}else{
 					sql =
 						"select isnull(max(convert(numeric,fld1cd)),0) as max_idx" +
 					    "  from ta88" +
 						" where mst1cd='EMR'" +
 					    "   and mst2cd='FORM'" +
-						"   and case when isnull(fld2cd,'')='' then '±âÅ¸' else fld2cd end = ?";
+						"   and case when isnull(fld2cd,'')='' then 'ê¸°íƒ€' else fld2cd end = ?";
 				}
 				para.put(1, ccfGroup);
 				rsString = sqlHelper.executeQuery(sql, para,null);
@@ -85,7 +85,7 @@ public class MFPutCertificateNew implements MFPut {
 					maxIdx = rs.getInt(0, "max_idx");
 				}
 			}
-			// ÀúÀå
+			// ì €ìž¥
 			String exeString = "";
 			if(isNew==true){
 				String sql = "";

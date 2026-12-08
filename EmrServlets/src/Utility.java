@@ -34,7 +34,7 @@ import org.apache.tika.sax.WriteOutContentHandler;
 public class Utility {
 	/***
 	 * 
-	 * @return ÇöÀçÀÏÀÚ¸¦ yyyyMMdd Çü½ÄÀ¸·Î ¹İÈ¯ÇÑ´Ù.
+	 * @return í˜„ì¬ì¼ìë¥¼ yyyyMMdd í˜•ì‹ìœ¼ë¡œ ë°˜í™˜í•œë‹¤.
 	 */
 	public static String getCurrentDate() {
 		java.util.Date d = new java.util.Date();
@@ -45,7 +45,7 @@ public class Utility {
 	
 	/***
 	 * 
-	 * @return ÇöÀçÀÏÀÚ½Ã°£À» yyyy-MM-dd HH:mm:ss Çü½ÄÀ¸·Î ¹İÈ¯ÇÑ´Ù.
+	 * @return í˜„ì¬ì¼ìì‹œê°„ì„ yyyy-MM-dd HH:mm:ss í˜•ì‹ìœ¼ë¡œ ë°˜í™˜í•œë‹¤.
 	 */
 	public static String getCurrentDateTime() {
 		java.util.Date d = new java.util.Date();
@@ -56,8 +56,8 @@ public class Utility {
 	
 	/***
 	 * 
-	 * @param v ÀÏÀÚ·Î yyyyMMddÇü½ÄÀÓ.
-	 * @return ÀÏÀÚ¸¦ yyyy.MM.dd Çü½ÄÀ¸·Î ¹İÈ¯ÇÑ´Ù.
+	 * @param v ì¼ìë¡œ yyyyMMddí˜•ì‹ì„.
+	 * @return ì¼ìë¥¼ yyyy.MM.dd í˜•ì‹ìœ¼ë¡œ ë°˜í™˜í•œë‹¤.
 	 */
 	public static String getFormattedDate(String v) {
 		if(v==null) return "";
@@ -73,7 +73,7 @@ public class Utility {
 		return v.substring(0, 4)+"-"+v.substring(4, 6)+"-"+v.substring(6, 8);
 	}
 	
-	// ÀÏÀÚ·Î MM.dd.yyyy·Î ¹İÈ¯
+	// ì¼ìë¡œ MM.dd.yyyyë¡œ ë°˜í™˜
 	public static String getFormattedDate_mdy(String v) {
 		if(v==null) return "";
 		if(v.equals("")) return "";
@@ -81,7 +81,7 @@ public class Utility {
 		return v.substring(4, 6)+"."+v.substring(6, 8)+"."+v.substring(0, 4);
 	}
 	
-	// ÀÏÀÚ·Î dd.MM.yyyy·Î ¹İÈ¯
+	// ì¼ìë¡œ dd.MM.yyyyë¡œ ë°˜í™˜
 	public static String getFormattedDate_dmy(String v) {
 		if(v==null) return "";
 		if(v.equals("")) return "";
@@ -89,7 +89,7 @@ public class Utility {
 		return v.substring(6, 8)+"."+v.substring(4, 6)+"."+v.substring(0, 4);
 	}
 
-	// ¼ıÀÚ¿ùÀ» ¿µ¹®À¸·Î º¯°æ
+	// ìˆ«ìì›”ì„ ì˜ë¬¸ìœ¼ë¡œ ë³€ê²½
 	public static String getMmEng(String v) {
 		if("01".equals(v)) return "Jan.";
 		if("02".equals(v)) return "Feb.";
@@ -137,7 +137,7 @@ public class Utility {
 	
 	/***
 	 * 
-	 * @return basecamp database connection stringÀ» ¹İÈ¯ÇÑ´Ù.
+	 * @return basecamp database connection stringì„ ë°˜í™˜í•œë‹¤.
 	 */
 	public static String getBasecampDbConnectionUrl() {
 		String ret = "jdbc:sqlserver://localhost:1433;databaseName=Basecamp;user=sa;password=mms;"; 
@@ -173,7 +173,7 @@ public class Utility {
 	}
 	
 	/***
-	 * json À» ºĞ¼®ÇÏ¿© html Å×ÀÌºí ÇüÅÂ·Î ¹İÈ¯ÇÑ´Ù.
+	 * json ì„ ë¶„ì„í•˜ì—¬ html í…Œì´ë¸” í˜•íƒœë¡œ ë°˜í™˜í•œë‹¤.
 	 * @param jsonString
 	 * @return
 	 */
@@ -188,7 +188,7 @@ public class Utility {
 				JSONArray control = main.getJSONArray(i);
 				int controlCount=control.length();
 				if(controlCount<1) continue;
-				// field¸íÀ» ±¸ÇÑ´Ù
+				// fieldëª…ì„ êµ¬í•œë‹¤
 				returnString+="<tr>";
 				returnString+="<th>[key]</th>";
 				Iterator keys = control.getJSONObject(0).keys();
@@ -197,7 +197,7 @@ public class Utility {
 					returnString+="<th>"+key+"</th>";
 				}
 				returnString+="</tr>";
-				// °ªÀ» ±¸ÇÑ´Ù.
+				// ê°’ì„ êµ¬í•œë‹¤.
 				for(int j=0;j<controlCount;j++){
 					returnString+="<tr>";
 					returnString+="<td>"+j+"</td>";
@@ -206,9 +206,9 @@ public class Utility {
 						String key=(String)keys.next();
 						String val=control.getJSONObject(j).getString(key);
 						if(control.getJSONObject(j).isNull(key)){
-							returnString+="<td><i>null</i></td>"; // null ÀÌ¸é ÀÌÅÅ¸¯Ã¼
+							returnString+="<td><i>null</i></td>"; // null ì´ë©´ ì´íƒ¤ë¦­ì²´
 						}else{
-							if("".equals(val.trim())) val="&nbsp;"; // °ø¹éµµ º¸ÀÌ°Ô
+							if("".equals(val.trim())) val="&nbsp;"; // ê³µë°±ë„ ë³´ì´ê²Œ
 							returnString+="<td>"+val+"</td>";
 						}
 					}
@@ -280,7 +280,7 @@ public class Utility {
 	}
 	
 	public static String getXmlValue(String xmlFileName, String element, String node) throws ParserConfigurationException, SAXException, IOException{
-		// xml ÆÄÀÏÀ¸ ±âº»±¸¼º
+		// xml íŒŒì¼ìœ¼ ê¸°ë³¸êµ¬ì„±
 		// <?xml veersion="1.0" encoding="utf-8" ?>
 		// <config>
 		//     <hospital>
@@ -299,27 +299,27 @@ public class Utility {
 		Document doc = db.parse(file);
 		doc.getDocumentElement().normalize();
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìˆìŒ.
 		
-		// hospital ¿¤¸®¸ÕÆ® ¸®½ºÆ®
+		// hospital ì—˜ë¦¬ë¨¼íŠ¸ ë¦¬ìŠ¤íŠ¸
 		NodeList hosList = doc.getElementsByTagName(element); //"hospital");
 		Node hosNode = hosList.item(0);
 		
-		// hospital ¿¤¸®¸ÕÆ®
+		// hospital ì—˜ë¦¬ë¨¼íŠ¸
 		Element hosElement = (Element)hosNode;
 		
-		// id ÅÂ±×
+		// id íƒœê·¸
 		NodeList idList = hosElement.getElementsByTagName(node); //"id");
 		Element idElement = (Element)idList.item(0);
 		Node id = idElement.getFirstChild();
 		
-		// id °ª
+		// id ê°’
 		String idValue = id.getNodeValue();
 		return idValue;
 	}
 	
 	public static List<String> getXmlValueList(String xmlFileName, String element, String node) throws ParserConfigurationException, SAXException, IOException{
-		// xml ÆÄÀÏÀ¸ ±âº»±¸¼º
+		// xml íŒŒì¼ìœ¼ ê¸°ë³¸êµ¬ì„±
 		// <?xml veersion="1.0" encoding="utf-8" ?>
 		// <config>
 		//     <hospital>
@@ -343,23 +343,23 @@ public class Utility {
 		Document doc = db.parse(file);
 		doc.getDocumentElement().normalize();
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìˆìŒ.
 		
-		// hospital ¿¤¸®¸ÕÆ® ¸®½ºÆ®
+		// hospital ì—˜ë¦¬ë¨¼íŠ¸ ë¦¬ìŠ¤íŠ¸
 		NodeList hosList = doc.getElementsByTagName(element); //"hospital");
 		
 		for(int i=0 ; i<hosList.getLength();i++){
 			Node hosNode = hosList.item(i);
 			
-			// hospital ¿¤¸®¸ÕÆ®
+			// hospital ì—˜ë¦¬ë¨¼íŠ¸
 			Element hosElement = (Element)hosNode;
 			
-			// id ÅÂ±×
+			// id íƒœê·¸
 			NodeList idList = hosElement.getElementsByTagName(node); //"id");
 			Element idElement = (Element)idList.item(0);
 			Node id = idElement.getFirstChild();
 			
-			// id °ª
+			// id ê°’
 			String idValue = id.getNodeValue();
 			retList.add(idValue);
 		}
@@ -367,17 +367,17 @@ public class Utility {
 	}
 	
 	public static int getAgeYear(String birthDate, int errorValue) {
-		// ÀÏÀÚÀÎÁö Ã¼Å©
+		// ì¼ìì¸ì§€ ì²´í¬
 		if(birthDate.length()!=8) return errorValue;
-		String today="";//¿À´Ã ³¯Â¥
-		int ageYear=0;//¸¸ ³ªÀÌ
+		String today="";//ì˜¤ëŠ˜ ë‚ ì§œ
+		int ageYear=0;//ë§Œ ë‚˜ì´
 		SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
-		today=formatter.format(new Date()); // ½Ã½ºÅÛ ³¯Â¥
-		// ÇöÀçÀÏÀÚ
+		today=formatter.format(new Date()); // ì‹œìŠ¤í…œ ë‚ ì§œ
+		// í˜„ì¬ì¼ì
 		int todayYear = Integer.parseInt(today.substring(0,4));
 		int todayMonth = Integer.parseInt(today.substring(4,6));
 		int todayDay = Integer.parseInt(today.substring(6,8));
-		// »ı³â¿ùÀÏ
+		// ìƒë…„ì›”ì¼
 		int birthYear = 0;
 		int birthMonth = 0;
 		int birthDay = 0;
@@ -386,17 +386,17 @@ public class Utility {
 			birthMonth = Integer.parseInt(birthDate.substring(4,6));
 			birthDay = Integer.parseInt(birthDate.substring(6,8));
 		}catch(NumberFormatException e){
-			// ¼ıÀÚ·Î º¯È¯ ¿À·ù. ÀÏÀÚÇü½ÄÀÌ ¾Æ´Ï´Ù.
+			// ìˆ«ìë¡œ ë³€í™˜ ì˜¤ë¥˜. ì¼ìí˜•ì‹ì´ ì•„ë‹ˆë‹¤.
 			return errorValue;
 		}
 		
 		ageYear = todayYear - birthYear;
 		
-		if(todayMonth<birthMonth){ // »ı³â¿ùÀÏ "¿ù" ÀÌ Áö³µ´ÂÁö Ã¼Å©
+		if(todayMonth<birthMonth){ // ìƒë…„ì›”ì¼ "ì›”" ì´ ì§€ë‚¬ëŠ”ì§€ ì²´í¬
 			ageYear--;
-		}else if(todayMonth==birthMonth){ // »ı³â¿ùÀÏ "ÀÏ"ÀÌ Áö³µ´ÂÁö Ã¼Å©
+		}else if(todayMonth==birthMonth){ // ìƒë…„ì›”ì¼ "ì¼"ì´ ì§€ë‚¬ëŠ”ì§€ ì²´í¬
 			if(todayDay<birthDay){
-				ageYear--; // »ıÀÏÀÌ ¾ÈÁö³µÀ¸¸é (¸¸³ªÀÌ -1)
+				ageYear--; // ìƒì¼ì´ ì•ˆì§€ë‚¬ìœ¼ë©´ (ë§Œë‚˜ì´ -1)
 			}
 		}
 		

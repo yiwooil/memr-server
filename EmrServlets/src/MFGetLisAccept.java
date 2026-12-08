@@ -7,7 +7,7 @@ public class MFGetLisAccept implements MFGet {
 	private MFGetLisAccept(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetLisAccept getInstance(){
 		if(mInstance==null){
@@ -54,16 +54,16 @@ public class MFGetLisAccept implements MFGet {
 		if(sqlMap.containsKey(key)==false){
 			String sql = 
 				"select orddt,deptcd,ward,room,ordnm,alltestnm,spcnm,stscd,rcvdt,rcvtm,vfydt,vfytm,rtrim(spcno) as spcno" +
-			    "     , case stscd when '0' then 'Ã³¹æ'" +
-			    "                  when '1' then 'Ã¤Ç÷/Ã¤Ãë'" + 
-			    "                  when '2' then 'Á¢¼ö'" + 
-			    "                  when '3' then '°Ë»ç'" + 
-			    "                  when '4' then 'ÀÔ·ÂÁß'" + 
-			    "                  when '5' then 'Áß°£°á°ú'" + 
-			    "                  when '6' then 'ºÎºĞ°á°ú'" + 
-			    "                  when '7' then '°á°ú'" + 
-			    "                  when '8' then '¼öÁ¤'" + 
-			    "                  when '9' then 'Ãâ·Â'" + 
+			    "     , case stscd when '0' then 'ì²˜ë°©'" +
+			    "                  when '1' then 'ì±„í˜ˆ/ì±„ì·¨'" + 
+			    "                  when '2' then 'ì ‘ìˆ˜'" + 
+			    "                  when '3' then 'ê²€ì‚¬'" + 
+			    "                  when '4' then 'ì…ë ¥ì¤‘'" + 
+			    "                  when '5' then 'ì¤‘ê°„ê²°ê³¼'" + 
+			    "                  when '6' then 'ë¶€ë¶„ê²°ê³¼'" + 
+			    "                  when '7' then 'ê²°ê³¼'" + 
+			    "                  when '8' then 'ìˆ˜ì •'" + 
+			    "                  when '9' then 'ì¶œë ¥'" + 
 			    "       end as stsnm" +
 				"  from tc201" +
 			    " where ptid=?" +

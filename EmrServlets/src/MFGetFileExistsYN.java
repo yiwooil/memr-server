@@ -6,7 +6,7 @@ public class MFGetFileExistsYN implements MFGet {
 	private MFGetFileExistsYN(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetFileExistsYN getInstance(){
 		if(mInstance==null){
@@ -28,11 +28,11 @@ public class MFGetFileExistsYN implements MFGet {
 		
 		try{
 			SqlHelper sqlHelper = new SqlHelper(hospitalId);
-			String scanUrl = sqlHelper.getScanUrl(); // µ¿ÀÇ¼­ÀÌ¹ÌÁö Æú´õ
-			String preSaveUrl = sqlHelper.getPreSaveUrl(); // ÀÓ½ÃÀúÀå µ¿ÀÇ¼­ ÀÌ¹ÌÁö Æú´õ
-			String mp4Url = sqlHelper.getMP4Url(); // ³ìÀ½ÆÄÀÏ Æú´õ
-			String picUrl = sqlHelper.getPicUrl(); // »çÁøÆÄÀÏ Æú´õ
-			String homeUrl = sqlHelper.getHomeUrl(); // È¨... 
+			String scanUrl = sqlHelper.getScanUrl(); // ë™ì˜ì„œì´ë¯¸ì§€ í´ë”
+			String preSaveUrl = sqlHelper.getPreSaveUrl(); // ì„ì‹œì €ì¥ ë™ì˜ì„œ ì´ë¯¸ì§€ í´ë”
+			String mp4Url = sqlHelper.getMP4Url(); // ë…¹ìŒíŒŒì¼ í´ë”
+			String picUrl = sqlHelper.getPicUrl(); // ì‚¬ì§„íŒŒì¼ í´ë”
+			String homeUrl = sqlHelper.getHomeUrl(); // í™ˆ... 
 			String folder = scanUrl;
 			if("ccf".equalsIgnoreCase(fileType)){
 				folder = homeUrl + "/Form";

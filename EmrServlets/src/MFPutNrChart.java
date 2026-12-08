@@ -60,9 +60,9 @@ public class MFPutNrChart implements MFPut {
 			}
 			
 			if ("2".equalsIgnoreCase(bdiv)) {
-				// ÀÔ¿ø
+				// ì…ì›
 				if ("U".equalsIgnoreCase(iu_div)) {
-					// ¼öÁ¤
+					// ìˆ˜ì •
 					sql = "";
 					sql += "update tv92" + "\n";
 					sql += "   set result=?" + "\n";
@@ -84,7 +84,7 @@ public class MFPutNrChart implements MFPut {
 					insString = sqlHelper.executeUpdate(sql, para);
 					
 				} else {
-					// seq¹øÈ£¸¦ »õ·Î ±¸ÇÑ´Ù.
+					// seqë²ˆí˜¸ë¥¼ ìƒˆë¡œ êµ¬í•œë‹¤.
 					sql = "";
 					sql += "select isnull(max(seq),0) max_seq" + "\n";
 					sql += "  from tv92" + "\n";
@@ -99,7 +99,7 @@ public class MFPutNrChart implements MFPut {
 					}
 					if ("".equalsIgnoreCase(seq)) seq = "1";
 					
-					// ½Å±Ô
+					// ì‹ ê·œ
 					sql = "";
 					sql += "insert into tv92(pid,bededt,seq,wdate,wtime,pnm,psex,pdrid,pnures,result,sysdt,systm,bdiv)" + "\n";
 					sql += "values(?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -122,8 +122,8 @@ public class MFPutNrChart implements MFPut {
 				}
 				
 			} else {
-				// ¿Ü·¡
-				// seq¹øÈ£¸¦ »õ·Î ±¸ÇÑ´Ù.
+				// ì™¸ë˜
+				// seqë²ˆí˜¸ë¥¼ ìƒˆë¡œ êµ¬í•œë‹¤.
 				String newSeq = "";
 				sql = "";
 				sql += "select isnull(max(seq),0) max_seq" + "\n";
@@ -143,7 +143,7 @@ public class MFPutNrChart implements MFPut {
 					List<String> sqlList = new ArrayList<String>();
 					List<HashMap<Integer, Object>> paraList = new ArrayList<HashMap<Integer, Object>>(); 
 					
-					// ¼öÁ¤ = ÀÌÀü³»¿ª Ãë¼Ò + ½Å±Ô
+					// ìˆ˜ì • = ì´ì „ë‚´ì—­ ì·¨ì†Œ + ì‹ ê·œ
 					sql = "";
 					sql += "update te93" + "\n";
 					sql += "   set updid=?" + "\n";
@@ -191,7 +191,7 @@ public class MFPutNrChart implements MFPut {
 					
 				} else { 
 				
-					// ½Å±Ô.
+					// ì‹ ê·œ.
 					sql = "";
 					sql += "insert into te93(pid,exdt,seq,wdate,wtime,pnm,psex,pdrid,empid,result,sysdt,systm)" + "\n";
 					sql += "values(?,?,?,?,?,?,?,?,?,?,?,?)";

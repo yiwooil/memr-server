@@ -33,7 +33,7 @@ public class MFGetOpHx implements MFGet {
 		    sql += "select top 10 u01.opdt rsvopdt,u01.rsvop,u01.dacd rsvdacd";
 		    sql += "     , (select a09.dptnm from ta09 a09 where a09.dptcd=u01.dptcd) as rsvopdptnm";
 		    sql += "     , (select a07.drnm from ta07 a07 where a07.drid=u01.drid) as rsvopdrnm";
-		    sql += "     , substring(opdt,1,4)+'≥‚'+substring(opdt,5,2)+'ø˘'+substring(opdt,7,2)+'¿œ' as rsvopdt_ymd";
+		    sql += "     , substring(opdt,1,4)+'ÎÖÑ'+substring(opdt,5,2)+'Ïõî'+substring(opdt,7,2)+'Ïùº' as rsvopdt_ymd";
 		    sql += "     , u01.opdt, u01.dptcd, u01.opseq, u01.seq";
 		    sql += "  from tu01 u01";
 		    sql += " where u01.pid=?";

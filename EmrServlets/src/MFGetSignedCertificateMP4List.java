@@ -13,7 +13,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 	private MFGetSignedCertificateMP4List(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetSignedCertificateMP4List getInstance(){
 		if(mInstance==null){
@@ -52,7 +52,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 			
 			if(interfaceTableYn){
 				sql =
-					"select '³ìÀ½ÆÄÀÏ' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
+					"select 'ë…¹ìŒíŒŒì¼' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
 					"  from signed_consent_form_hist g02 " +
 					" where g02.pat_id=?" +
 					"   and g02.scan_date=?" +
@@ -60,7 +60,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 					"   and g02.scan_class='ZZ01'";
 			}else{
 				sql =
-					"select '³ìÀ½ÆÄÀÏ' title, path,exdt,seq,bfexdt,bfseq " +
+					"select 'ë…¹ìŒíŒŒì¼' title, path,exdt,seq,bfexdt,bfseq " +
 					"  from tg02 g02 " +
 					" where g02.pid=?" +
 					"   and g02.exdt=?" +
@@ -119,7 +119,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 					boolean isFile = sqlHelper.isFile("mp4", mp4Path);
 					//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "mp4Path = " + mp4Path + ", " + isFile);
 					if(!isFile) break;
-					// ³ìÀ½ ÆÄÀÏÀÌ ÀÖ´Â °æ¿ì¸¸...
+					// ë…¹ìŒ íŒŒì¼ì´ ìˆëŠ” ê²½ìš°ë§Œ...
 					rowCount++;
 					columns = new JSONObject();
 					for(int i=0;i<rs.getMetaData().getColumnCount();i++) {
@@ -134,7 +134,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 			rs.close();
 			pstmt.close();
 			
-			// ÀÓ½ÃÀúÀåµÈ ³»¿ªÀÌ ÀÖ´ÂÁö Ã£¾Æº»´Ù.
+			// ì„ì‹œì €ì¥ëœ ë‚´ì—­ì´ ìˆëŠ”ì§€ ì°¾ì•„ë³¸ë‹¤.
 			String orgExdt="";
 			String orgSeq="";
 			while(true){
@@ -142,7 +142,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 				if("".equalsIgnoreCase(bfSeq)) break;
 				if(interfaceTableYn){
 					sql =
-						"select 'ÀÓ½Ã³ìÀ½' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
+						"select 'ì„ì‹œë…¹ìŒ' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
 						"  from presaved_consent_form_hist g02 " +
 						" where g02.pat_id=?" +
 						"   and g02.scan_date=?" +
@@ -150,7 +150,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 						"   and g02.scan_class='ZZ01'";
 				}else{
 					sql =
-						"select 'ÀÓ½Ã³ìÀ½' title, path,exdt,seq,bfexdt,bfseq " +
+						"select 'ì„ì‹œë…¹ìŒ' title, path,exdt,seq,bfexdt,bfseq " +
 						"  from tg02t g02 " +
 						" where g02.pid=?" +
 						"   and g02.exdt=?" +
@@ -168,7 +168,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 					bfSeq="";					
 				}else{
 					//mp4Path=rs.getString("mp4_path");
-					// ³ìÀ½³»¿ëÀ» Ã£´Â´Ù.
+					// ë…¹ìŒë‚´ìš©ì„ ì°¾ëŠ”ë‹¤.
 					int idx=0;
 					if(interfaceTableYn){
 						sql2 = "select file_path mp4_path from presaved_consent_form_mp4_hist where pat_id=? and scan_date=? and scan_seq=? and scan_class='ZZ01' order by mp4_seq";
@@ -200,7 +200,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 					bfSeq=rs.getString("bfseq");
 					orgExdt=rs.getString("exdt");
 					orgSeq=rs.getString("seq");
-					// ÀÚ·á°¡ Àß¸ø¹ß»ıÇÏ´Â °æ¿ì°¡ ÀÖÀ½.
+					// ìë£Œê°€ ì˜ëª»ë°œìƒí•˜ëŠ” ê²½ìš°ê°€ ìˆìŒ.
 					if(bfExdt.equalsIgnoreCase(orgExdt) && bfSeq.equalsIgnoreCase(orgSeq)){
 						bfExdt="";
 						bfSeq="";
@@ -212,7 +212,7 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 						boolean isFile = sqlHelper.isFile("mp4", mp4Path);
 						//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "mp4Path = " + mp4Path + ", " + isFile);
 						if(!isFile) break;
-						// ³ìÀ½ ÆÄÀÏÀÌ ÀÖ´Â °æ¿ì¸¸...
+						// ë…¹ìŒ íŒŒì¼ì´ ìˆëŠ” ê²½ìš°ë§Œ...
 						rowCount++;
 						columns = new JSONObject();
 						for(int i=0;i<rs.getMetaData().getColumnCount();i++) {
@@ -229,24 +229,24 @@ public class MFGetSignedCertificateMP4List implements MFGet {
 			}
 			
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			
 			return result.toJSONString();
 		} catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getData", "Exception", ex.getLocalizedMessage());
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();

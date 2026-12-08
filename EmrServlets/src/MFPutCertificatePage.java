@@ -41,7 +41,7 @@ public class MFPutCertificatePage implements MFPut {
 		try{
 			sqlHelper = new SqlHelper(hospitalId);
 			
-			// ÀÌÀü ³»¿ª Ãë¼ÒÇÏ°í
+			// ì´ì „ ë‚´ì—­ ì·¨ì†Œí•˜ê³ 
 			if(!"".equalsIgnoreCase(bfPage1Ccfid)){
 				String sql = "";
 				sql += "update ta88 set fld2qty=?, fld3qty=? where mst1cd='EMR' and mst2cd='FORM' and mst3cd=?";
@@ -70,7 +70,7 @@ public class MFPutCertificatePage implements MFPut {
 				}
 			}
 			
-			// »õ·Î¿î ³»¿ªÀ¸·Î °»½Å
+			// ìƒˆë¡œìš´ ë‚´ì—­ìœ¼ë¡œ ê°±ì‹ 
 			if(!"".equalsIgnoreCase(afPage1Ccfid)){
 				String sql = "";
 				sql += "update ta88 set fld2qty=?, fld3qty=?, fld2cd=? where mst1cd='EMR' and mst2cd='FORM' and mst3cd=?";
@@ -101,7 +101,7 @@ public class MFPutCertificatePage implements MFPut {
 				}
 			}
 			
-			// Ãâ·Â ¼øÀú Àç ÁöÁ¤
+			// ì¶œë ¥ ìˆœì € ì¬ ì§€ì •
 			if(!"".equalsIgnoreCase(dispCcfList)){
 				String[] aryDispCcfList = dispCcfList.split(",");
 				for(int row_no=0; row_no<aryDispCcfList.length; row_no++){

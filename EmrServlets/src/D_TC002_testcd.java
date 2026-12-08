@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /*
- * º´¿ø¿¡ Á¢¼ÓÇÏ¿© ¸¶½ºÅÍ¸¦ ¸Å¹ø ÀĞ´Â ½Ã°£À» ÁÙÀÌ±â À§ÇÏ¿© ¸Ş¸ğ¸®¿¡ ¿Ã·Á³õ´Â´Ù.
- * ÃÖÁ¾ÀûÀ¸·Î ¸Ş¸ğ¸®¿¡ ¿Ã·Á ³õÀºÁö 24½Ã°£ÀÌ Áö³ª¸é ´Ù½Ã ÀĞ´Â´Ù.
+ * ë³‘ì›ì— ì ‘ì†í•˜ì—¬ ë§ˆìŠ¤í„°ë¥¼ ë§¤ë²ˆ ì½ëŠ” ì‹œê°„ì„ ì¤„ì´ê¸° ìœ„í•˜ì—¬ ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ë†“ëŠ”ë‹¤.
+ * ìµœì¢…ì ìœ¼ë¡œ ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ ë†“ì€ì§€ 24ì‹œê°„ì´ ì§€ë‚˜ë©´ ë‹¤ì‹œ ì½ëŠ”ë‹¤.
  */
 public class D_TC002_testcd {
 	String testcdKey; // testcdKey = TestCd+ AppDt + AppTm + EquipCd + SpcCd 
@@ -38,7 +38,7 @@ public class D_TC002_testcd {
 	}
 	
 	public boolean isReRead() {
-		// ´Ù½Ã ÀĞ¾î¾ß ÇÏ´ÂÁö ¿©ºÎ
+		// ë‹¤ì‹œ ì½ì–´ì•¼ í•˜ëŠ”ì§€ ì—¬ë¶€
 		if(this.readCalendar==null) return true;
 		Calendar c1 = Calendar.getInstance();
 		if(readCalendar.get(Calendar.DATE)!=c1.get(Calendar.DATE)) return true;

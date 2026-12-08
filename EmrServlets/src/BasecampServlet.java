@@ -35,7 +35,7 @@ public class BasecampServlet extends HttpServlet {
 		doGet(request,response);
 	}
 	
-	// º´¿ø¸ñ·Ï
+	// ë³‘ì›ëª©ë¡
 	public String getHospitalList(HttpServletRequest request) {
 		String paraKeys[] = new String[] {"wifimacaddress","licensekeyno"};
 		BCGet instance = BCGetHospitalList.getInstance();

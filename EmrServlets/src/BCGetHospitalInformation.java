@@ -35,7 +35,7 @@ public class BCGetHospitalInformation implements BCGet {
 		public String servletIp;
 		public String emrCompany;
 	}
-	static Map<String, Hospital> hospitals = null; // º´¿øÁ¤º¸¸¦ µ¥ÀÌÅÍº£ÀÌ½º¿¡¼­ ÇÑ¹ø¸¸ ÀĞ±â À§ÇÑ Ã³¸®.
+	static Map<String, Hospital> hospitals = null; // ë³‘ì›ì •ë³´ë¥¼ ë°ì´í„°ë² ì´ìŠ¤ì—ì„œ í•œë²ˆë§Œ ì½ê¸° ìœ„í•œ ì²˜ë¦¬.
 
 	@Override
 	public String getData(HashMap<String, Object> param) throws Exception {
@@ -43,10 +43,10 @@ public class BCGetHospitalInformation implements BCGet {
 		String hospitalId = (String)param.get("hospitalid");
 		String reset =  (String)param.get("reset");
 		
-		if(reset==null) reset=""; //¿À·ù¹æÁö¿ë
+		if(reset==null) reset=""; //ì˜¤ë¥˜ë°©ì§€ìš©
 		
 		String reUseYn="";
-		// ¸Ş¸ğ¸®¿¡ ´Ù½Ã ¿Ã·Á³õ±â À§ÇÏ¿© ¸Ş¸ğ¸®¸¦ ºñ¿î´Ù.
+		// ë©”ëª¨ë¦¬ì— ë‹¤ì‹œ ì˜¬ë ¤ë†“ê¸° ìœ„í•˜ì—¬ ë©”ëª¨ë¦¬ë¥¼ ë¹„ìš´ë‹¤.
 		if(reset.endsWith("Y")){
 			if (hospitals!=null) {
 				if (hospitals.containsKey(hospitalId)) {
@@ -54,7 +54,7 @@ public class BCGetHospitalInformation implements BCGet {
 				}
 			}
 		}
-		// ¸Ş¸ğ¸®¿¡ ÀĞ¾î ³õÀº °ÍÀÌ ÀÖÀ¸¸é ±×°ÍÀ» »ç¿ëÇÑ´Ù.
+		// ë©”ëª¨ë¦¬ì— ì½ì–´ ë†“ì€ ê²ƒì´ ìˆìœ¼ë©´ ê·¸ê²ƒì„ ì‚¬ìš©í•œë‹¤.
 		Hospital hos = null;
 		if (hospitals!=null) {
 			if (hospitals.containsKey(hospitalId)) {
@@ -65,7 +65,7 @@ public class BCGetHospitalInformation implements BCGet {
 		if (hospitals==null) {
 			hospitals = new HashMap<String, Hospital>();
 		}
-		// ¸Ş·Î¸®¿¡ ¾øÀ¸¸é µ¥ÀÌÅÍº£ÀÌ½º¿¡¼­ ÀĞ¾î¼­ ¸Ş¸ğ¸®¿¡ ¿Ã·Á³õ´Â´Ù.
+		// ë©”ë¡œë¦¬ì— ì—†ìœ¼ë©´ ë°ì´í„°ë² ì´ìŠ¤ì—ì„œ ì½ì–´ì„œ ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ë†“ëŠ”ë‹¤.
 		if (hos==null) {
 			setHospitalInformation(hospitalId);
 			hos = hospitals.get(hospitalId);
@@ -91,14 +91,14 @@ public class BCGetHospitalInformation implements BCGet {
 		columns.put("interface_table_yn", hos.interfaceTableYn);
 		columns.put("servlet_ip", hos.servletIp);
 		columns.put("emr_company", hos.emrCompany);
-		columns.put("reuse_yn", reUseYn); // ¸Ş¸ğ¸®¿¡¼­ °¡Á®¿Â °ªÀ» »ç¿ëÇÏ´ÂÁö ¿©ºÎ.
+		columns.put("reuse_yn", reUseYn); // ë©”ëª¨ë¦¬ì—ì„œ ê°€ì ¸ì˜¨ ê°’ì„ ì‚¬ìš©í•˜ëŠ”ì§€ ì—¬ë¶€.
 		rowData.add(columns);
 		
 		columns = new JSONObject();
 		columns.put("return_code", cnt);
 		columns.put("return_desc", "ok");
 		status.add(columns);
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		result.add(rowData);
 		return result.toJSONString();

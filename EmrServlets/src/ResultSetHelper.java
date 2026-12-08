@@ -76,12 +76,12 @@ public class ResultSetHelper {
 			bMasking=this.masking;
 		}
 		returnString=data.getJSONObject(index).getString(key);
-		// 2013.08.08 WOOIL - null ÀÌ¸é ºó¹®ÀÚ¿­·Î º¯È¯
-		//                    oracleÀº ºó¹®ÀÚ¿­À» null·Î Ã³¸®ÇÑ´Ù.
+		// 2013.08.08 WOOIL - null ì´ë©´ ë¹ˆë¬¸ìì—´ë¡œ ë³€í™˜
+		//                    oracleì€ ë¹ˆë¬¸ìì—´ì„ nullë¡œ ì²˜ë¦¬í•œë‹¤.
 		if(returnString.equals("null")) returnString="";
 		if (bMasking==true) {
 			if (key.equals("pnm")) {
-				returnString+="  "; // String index out of range: 2 ¿À·ù ¹æÁö¿ë
+				returnString+="  "; // String index out of range: 2 ì˜¤ë¥˜ ë°©ì§€ìš©
 				returnString=returnString.substring(0, 2) + "*";
 			}
 		}
@@ -91,14 +91,14 @@ public class ResultSetHelper {
 	public void putValue(int index, String key, String value) throws JSONException {
 		ensureData();
 
-	    // index±îÁö JSONObject°¡ Á¸ÀçÇÏµµ·Ï Ã¤¿ò
+	    // indexê¹Œì§€ JSONObjectê°€ ì¡´ì¬í•˜ë„ë¡ ì±„ì›€
 	    while (index >= this.data.length()) {
 	        this.data.put(new JSONObject());
 	    }
 
 	    JSONObject row = this.data.getJSONObject(index);
 
-	    // value°¡ nullÀÌ¸é ºó¹®ÀÚ¿­·Î Ã³¸®(¿øÇÏ½Ã¸é JSONObject.NULL·Î ¹Ù²ãµµ µÊ)
+	    // valueê°€ nullì´ë©´ ë¹ˆë¬¸ìì—´ë¡œ ì²˜ë¦¬(ì›í•˜ì‹œë©´ JSONObject.NULLë¡œ ë°”ê¿”ë„ ë¨)
 	    row.put(key, value == null ? "" : value);		
 	}
 	
@@ -106,18 +106,18 @@ public class ResultSetHelper {
 		return this.main.toString();
 	}
 	
-	// data JSONArray°¡ ¾øÀ¸¸é »ı¼ºÇØ¼­ main[1]¿¡ ¿¬°á
+	// data JSONArrayê°€ ì—†ìœ¼ë©´ ìƒì„±í•´ì„œ main[1]ì— ì—°ê²°
 	private void ensureData() throws JSONException {
 	    if (this.data != null) return;
 
 	    this.data = new JSONArray();
 
-	    // main[1] ÀÚ¸®¿¡ data¸¦ ³Ö¾îÁØ´Ù.
-	    // mainÀÌ [control]¸¸ ÀÖ´Â °æ¿ìµµ ÀÖÀ» ¼ö ÀÖÀ¸¹Ç·Î ±æÀÌ Ã¼Å©
+	    // main[1] ìë¦¬ì— dataë¥¼ ë„£ì–´ì¤€ë‹¤.
+	    // mainì´ [control]ë§Œ ìˆëŠ” ê²½ìš°ë„ ìˆì„ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ê¸¸ì´ ì²´í¬
 	    if (this.main.length() >= 2) {
 	        this.main.put(1, this.data);
 	    } else {
-	        this.main.put(this.data); // index 1·Î appendµÊ
+	        this.main.put(this.data); // index 1ë¡œ appendë¨
 	    }
 	}
 	

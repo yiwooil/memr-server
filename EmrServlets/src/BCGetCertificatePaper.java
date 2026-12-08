@@ -33,9 +33,9 @@ public class BCGetCertificatePaper implements BCGet {
 		String returnString;
 		try {
 			sqlHelper = new SqlHelper(hospitalId);
-			// Áõ¸í¼­ ÆÄÀÏÀ» °¡Á®¿Â´Ù.
+			// ì¦ëª…ì„œ íŒŒì¼ì„ ê°€ì ¸ì˜¨ë‹¤.
 			String paperString = getPaperString(hospitalId, ccfId);
-			// È¯ÀÚ Á¤º¸¸¦ Ãß°¡ÇÑ´Ù.
+			// í™˜ì ì •ë³´ë¥¼ ì¶”ê°€í•œë‹¤.
 			if (paperString != null) {
 				paperString = getPaperStringFillValue(paperString, hospitalId, ccfId, pid, bededt);
 			}
@@ -49,7 +49,7 @@ public class BCGetCertificatePaper implements BCGet {
 	private String getPaperString(String hospitalId, String ccfId) throws Exception {
 		return "Not Used";
 		/*
-		// basecamp¿¡¼­ ÀĞ´Â °ÍÀ¸·Î ¼öÁ¤ÇÑ´Ù.
+		// basecampì—ì„œ ì½ëŠ” ê²ƒìœ¼ë¡œ ìˆ˜ì •í•œë‹¤.
 		String filename="";
 		//String connectionUrl = Utility.getBasecampDbConnectionUrl();//"jdbc:sqlserver://localhost:1433;databaseName=Basecamp;user=sa;password=mms;";
 		String returnString=null;
@@ -127,7 +127,7 @@ public class BCGetCertificatePaper implements BCGet {
 	private String getPaperStringFillValue(String ccfString, String hospitalId, String ccfId, String pid, String bededt) throws Exception {
 		String paperString = ccfString;
 		if("007".equalsIgnoreCase(ccfId)){
-			// È¯ÀÚ ÀÎÀû»çÇ×¸¸À¸·Î °¡ÁõÇÑ ÀÚ·á
+			// í™˜ì ì¸ì ì‚¬í•­ë§Œìœ¼ë¡œ ê°€ì¦í•œ ìë£Œ
 			String rsString = get007Value(hospitalId, pid);
 			ResultSetHelper rs = new ResultSetHelper(rsString, false);
 			if (rs.getReturnCode() <= 0) {
@@ -160,7 +160,7 @@ public class BCGetCertificatePaper implements BCGet {
 			}
 		}
 		else{
-			// ÀÔ¿øÈ¯ÀÚÀÇ ±âº»ÀûÀÎ ÀÚ·á
+			// ì…ì›í™˜ìì˜ ê¸°ë³¸ì ì¸ ìë£Œ
 			String rsString = get001Value(hospitalId, pid, bededt);
 			ResultSetHelper rs = new ResultSetHelper(rsString, false);
 			if (rs.getReturnCode() <= 0) {
@@ -209,9 +209,9 @@ public class BCGetCertificatePaper implements BCGet {
 				paperString = paperString.replace("@HOSNM@", rs.getString(0, "hosnm"));
 			}
 		}
-		// Ãß°¡ÀÚ·á°¡ ÇÊ¿äÇÑ °æ¿ì
+		// ì¶”ê°€ìë£Œê°€ í•„ìš”í•œ ê²½ìš°
 		if(ccfId.equals("002")||ccfId.equals("003")){
-			// ¼ö¼ú¸í
+			// ìˆ˜ìˆ ëª…
 			String rsString = get002Value(hospitalId, pid, bededt);
 			ResultSetHelper rs = new ResultSetHelper(rsString, false);
 			if (rs.getReturnCode() <= 0) {
@@ -225,7 +225,7 @@ public class BCGetCertificatePaper implements BCGet {
 	}
 	
 	private String get001Value(String hospitalId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.ÀÔ¿ø¾àÁ¤¼­
+		// ìŠ¤ë§ˆíŠ¸.ì…ì›ì•½ì •ì„œ
 		SqlHelper sqlHelper;
 		String returnString;
 		sqlHelper = new SqlHelper(hospitalId);
@@ -234,7 +234,7 @@ public class BCGetCertificatePaper implements BCGet {
 		sb.append("     , substring(a04.bededt,1,4)+'.'+substring(a04.bededt,5,2)+'.'+substring(a04.bededt,7,2) as bdedt");
 		sb.append("     , case when isnull(a04.bedodt,'')='' then '' else substring(a04.bedodt,1,4)+'.'+substring(a04.bedodt,5,2)+'.'+substring(a04.bedodt,7,2) end as bedodt");
 		sb.append("     , a01.pnm");
-		sb.append("     , case isnull(a01.psex,'') when 'M' then '³²' when 'F' then '¿©' end as psex ");
+		sb.append("     , case isnull(a01.psex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex ");
 		sb.append("     , dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112)) as age");
 		//sb.append("     , substring(a01.resid,1,6)+'-'+substring(a01.resid,7,7) as resid");
 		sb.append("     , substring(a01.resid,1,6)+'-'+substring(a01.resid,7,1)+'******' as resid");
@@ -244,7 +244,7 @@ public class BCGetCertificatePaper implements BCGet {
 		sb.append("     , (select a09.dptnm from ta09 a09 where a09.dptcd=a04.dptcd) as dptnm");
 		sb.append("     , (select a07.drnm from ta07 a07 where a07.drid=a04.pdrid) as drnm");
 		//sb.append("     , a04.wardid+'-'+a04.rmid+'-'+a04.bedid as ward");
-		sb.append("     , a04.wardid+'-'+a04.rmid as ward"); // bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
+		sb.append("     , a04.wardid+'-'+a04.rmid as ward"); // bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
 		sb.append("     , (select top 1 t05.dxd from tt05 t05 where t05.pid=a04.pid and t05.bdedt=a04.bededt and t05.seq='1') as dxd");
 		sb.append("     , isnull(a56.maddr,'') as maddr");
 		sb.append("     , isnull(a56.insnm,'') as insnm");
@@ -265,8 +265,8 @@ public class BCGetCertificatePaper implements BCGet {
 	}
 	
 	private String get002Value(String hospitalId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.¼ö¼úµ¿ÀÇ¼­
-		// ¼ö¼ú¸íÀ» °¡Á®¿Â´Ù.
+		// ìŠ¤ë§ˆíŠ¸.ìˆ˜ìˆ ë™ì˜ì„œ
+		// ìˆ˜ìˆ ëª…ì„ ê°€ì ¸ì˜¨ë‹¤.
 		SqlHelper sqlHelper;
 		String returnString;
 		sqlHelper = new SqlHelper(hospitalId);
@@ -283,13 +283,13 @@ public class BCGetCertificatePaper implements BCGet {
 	}
 	
 	private String get007Value(String hospitalId, String pid) throws Exception {
-		// È¯ÀÚ¸íÀ» °¡Á®¿Â´Ù.
+		// í™˜ìëª…ì„ ê°€ì ¸ì˜¨ë‹¤.
 		SqlHelper sqlHelper;
 		String returnString;
 		sqlHelper = new SqlHelper(hospitalId);
 		StringBuilder sb = new StringBuilder();
 		sb.append("select a01.pid, a01.pnm");
-		sb.append("     , case isnull(a01.psex,'') when 'M' then '³²' when 'F' then '¿©' end as psex ");
+		sb.append("     , case isnull(a01.psex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex ");
 		sb.append("     , dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112)) as age");
 		sb.append("     , substring(a01.resid,1,6)+'-'+substring(a01.resid,7,1)+'******' as resid");
 		sb.append("     , isnull(a01.addr1,'') + ' ' + isnull(a01.addr2,'') as addr");

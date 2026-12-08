@@ -6,7 +6,7 @@ public class MFGetTprList implements MFGet {
 	private MFGetTprList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetTprList getInstance(){
 		if(mInstance==null){
@@ -22,7 +22,7 @@ public class MFGetTprList implements MFGet {
 		String pid = (String)param.get("pid");
 		String bededt = (String)param.get("bededt");
 
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		HashMap<Integer, String>paraType=new HashMap<Integer,String>();
@@ -68,7 +68,7 @@ public class MFGetTprList implements MFGet {
 					paraTypeString = "C,D";
 				}
 			}
-			// ÀÏ´Ü °ªÀ» º¸°üÇÑ´Ù.
+			// ì¼ë‹¨ ê°’ì„ ë³´ê´€í•œë‹¤.
 			HashMap<String, Object> paraValue = new HashMap<String, Object>();
 			paraValue.put("pid", pid);
 			paraValue.put("pid2", pid2);

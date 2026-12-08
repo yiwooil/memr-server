@@ -7,7 +7,7 @@ public class MFGetInPatientHx implements MFGet {
 	private MFGetInPatientHx(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientHx getInstance(){
 		if(mInstance==null){
@@ -24,7 +24,7 @@ public class MFGetInPatientHx implements MFGet {
 		String pid = (String)param.get("pid");
 		String bededt = (String)param.get("bededt");
 
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		

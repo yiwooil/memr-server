@@ -16,8 +16,8 @@ public class MFGetNoticeListHtml implements MFGet {
 
 	@Override
 	public String getData(HashMap<String, Object> param) throws Exception {
-		String serverName = (String)param.get("servername"); // ¼­¹öip
-		int serverPort = (Integer)param.get("serverport"); // ¼­¹öport
+		String serverName = (String)param.get("servername"); // ì„œë²„ip
+		int serverPort = (Integer)param.get("serverport"); // ì„œë²„port
 		String hospitalId = (String)param.get("hospitalid");
 		String userId = (String)param.get("userid");
 		
@@ -38,7 +38,7 @@ public class MFGetNoticeListHtml implements MFGet {
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
 				returnString.append(rs.getReturnDesc());
@@ -49,10 +49,10 @@ public class MFGetNoticeListHtml implements MFGet {
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
-				returnString.append("°øÁö»çÇ×ÀÌ  ¾ø½À´Ï´Ù.");
+				returnString.append("ê³µì§€ì‚¬í•­ì´  ì—†ìŠµë‹ˆë‹¤.");
 				returnString.append("</body>");
 				returnString.append("</html>");
 			}
@@ -60,12 +60,12 @@ public class MFGetNoticeListHtml implements MFGet {
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
 				returnString.append("<table>");
 				for (int i=0;i<rs.getRecordCount();i++) {
-					if (i>100) break; // ÃÖ´ë100°Ç¸¸
+					if (i>100) break; // ìµœëŒ€100ê±´ë§Œ
 					String link = "http://" + serverName + ":" + serverPort + "/emrdroid/servlet/NoticeServlet?hospitalid=" + hospitalId + "&userid=" + userId + "&mode=1&apdt=" + rs.getString(i,"apdt") + "&seq=" +  rs.getString(i,"seq")+ "";
 					returnString.append("<tr>");
 					returnString.append("<td>");
@@ -88,7 +88,7 @@ public class MFGetNoticeListHtml implements MFGet {
 			returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 			returnString.append("<html>");
 			returnString.append("<head>");
-			returnString.append("<title>°øÁö»çÇ×</title>");
+			returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 			returnString.append("</head>");
 			returnString.append("<body>");
 			returnString.append(ex.getMessage());

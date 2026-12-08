@@ -12,8 +12,8 @@ import org.json.JSONException;
 /***
  * 
  * @author WILEE
- * ¸¶½ºÅÍ TC004¸¦ ¸Å¹ø º´¿ø¼­¹ö¿¡ Á¢¼ÓÇÏÁö ¾Ê°í ¸Ş¸ğ¸®¿¡ ¿Ã·Á³õ°í »ç¿ëÇÑ´Ù.
- * ¸Ş¸ğ¸®¿¡ ¿Ã¸° ÀÏÀÚ°¡ º¯°æµÇ¸é ´Ù½Ã ÀĞ¾î¿Â´Ù.
+ * ë§ˆìŠ¤í„° TC004ë¥¼ ë§¤ë²ˆ ë³‘ì›ì„œë²„ì— ì ‘ì†í•˜ì§€ ì•Šê³  ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ë†“ê³  ì‚¬ìš©í•œë‹¤.
+ * ë©”ëª¨ë¦¬ì— ì˜¬ë¦° ì¼ìê°€ ë³€ê²½ë˜ë©´ ë‹¤ì‹œ ì½ì–´ì˜¨ë‹¤.
  */
 public class D_TC004_dao {
 	
@@ -37,17 +37,17 @@ public class D_TC004_dao {
 		boolean b = false;
 		D_TC004_testcd tc004_testcd = tc004map.get(key);
 		if(tc004_testcd==null){
-			// ÀĞ¾î¼­ Ã¤¿î´Ù.
+			// ì½ì–´ì„œ ì±„ìš´ë‹¤.
 			setMap(hospitalid,testcd,equipcd,spccd,sex,age,appdt,apptm);
 			tc004_testcd = tc004map.get(key);
 		}else if(tc004_testcd.isReRead()==true){
-			// ÀĞ¾î¼­ Ã¤¿î´Ù.
+			// ì½ì–´ì„œ ì±„ìš´ë‹¤.
 			setMap(hospitalid,testcd,equipcd,spccd,sex,age,appdt,apptm);
 			//tc004_testcd = tc004map.get(key);
 		}else{
 			b = true;
 		}
-		// Ã£´Â´Ù.
+		// ì°¾ëŠ”ë‹¤.
 		Integer ageInt = 0;
 		try{
 			ageInt = Integer.parseInt(age);

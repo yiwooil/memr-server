@@ -12,8 +12,8 @@ import org.json.JSONException;
 /***
  * 
  * @author WILEE
- * ¸¶½ºÅÍ TC002¸¦ ¸Å¹ø º´¿ø¼­¹ö¿¡ Á¢¼ÓÇÏÁö ¾Ê°í ¸Ş¸ğ¸®¿¡ ¿Ã·Á³õ°í »ç¿ëÇÑ´Ù.
- * ¸Ş¸ğ¸®¿¡ ¿Ã¸° ÀÏÀÚ°¡ º¯°æµÇ¸é ´Ù½Ã ÀĞ¾î¿Â´Ù.
+ * ë§ˆìŠ¤í„° TC002ë¥¼ ë§¤ë²ˆ ë³‘ì›ì„œë²„ì— ì ‘ì†í•˜ì§€ ì•Šê³  ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ë†“ê³  ì‚¬ìš©í•œë‹¤.
+ * ë©”ëª¨ë¦¬ì— ì˜¬ë¦° ì¼ìê°€ ë³€ê²½ë˜ë©´ ë‹¤ì‹œ ì½ì–´ì˜¨ë‹¤.
  */
 public class D_TC002_dao {
 	
@@ -38,17 +38,17 @@ public class D_TC002_dao {
 		D_TC002_testcd tc002_testcd = tc002map.get(key);
 		
 		if(tc002_testcd==null){
-			// ÀĞ¾î¼­ Ã¤¿î´Ù.
+			// ì½ì–´ì„œ ì±„ìš´ë‹¤.
 			setMap(hospitalid,testcd,appdt,apptm);
 			tc002_testcd = tc002map.get(key);
 		}else if(tc002_testcd.isReRead()==true){
-			// ÀĞ¾î¼­ Ã¤¿î´Ù.
+			// ì½ì–´ì„œ ì±„ìš´ë‹¤.
 			setMap(hospitalid,testcd,appdt,apptm);
 			//tc004_testcd = tc004map.get(key);
 		}else{
 			b = true;
 		}
-		// Ã£´Â´Ù.
+		// ì°¾ëŠ”ë‹¤.
 		if(tc002_testcd!=null){
 			for(String keyStr : tc002_testcd.getTC002s().keySet()){
 				D_TC002 tc002_tmp = tc002_testcd.getTC002s().get(keyStr);

@@ -7,7 +7,7 @@ public class MFGetOutPatientHx implements MFGet {
 	private MFGetOutPatientHx(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetOutPatientHx getInstance(){
 		if(mInstance==null){
@@ -24,7 +24,7 @@ public class MFGetOutPatientHx implements MFGet {
 		String pid = (String)param.get("pid");
 		String bededt = (String)param.get("bededt");
 		
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 
@@ -83,7 +83,7 @@ public class MFGetOutPatientHx implements MFGet {
 					"     , s21.pid" +
 					"     , '' as bedodt" +
 					"     , convert(varchar,dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112))) as age" +
-					"     , case when s21.dptcd='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" +
+					"     , case when s21.dptcd='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" +
 					"     , (select a07.drnm from ta07 a07 where a07.drid=s21.drid) as pdrnm" +
 					"     , s21.qfycd as qfycd" +
 					"     , (select a88.cdnm from ta88 a88 where a88.mst1cd='a' and a88.mst2cd='26' and a88.mst3cd=s21.qfycd) as qfycdnm" +
@@ -110,7 +110,7 @@ public class MFGetOutPatientHx implements MFGet {
 					"     , s21.pat_id pid" +
 					"     , '' as bedodt" +
 					"     , 0 as age" +
-					"     , case when s21.dept_code='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" +
+					"     , case when s21.dept_code='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" +
 					"     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=s21.doctor_id) as pdrnm" +
 					"     , s21.insu_class as qfycd" +
 					"     , (select a88.insu_class_name from insu_class_mast a88 where a88.insu_class=s21.insu_class) as qfycdnm" +
@@ -136,7 +136,7 @@ public class MFGetOutPatientHx implements MFGet {
 					"     , s21.pat_id pid" +
 					"     , '' as bedodt" +
 					"     , '' as age" +
-					"     , '¿Ü·¡' as ward" +
+					"     , 'ì™¸ë˜' as ward" +
 					"     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=s21.doctor_id) as pdrnm" +
 					"     , s21.insu_class as qfycd" +
 					"     , (select a88.insu_class_name from insu_class_mast a88 where a88.insu_class=s21.insu_class) as qfycdnm" +
@@ -173,7 +173,7 @@ public class MFGetOutPatientHx implements MFGet {
 					"     , rtrim(s21.pat_id||s21.pat_id2) pid" +
 					"     , '' as bedodt" +
 					"     , '' as age" +
-					"     , '¿Ü·¡' as ward" +
+					"     , 'ì™¸ë˜' as ward" +
 					"     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=s21.doctor_id and rownum<2) as pdrnm" +
 					"     , s21.insu_class as qfycd" +
 					"     , (select a88.insu_class_name from insu_class_mast a88 where a88.insu_class=s21.insu_class) as qfycdnm" +

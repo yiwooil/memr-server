@@ -52,23 +52,23 @@ public class MFGetHospitalInformation implements MFGet {
 		Document doc = db.parse(file);
 		doc.getDocumentElement().normalize();
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìžˆìŒ.
 		
-		// hospital ¿¤¸®¸ÕÆ® ¸®½ºÆ®
+		// hospital ì—˜ë¦¬ë¨¼íŠ¸ ë¦¬ìŠ¤íŠ¸
 		NodeList hosList = doc.getElementsByTagName("hospital");
 		
 		for(int i=0 ; i<hosList.getLength();i++){
 			Node hosNode = hosList.item(i);
 			
-			// hospital ¿¤¸®¸ÕÆ®
+			// hospital ì—˜ë¦¬ë¨¼íŠ¸
 			Element hosElement = (Element)hosNode;
 			
-			// id ÅÂ±×
+			// id íƒœê·¸
 			NodeList idList = hosElement.getElementsByTagName("id");
 			Element idElement = (Element)idList.item(0);
 			Node id = idElement.getFirstChild();
 			
-			// id °ª
+			// id ê°’
 			String idValue = id.getNodeValue();
 			
 		
@@ -84,12 +84,12 @@ public class MFGetHospitalInformation implements MFGet {
 				columns.put("hospital_name", getElementValue(hosElement, "hospital_name"));
 				columns.put("mask_yn", getElementValue(hosElement, "mask_yn"));
 				columns.put("database_url", getElementValue(hosElement, "database_url"));
-				columns.put("home_url", getElementValue(hosElement, "home_url")); // home_url/form ¿¡¼­ µ¿ÀÇ¼­¾ç½ÄÀ» °¡Á®¿Â´Ù.
-				columns.put("scan_url", getElementValue(hosElement, "scan_url")); // ÀÌ¹ÌÁö¸¦ ÀúÀåÇÏ´Â Æú´õ
-				columns.put("presave_url", getElementValue(hosElement, "presave_url")); // ÀÌ¹ÌÁö¸¦ ÀÓ½Ã·ÎÀúÀåÇÏ´Â Æú´õ
-				columns.put("mp4_url", getElementValue(hosElement, "mp4_url")); // ³ìÀ½ÆÄÀÏÀ» ÀúÀåÇÏ´Â Æú´õ
-				columns.put("pic_url", getElementValue(hosElement, "pic_url")); // »çÁøÆÄÀÏÀ» ÀúÀåÇÏ´Â Æú´õ
-				columns.put("ccf_image_format", getElementValue(hosElement, "ccf_image_format")); // ¿ì¸® emr¿¡¼­ png¸¦ Ã³¸®ÇÏÁö ¸øÇØ¼­ jpg·Î ÇÏ¸é jpg·Î Ã³¸®µÊ
+				columns.put("home_url", getElementValue(hosElement, "home_url")); // home_url/form ì—ì„œ ë™ì˜ì„œì–‘ì‹ì„ ê°€ì ¸ì˜¨ë‹¤.
+				columns.put("scan_url", getElementValue(hosElement, "scan_url")); // ì´ë¯¸ì§€ë¥¼ ì €ìž¥í•˜ëŠ” í´ë”
+				columns.put("presave_url", getElementValue(hosElement, "presave_url")); // ì´ë¯¸ì§€ë¥¼ ìž„ì‹œë¡œì €ìž¥í•˜ëŠ” í´ë”
+				columns.put("mp4_url", getElementValue(hosElement, "mp4_url")); // ë…¹ìŒíŒŒì¼ì„ ì €ìž¥í•˜ëŠ” í´ë”
+				columns.put("pic_url", getElementValue(hosElement, "pic_url")); // ì‚¬ì§„íŒŒì¼ì„ ì €ìž¥í•˜ëŠ” í´ë”
+				columns.put("ccf_image_format", getElementValue(hosElement, "ccf_image_format")); // ìš°ë¦¬ emrì—ì„œ pngë¥¼ ì²˜ë¦¬í•˜ì§€ ëª»í•´ì„œ jpgë¡œ í•˜ë©´ jpgë¡œ ì²˜ë¦¬ë¨
 				columns.put("interface_table_yn", getElementValue(hosElement, "interface_table_yn"));
 				columns.put("emr_company", getElementValue(hosElement, "emr_company"));
 				columns.put("emr_scan_url", getElementValue(hosElement, "emr_scan_url"));
@@ -108,22 +108,22 @@ public class MFGetHospitalInformation implements MFGet {
 				columns.put("filename_prefix_mp4", getElementValue(hosElement, "filename_prefix_mp4"));
 				columns.put("patient_safe_check_yn", getElementValue(hosElement, "patient_safe_check_yn"));
 				columns.put("certificate_hide_yn", getElementValue(hosElement, "certificate_hide_yn"));
-				columns.put("collapse_yn", getElementValue(hosElement, "collapse_yn"));// 2024.04.23 WOOIL - µ¿ÀÇ¼­ ¸®½ºÆ®¸¦ ±âº» ÆîÄ¡Áö ¾ÊÀ»Áö ¿©ºÎ
-				columns.put("use_dr_sign_table", getElementValue(hosElement, "use_dr_sign_table")); // 2025.08.12 WOOIL - ÀÇ»ç »çÀÎÀ» Å×ÀÌºí¿¡¼­ ÀÐÀ»Áö ¿©ºÎ
-				columns.put("barcode_scanner_yn", getElementValue(hosElement, "barcode_scanner_yn")); // 2026.01.29 WOOIL - È¯ÀÚ¾ÈÀü°ü¸® È­¸é¿¡¼­ ³»Àå Ä«¸Þ¶ó·Î ¹ÙÄÚµå¸¦ ÀÐÀ»Áö ¿©ºÎ
-				columns.put("nr_chart_ai_yn", getElementValue(hosElement, "nr_chart_ai_yn")); // 2026.03.20 WOOIL - °£È£±â·ÏÁö¿¡ AI±â´É È°¼ºÈ­ ¿©ºÎ
+				columns.put("collapse_yn", getElementValue(hosElement, "collapse_yn"));// 2024.04.23 WOOIL - ë™ì˜ì„œ ë¦¬ìŠ¤íŠ¸ë¥¼ ê¸°ë³¸ íŽ¼ì¹˜ì§€ ì•Šì„ì§€ ì—¬ë¶€
+				columns.put("use_dr_sign_table", getElementValue(hosElement, "use_dr_sign_table")); // 2025.08.12 WOOIL - ì˜ì‚¬ ì‚¬ì¸ì„ í…Œì´ë¸”ì—ì„œ ì½ì„ì§€ ì—¬ë¶€
+				columns.put("barcode_scanner_yn", getElementValue(hosElement, "barcode_scanner_yn")); // 2026.01.29 WOOIL - í™˜ìžì•ˆì „ê´€ë¦¬ í™”ë©´ì—ì„œ ë‚´ìž¥ ì¹´ë©”ë¼ë¡œ ë°”ì½”ë“œë¥¼ ì½ì„ì§€ ì—¬ë¶€
+				columns.put("nr_chart_ai_yn", getElementValue(hosElement, "nr_chart_ai_yn")); // 2026.03.20 WOOIL - ê°„í˜¸ê¸°ë¡ì§€ì— AIê¸°ëŠ¥ í™œì„±í™” ì—¬ë¶€
 				columns.put("nr_adm_ass_yn", getElementValue(hosElement, "nr_adm_ass_yn"));
-				columns.put("presaved_consent_form_list_collapse_yn", getElementValue(hosElement, "presaved_consent_form_list_collapse_yn")); // 2026.05.13 WOOIL - ÀÓ½ÃÀúÀåµ¿ÀÇ¼­¸®¼­Æ® Á¶È¸½Ã µ¿ÀÇ¼­+È¯ÀÚ¸íÀÎ °æ¿ì µ¿ÀÇ¼­º°·Î Á¢Çô¼­ Á¶È¸µÇ´ÂÁö ¿©ºÎ
+				columns.put("presaved_consent_form_list_collapse_yn", getElementValue(hosElement, "presaved_consent_form_list_collapse_yn")); // 2026.05.13 WOOIL - ìž„ì‹œì €ìž¥ë™ì˜ì„œë¦¬ì„œíŠ¸ ì¡°íšŒì‹œ ë™ì˜ì„œ+í™˜ìžëª…ì¸ ê²½ìš° ë™ì˜ì„œë³„ë¡œ ì ‘í˜€ì„œ ì¡°íšŒë˜ëŠ”ì§€ ì—¬ë¶€
 				// -------------------------------------------------------------------------
 				rowData.add(columns);
 			}
 		}
-		// ¸®ÅÏ°ª°ú ¸Þ½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		columns = new JSONObject();
 		columns.put("return_code",rowCount);
 		columns.put("return_desc","ok");
 		status.add(columns);
-		// ¹ÝÈ¯ÀÚ·á
+		// ë°˜í™˜ìžë£Œ
 		result.add(status);
 		result.add(rowData);
 					

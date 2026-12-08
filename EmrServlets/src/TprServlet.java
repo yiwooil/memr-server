@@ -13,35 +13,35 @@ public class TprServlet extends HttpServlet {
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
 		String mode = request.getParameter("mode");
 		
-		if(mode==null) mode="0"; // ±âº» 
+		if(mode==null) mode="0"; // ê¸°ë³¸ 
 		
 		String resultString = "";
 		if(mode.equals("0")){
-			// Á¶È¸
+			// ì¡°íšŒ
 			resultString = getTpr(request);
 		}else if(mode.equals("1")){
-			// ÀúÀå
+			// ì €ìž¥
 			resultString = saveTpr(request);
 		}else if(mode.equals("2")){
-			// ÀúÀå
+			// ì €ìž¥
 			resultString = getTprOneRow(request);
 		}else if(mode.equals("dmq")){
-			// 2019.07.29 WOOIL - DM Á¶È¸±â´É Ãß°¡
+			// 2019.07.29 WOOIL - DM ì¡°íšŒê¸°ëŠ¥ ì¶”ê°€
 			resultString = getDm(request);
 		}else if(mode.equals("dmq1")){
-			// 2019.08.06 WOOIL - DM Á¶È¸±â´É Ãß°¡
+			// 2019.08.06 WOOIL - DM ì¡°íšŒê¸°ëŠ¥ ì¶”ê°€
 			resultString = getDmOneRow(request);
 		}else if(mode.equals("dms")){
-			// 2019.07.31 WOOIL - DM ÀúÀå±â´É Ãß°¡
+			// 2019.07.31 WOOIL - DM ì €ìž¥ê¸°ëŠ¥ ì¶”ê°€
 			resultString = saveDm(request);
 		}else if(mode.equals("ioq")){
-			// 2019.07.29 WOOIL - DM Á¶È¸±â´É Ãß°¡
+			// 2019.07.29 WOOIL - DM ì¡°íšŒê¸°ëŠ¥ ì¶”ê°€
 			resultString = getIo(request);
 		}else if(mode.equals("ioq1")){
-			// 2019.08.08 WOOIL - IO Á¶È¸±â´É Ãß°¡
+			// 2019.08.08 WOOIL - IO ì¡°íšŒê¸°ëŠ¥ ì¶”ê°€
 			resultString = getIoOneRow(request);
 		}else if(mode.equals("ios")){
-			// 2019.08.08 WOOIL - IO ÀúÀå±â´É Ãß°¡
+			// 2019.08.08 WOOIL - IO ì €ìž¥ê¸°ëŠ¥ ì¶”ê°€
 			resultString = saveIo(request);
 		}
 		

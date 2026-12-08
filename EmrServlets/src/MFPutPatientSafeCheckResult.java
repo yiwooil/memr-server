@@ -19,7 +19,7 @@ public class MFPutPatientSafeCheckResult implements MFPut {
 		String userid = (String)param.get("userid");
 		String pid = (String)param.get("pid");
 		String chktype = (String)param.get("chktype");
-		String chkdata = (String)param.get("chkdata"); // chktype¿¡ µû¶ó °ËÃ¼¹øÈ£ÀÌ°Å³ª Ç÷¾×¹øÈ£
+		String chkdata = (String)param.get("chkdata"); // chktypeì— ë”°ë¼ ê²€ì²´ë²ˆí˜¸ì´ê±°ë‚˜ í˜ˆì•¡ë²ˆí˜¸
 		String chkresult = (String)param.get("chkresult");
 
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();

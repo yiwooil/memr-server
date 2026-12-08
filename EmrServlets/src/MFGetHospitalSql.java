@@ -19,7 +19,7 @@ public class MFGetHospitalSql implements MFGet {
 	private MFGetHospitalSql(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	private static HashMap<String, String> paraStringMap=null;
 	private static HashMap<String, String> paraTypeStringMap=null;
 	
@@ -87,7 +87,7 @@ public class MFGetHospitalSql implements MFGet {
                 + xmlFileName + ".xml";
 
 		File file = new File(fileName);
-		if(!file.isFile()) return ""; // ÆÄÀÏÀÌ ¾øÀ½.
+		if(!file.isFile()) return ""; // íŒŒì¼ì´ ì—†ìŒ.
 		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
 		DocumentBuilder db = dbf.newDocumentBuilder();
 		Document doc = db.parse(file);
@@ -95,7 +95,7 @@ public class MFGetHospitalSql implements MFGet {
 		
 		String sqlValue = "";
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìˆìŒ.
 		
 		NodeList sqlsNodeList = doc.getElementsByTagName("sqls");
 		for(int i=0 ; i<sqlsNodeList.getLength() ; i++){
@@ -105,7 +105,7 @@ public class MFGetHospitalSql implements MFGet {
 			if(sqlsHospitalId==null) sqlsHospitalId="";
 			
 			if("".equalsIgnoreCase(sqlsHospitalId) || hospitalId.equalsIgnoreCase(sqlsHospitalId)){
-				// µî·ÏµÈ sql¹®Àå¿¡ º´¿øÀÌ µî·ÏµÇ¾îÀÖÁö ¾Ê°Å³ª, µ¿ÀÏÇÑ º´¿øÀÎ°æ¿ì Ã³¸®
+				// ë“±ë¡ëœ sqlë¬¸ì¥ì— ë³‘ì›ì´ ë“±ë¡ë˜ì–´ìˆì§€ ì•Šê±°ë‚˜, ë™ì¼í•œ ë³‘ì›ì¸ê²½ìš° ì²˜ë¦¬
 				NodeList sqlList = sqlsElement.getElementsByTagName("sql");
 				for(int j=0 ; j<sqlList.getLength();j++){
 					Node sqlNode = sqlList.item(j);
@@ -135,7 +135,7 @@ public class MFGetHospitalSql implements MFGet {
                 + xmlFileName + ".xml";
 
 		File file = new File(fileName);
-		if(!file.isFile()) return ""; // ÆÄÀÏÀÌ ¾øÀ½.
+		if(!file.isFile()) return ""; // íŒŒì¼ì´ ì—†ìŒ.
 		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
 		DocumentBuilder db = dbf.newDocumentBuilder();
 		Document doc = db.parse(file);
@@ -143,7 +143,7 @@ public class MFGetHospitalSql implements MFGet {
 		
 		String paraStringValue = "";
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìˆìŒ.
 		
 		NodeList sqlsNodeList = doc.getElementsByTagName("sqls");
 		for(int i=0 ; i<sqlsNodeList.getLength() ; i++){
@@ -153,7 +153,7 @@ public class MFGetHospitalSql implements MFGet {
 			if(sqlsHospitalId==null) sqlsHospitalId="";
 			
 			if("".equalsIgnoreCase(sqlsHospitalId) || hospitalId.equalsIgnoreCase(sqlsHospitalId)){
-				// µî·ÏµÈ sql¹®Àå¿¡ º´¿øÀÌ µî·ÏµÇ¾îÀÖÁö ¾Ê°Å³ª, µ¿ÀÏÇÑ º´¿øÀÎ°æ¿ì Ã³¸®
+				// ë“±ë¡ëœ sqlë¬¸ì¥ì— ë³‘ì›ì´ ë“±ë¡ë˜ì–´ìˆì§€ ì•Šê±°ë‚˜, ë™ì¼í•œ ë³‘ì›ì¸ê²½ìš° ì²˜ë¦¬
 				NodeList sqlList = sqlsElement.getElementsByTagName("sql");
 				for(int j=0 ; j<sqlList.getLength();j++){
 					Node sqlNode = sqlList.item(j);
@@ -183,7 +183,7 @@ public class MFGetHospitalSql implements MFGet {
                 + xmlFileName + ".xml";
 
 		File file = new File(fileName);
-		if(!file.isFile()) return ""; // ÆÄÀÏÀÌ ¾øÀ½.
+		if(!file.isFile()) return ""; // íŒŒì¼ì´ ì—†ìŒ.
 		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
 		DocumentBuilder db = dbf.newDocumentBuilder();
 		Document doc = db.parse(file);
@@ -191,7 +191,7 @@ public class MFGetHospitalSql implements MFGet {
 		
 		String paraTypeStringValue = "";
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìˆìŒ.
 		
 		NodeList sqlsNodeList = doc.getElementsByTagName("sqls");
 		for(int i=0 ; i<sqlsNodeList.getLength() ; i++){
@@ -201,7 +201,7 @@ public class MFGetHospitalSql implements MFGet {
 			if(sqlsHospitalId==null) sqlsHospitalId="";
 			
 			if("".equalsIgnoreCase(sqlsHospitalId) || hospitalId.equalsIgnoreCase(sqlsHospitalId)){
-				// µî·ÏµÈ sql¹®Àå¿¡ º´¿øÀÌ µî·ÏµÇ¾îÀÖÁö ¾Ê°Å³ª, µ¿ÀÏÇÑ º´¿øÀÎ°æ¿ì Ã³¸®
+				// ë“±ë¡ëœ sqlë¬¸ì¥ì— ë³‘ì›ì´ ë“±ë¡ë˜ì–´ìˆì§€ ì•Šê±°ë‚˜, ë™ì¼í•œ ë³‘ì›ì¸ê²½ìš° ì²˜ë¦¬
 				NodeList sqlList = sqlsElement.getElementsByTagName("sql");
 				for(int j=0 ; j<sqlList.getLength();j++){
 					Node sqlNode = sqlList.item(j);

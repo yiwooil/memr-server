@@ -38,19 +38,19 @@ public class SqlHelper {
 	Hospital hos = null;
 	
 	/*
-	 * º´¿ø¿¡ ´ëÇÑ Á¤º¸¸¦ ÀĞ¾î³õ´Â´Ù.
-	 * ÃÖÃÊ ÇÑ¹ø¸¸ ÀĞ±â À§ÇÏ¿© MapÀ» »ç¿ëÇÏ¿© ¸Ş¸ğ¸®¿¡ Á¤º¸¸¦ ´ã¾Æ³õ´Â´Ù.
+	 * ë³‘ì›ì— ëŒ€í•œ ì •ë³´ë¥¼ ì½ì–´ë†“ëŠ”ë‹¤.
+	 * ìµœì´ˆ í•œë²ˆë§Œ ì½ê¸° ìœ„í•˜ì—¬ Mapì„ ì‚¬ìš©í•˜ì—¬ ë©”ëª¨ë¦¬ì— ì •ë³´ë¥¼ ë‹´ì•„ë†“ëŠ”ë‹¤.
 	 * 
 	 */
 	public SqlHelper(String hospitalId) throws Exception {
-		//new LogWrite().debugWrite(getClass().getSimpleName(), "SqlHelper", "½ÃÀÛ");
+		//new LogWrite().debugWrite(getClass().getSimpleName(), "SqlHelper", "ì‹œì‘");
 		hos = HospitalInformation.getHospital(hospitalId);
-		//new LogWrite().debugWrite(getClass().getSimpleName(), "SqlHelper", "Á¾·á");
+		//new LogWrite().debugWrite(getClass().getSimpleName(), "SqlHelper", "ì¢…ë£Œ");
 	}
 	
 
 	/*
-	 * º´¿øÁ¤º¸¸¦ ¹İÈ¯ÇÏ´Â ¸Ş¼Òµå
+	 * ë³‘ì›ì •ë³´ë¥¼ ë°˜í™˜í•˜ëŠ” ë©”ì†Œë“œ
 	 */
 	public String getHospitalName(){
 		return this.hos.hospitalName;
@@ -156,13 +156,13 @@ public class SqlHelper {
 
 
 	/*
-	 * Sql ¹® Ã³¸® ¸Ş¼Òµå 
+	 * Sql ë¬¸ ì²˜ë¦¬ ë©”ì†Œë“œ 
 	 * 
 	 */
 	public String executeQuery(String sql) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "executeQuery", "½ÃÀÛ(" + this.hos.databaseUrl + ")");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "executeQuery", "ì‹œì‘(" + this.hos.databaseUrl + ")");
 		String returnString = executeQuery(sql, null, null);
-		new LogWrite().debugWrite(getClass().getSimpleName(), "executeQuery", "Á¾·á");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "executeQuery", "ì¢…ë£Œ");
 		return returnString;
 	}
 
@@ -170,7 +170,7 @@ public class SqlHelper {
 		HashMap<Integer, Object>para = new HashMap<Integer, Object>();
 		HashMap<Integer, String>paraType = new HashMap<Integer, String>();
 		
-		// paraString ¼ø¼­´ë·Î ÆÄ¶ó¸ŞÅÍ¸¦ ¸¸µç´Ù.
+		// paraString ìˆœì„œëŒ€ë¡œ íŒŒë¼ë©”í„°ë¥¼ ë§Œë“ ë‹¤.
 		if(paraString==null) paraString="";
 		if(paraTypeString==null) paraTypeString="";
 		String[] paraStringArray = paraString.split(",");
@@ -241,10 +241,10 @@ public class SqlHelper {
 				for(int i=0;i<rs.getMetaData().getColumnCount();i++) {
 					columnName = rs.getMetaData().getColumnName(i+1).toLowerCase();
 					columnValue = rs.getString(i+1);
-					if (columnValue == null) columnValue = ""; // 2026.02.11 WOOIL - NULLÀÎ °æ¿ì °ø¹é¹®ÀÚ·Î...
+					if (columnValue == null) columnValue = ""; // 2026.02.11 WOOIL - NULLì¸ ê²½ìš° ê³µë°±ë¬¸ìë¡œ...
 					orgColumnValue = columnValue;
-					// bit´Â ÀÏÀÚ°¡ yyyy-mm-dd ÀÓ.
-					// ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÔÀÓ.
+					// bitëŠ” ì¼ìê°€ yyyy-mm-dd ì„.
+					// ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•¨ì„.
 					if("yyyy-mm-dd".equalsIgnoreCase(this.hos.emrDateFormat)){
 						if("bededt".equalsIgnoreCase(columnName)){
 							columnValue = columnValue.replace("-", "");
@@ -278,24 +278,24 @@ public class SqlHelper {
 							columnValue = columnValue.trim();
 						}
 					}
-					// bit´Â ½Ã°£ÀÌ hh:mm:ss ÀÓ.
-					// ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÔÀÓ.
+					// bitëŠ” ì‹œê°„ì´ hh:mm:ss ì„.
+					// ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•¨ì„.
 					if("hh:mm:ss".equalsIgnoreCase(this.hos.emrTimeFormat)){
 						if("chktm".equalsIgnoreCase(columnName)){
 							columnValue = columnValue.replace(":", "");
 							columnValue = columnValue.trim();
 						}
 					}
-					// bit´Â ÁÖ¹Î¹øÈ£¸¦ 123456-1234567·Î Ã³¸®ÇÔ
-					// ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÔÀÓ.
+					// bitëŠ” ì£¼ë¯¼ë²ˆí˜¸ë¥¼ 123456-1234567ë¡œ ì²˜ë¦¬í•¨
+					// ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•¨ì„.
 					if("123456-1234567".equalsIgnoreCase(this.hos.emrResidFormat)){
 						if("resid".equalsIgnoreCase(columnName)){
-							// ÀÏ´Ü ºñÆ®»çÀÌÆ®
+							// ì¼ë‹¨ ë¹„íŠ¸ì‚¬ì´íŠ¸
 							columnValue = columnValue.replace("-", "");
 							columnValue = columnValue.trim();
 						}
 					}
-					// ¿À°ø¹éÀ» Á¦°ÅÇØ¾ß mEMR¿¡¼­ Á¤»óÀ¸·Î µ¿ÀÛÇÑ´Ù.
+					// ì˜¤ê³µë°±ì„ ì œê±°í•´ì•¼ mEMRì—ì„œ ì •ìƒìœ¼ë¡œ ë™ì‘í•œë‹¤.
 					if("pid".equalsIgnoreCase(columnName)){
 						columnValue = columnValue.trim();
 					}else if("wardid".equalsIgnoreCase(columnName)){
@@ -313,7 +313,7 @@ public class SqlHelper {
 			rs.close();
 			pstmt.close();
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			if("2".equalsIgnoreCase(retver)){
 				columns = new JSONObject();
 				columns.put("return_code",rowCount);
@@ -326,7 +326,7 @@ public class SqlHelper {
 				columns.put("return_code",rowCount);
 				columns.put("return_desc","ok");
 				status.add(columns);
-				// ¹İÈ¯ÀÚ·á
+				// ë°˜í™˜ìë£Œ
 				result.add(status);
 				result.add(rowData);
 				
@@ -335,12 +335,12 @@ public class SqlHelper {
 		}catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeQuery", "Exception", ex.getLocalizedMessage());
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeQuery", "Exception", "sql=" +sql);
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
@@ -391,12 +391,12 @@ public class SqlHelper {
 			int count = pstmt.executeUpdate();
 			pstmt.close();
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",count);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
@@ -404,12 +404,12 @@ public class SqlHelper {
 		catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeUpdateLocal", "Exception", ex.getLocalizedMessage());
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeUpdateLocal", "sql",sql);
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
@@ -463,24 +463,24 @@ public class SqlHelper {
 			pstmt2.close();
 			con.commit();
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",count);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
 		}
 		catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeUpdateLocal", "Exception", ex.getLocalizedMessage());
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			try {
 				con.rollback();
@@ -551,24 +551,24 @@ public class SqlHelper {
 			pstmt2.close();
 			con.commit();
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",count);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
 		}
 		catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeUpdateLocal", "Exception", ex.getLocalizedMessage());
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			try {
 				con.rollback();
@@ -634,24 +634,24 @@ public class SqlHelper {
 			
 			con.commit();
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",count);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();
 		}
 		catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "executeUpdate", "Exception", ex.getLocalizedMessage());
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			try {
 				con.rollback();
@@ -681,7 +681,7 @@ public class SqlHelper {
 	}
 	
 	/*
-	 *  ÆÄÀÏÀ» ´Ù·ç´Â ¸Ş¼Òµå
+	 *  íŒŒì¼ì„ ë‹¤ë£¨ëŠ” ë©”ì†Œë“œ
 	 *  
 	 */
 	public String getFile(String fileName) {
@@ -709,7 +709,7 @@ public class SqlHelper {
 		try {
 			String filePath = this.hos.scanUrl + fileName;
 			if("empty".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrlÀÇ °ªÀÌ emptyÀÌ¸é fileNameÀ» ±×´ë·Î »ç¿ëÇÑ´Ù.
+				// emrScanUrlì˜ ê°’ì´ emptyì´ë©´ fileNameì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 				filePath = fileName;
 			}
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getEmrScanFile", "filePath=" + filePath);
@@ -725,11 +725,11 @@ public class SqlHelper {
 		try {
 			String filePath = this.hos.emrScanUrl + fileName;
 			if("".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrl¿¡ °ªÀÌ ¾ø´Ù´Â °ÍÀº scanUrlÀ» °°ÀÌ »ç¿ëÇÑ´Ù´Â °ÍÀÓ.
+				// emrScanUrlì— ê°’ì´ ì—†ë‹¤ëŠ” ê²ƒì€ scanUrlì„ ê°™ì´ ì‚¬ìš©í•œë‹¤ëŠ” ê²ƒì„.
 				filePath = this.hos.scanUrl + fileName;
 			}
 			if("empty".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrlÀÇ °ªÀÌ emptyÀÌ¸é fileNameÀ» ±×´ë·Î »ç¿ëÇÑ´Ù.
+				// emrScanUrlì˜ ê°’ì´ emptyì´ë©´ fileNameì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 				filePath = fileName;
 			}
 			return getFileForByte(filePath);
@@ -744,7 +744,7 @@ public class SqlHelper {
 		try {
 			String filePath = this.hos.preSaveUrl + fileName;
 			if("empty".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrlÀÇ °ªÀÌ emptyÀÌ¸é fileNameÀ» ±×´ë·Î »ç¿ëÇÑ´Ù.
+				// emrScanUrlì˜ ê°’ì´ emptyì´ë©´ fileNameì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 				filePath = fileName;
 			}
 			//new LogWrite().debugWrite(getClass().getSimpleName(), "getPreSavedCCFFileLocal", "filePath="+filePath);
@@ -760,7 +760,7 @@ public class SqlHelper {
 		try {
 			String filePath = this.hos.mp4Url + fileName;
 			if("empty".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrlÀÇ °ªÀÌ emptyÀÌ¸é fileNameÀ» ±×´ë·Î »ç¿ëÇÑ´Ù.
+				// emrScanUrlì˜ ê°’ì´ emptyì´ë©´ fileNameì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 				filePath = fileName;
 			}
 			return getFileForByte(filePath);
@@ -775,7 +775,7 @@ public class SqlHelper {
 		try {
 			String filePath = this.hos.picUrl + fileName;
 			if("empty".equalsIgnoreCase(this.hos.emrScanUrl)){
-				// emrScanUrlÀÇ °ªÀÌ emptyÀÌ¸é fileNameÀ» ±×´ë·Î »ç¿ëÇÑ´Ù.
+				// emrScanUrlì˜ ê°’ì´ emptyì´ë©´ fileNameì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 				filePath = fileName;
 			}
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getPicFileLocal", "filePath="+filePath);
@@ -816,16 +816,16 @@ public class SqlHelper {
 	    new LogWrite().debugWrite(getClass().getSimpleName(), "getFileForByte", "length=" + file.length());
 
 	    if (!file.exists()) {
-	        throw new FileNotFoundException("ÆÄÀÏÀÌ Á¸ÀçÇÏÁö ¾Ê½À´Ï´Ù. filePath=" + filePath);
+	        throw new FileNotFoundException("íŒŒì¼ì´ ì¡´ì¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤. filePath=" + filePath);
 	    }
 	    if (!file.isFile()) {
-	        throw new IOException("Á¤»ó ÆÄÀÏÀÌ ¾Æ´Õ´Ï´Ù. filePath=" + filePath);
+	        throw new IOException("ì •ìƒ íŒŒì¼ì´ ì•„ë‹™ë‹ˆë‹¤. filePath=" + filePath);
 	    }
 	    if (!file.canRead()) {
-	        throw new IOException("ÆÄÀÏ ÀĞ±â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù. filePath=" + filePath);
+	        throw new IOException("íŒŒì¼ ì½ê¸° ê¶Œí•œì´ ì—†ìŠµë‹ˆë‹¤. filePath=" + filePath);
 	    }
 	    if (file.length() == 0) {
-	        throw new IOException("ÆÄÀÏ Å©±â°¡ 0ÀÔ´Ï´Ù. filePath=" + filePath);
+	        throw new IOException("íŒŒì¼ í¬ê¸°ê°€ 0ì…ë‹ˆë‹¤. filePath=" + filePath);
 	    }		
 	    
 		byte buffer[] = new byte[(int)file.length()];
@@ -842,7 +842,7 @@ public class SqlHelper {
 			File file = new File(fileName);
 			File dir=file.getParentFile();
 			if(dir!=null){
-				// Æú´õ°¡ ¾øÀ¸¸é »ı¼º
+				// í´ë”ê°€ ì—†ìœ¼ë©´ ìƒì„±
 				if (!dir.exists()) {
 					dir.mkdirs();
 				}
@@ -863,7 +863,7 @@ public class SqlHelper {
 			File file = new File(fileName);
 			File dir=file.getParentFile();
 			if(dir!=null){
-				// Æú´õ°¡ ¾øÀ¸¸é »ı¼º
+				// í´ë”ê°€ ì—†ìœ¼ë©´ ìƒì„±
 				if (!dir.exists()) {
 					dir.mkdirs();
 				}
@@ -895,7 +895,7 @@ public class SqlHelper {
 	
 
 	/*
-	 * Basecamp¿¡ ´ëÇÑ connectionÀ» DataSource¸¦ »ç¿ëÇØ¼­ °¡Á®¿Â´Ù.
+	 * Basecampì— ëŒ€í•œ connectionì„ DataSourceë¥¼ ì‚¬ìš©í•´ì„œ ê°€ì ¸ì˜¨ë‹¤.
 	 * 
 	 */
 	public static DataSource getBasecampDataSource() {
@@ -913,7 +913,7 @@ public class SqlHelper {
 				dataSource.setUrl(connectionUrl);
 				conUrl = connectionUrl;
 			}
-			// È¤½Ã connectionUrlÀÌ º¯°æµÇ¾úÀ¸¸é...
+			// í˜¹ì‹œ connectionUrlì´ ë³€ê²½ë˜ì—ˆìœ¼ë©´...
 			if(conUrl.equals(connectionUrl)==false){
 				dataSource.setUrl(connectionUrl);
 				conUrl = connectionUrl;
@@ -923,7 +923,7 @@ public class SqlHelper {
 	}	
 	
 	/***
-	 * DataSource¸¦ °¡Á®¿Â´Ù.
+	 * DataSourceë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	 * 
 	 * @param connectionUrl
 	 * @return
@@ -955,7 +955,7 @@ public class SqlHelper {
 		private static String conUrl = null;
 		private static DataSource getDataSource(String connectionUrl) {
 			if (dataSource==null){
-				System.out.println(Utility.getCurrentDateTime() + " DataSource»ı¼º½ÃÀÛ");
+				System.out.println(Utility.getCurrentDateTime() + " DataSourceìƒì„±ì‹œì‘");
 				dataSource = new BasicDataSource();
 				if(connectionUrl.toLowerCase().startsWith("jdbc:oracle")){
 					// ORACLE
@@ -966,9 +966,9 @@ public class SqlHelper {
 				}
 				dataSource.setUrl(connectionUrl);
 				conUrl = connectionUrl;
-				System.out.println(Utility.getCurrentDateTime() + " DataSource»ı¼º¿Ï·á");
+				System.out.println(Utility.getCurrentDateTime() + " DataSourceìƒì„±ì™„ë£Œ");
 			}
-			// È¤½Ã connectionUrlÀÌ º¯°æµÇ¾úÀ¸¸é...
+			// í˜¹ì‹œ connectionUrlì´ ë³€ê²½ë˜ì—ˆìœ¼ë©´...
 			if(conUrl.equals(connectionUrl)==false){
 				dataSource.setUrl(connectionUrl);
 				conUrl = connectionUrl;

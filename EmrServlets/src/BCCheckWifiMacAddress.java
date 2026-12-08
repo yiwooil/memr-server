@@ -38,13 +38,13 @@ public class BCCheckWifiMacAddress implements BCGet {
 			if(rs.next()){
 				String endDate = rs.getString("end_date");
 				if("".equalsIgnoreCase(endDate)){
-					// »ç¿ë°¡´É
+					// ì‚¬ìš©ê°€ëŠ¥
 					returnString="yes";
 				}else if(endDate.compareTo(currentDate)<0){
-					// »ç¿ëÁ¾·áÀÏÀÌ Áö³µÀ½.
+					// ì‚¬ìš©ì¢…ë£Œì¼ì´ ì§€ë‚¬ìŒ.
 					returnString="end1";
 				}else{
-					// »ç¿ëÁ¾·á¿¹Á¤ÀÓ
+					// ì‚¬ìš©ì¢…ë£Œì˜ˆì •ìž„
 					returnString="end2" + endDate;
 				}
 			}

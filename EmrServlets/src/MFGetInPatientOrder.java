@@ -7,7 +7,7 @@ public class MFGetInPatientOrder implements MFGet {
 	private MFGetInPatientOrder(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientOrder getInstance(){
 		if(mInstance==null){
@@ -36,7 +36,7 @@ public class MFGetInPatientOrder implements MFGet {
 			odivcd = "Q";
 		}
 		
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		HashMap<Integer, String>paraType=new HashMap<Integer,String>();
@@ -44,10 +44,10 @@ public class MFGetInPatientOrder implements MFGet {
 		String returnString = "";
 		SqlHelper sqlHelper;
 		try {
-			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "½ÃÀÛ (" + hospitalId + ")");
+			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "ì‹œì‘ (" + hospitalId + ")");
 			int idx=0;
 			sqlHelper = new SqlHelper(hospitalId);
-			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "new SqlHelper() ÈÄ (" + hospitalId + ")");
+			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "new SqlHelper() í›„ (" + hospitalId + ")");
 			String sql="";
 			sql = getSqlInXml(hospitalId);
 			if("".equalsIgnoreCase(sql)) sql = getSql(odivcd);
@@ -93,7 +93,7 @@ public class MFGetInPatientOrder implements MFGet {
 			//		sql = getSql(odivcd,radOrderYn);
 			//	}
 			//}
-			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "getSql() ÈÄ (" + hospitalId + ")");
+			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "getSql() í›„ (" + hospitalId + ")");
 			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "pid=" + pid + ", bededt=" + bededt + ", frdt=" + frdt + ", todt=" + todt);
 			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "sql=" + sql);
 			//para.put(++idx, pid); paraType.put(idx, "C");
@@ -106,7 +106,7 @@ public class MFGetInPatientOrder implements MFGet {
 			//para.put(++idx, odivcd+"%"); paraType.put(idx, "C");
 			//para.put(++idx, radOrderYn); paraType.put(idx, "C");
 			//if(interfaceTableYn){
-			//	// ÀÀ±ŞÅ×ÀÌºí º°µµ·Î Ã³¸®ÇÔ.
+			//	// ì‘ê¸‰í…Œì´ë¸” ë³„ë„ë¡œ ì²˜ë¦¬í•¨.
 			//	para.put(++idx, pid); paraType.put(idx, "C");
 			//	if(isJaincom){
 			//		para.put(++idx, pid2); paraType.put(idx, "C");
@@ -158,28 +158,28 @@ public class MFGetInPatientOrder implements MFGet {
 			sql += "     , isnull(a13.empnm,'') as exdrempnm" + "\n";
 			sql += "     , case v01.bdiv when '1' then '1' when '3' then '2' else '3' end as bdiv_order" + "\n";
 			sql += "     , case when v01.usecd='5' then '1' else '' end as prnfg" + "\n";
-			sql += "     , case when v01a.alwfg='0' then '±Ş¿©' " + "\n";
-			sql += "            when v01a.alwfg='1' then 'ºñ±Ş' " + "\n";
-			sql += "            when v01a.alwfg='2' then 'ºñº¸' " + "\n";
-			sql += "            when v01a.alwfg='4' then '¹é' " + "\n";
-			sql += "            when v01a.alwfg='' then '±Ş¿©' " + "\n";
-			sql += "            when v01a.alwfg is null then '±Ş¿©' " + "\n";
+			sql += "     , case when v01a.alwfg='0' then 'ê¸‰ì—¬' " + "\n";
+			sql += "            when v01a.alwfg='1' then 'ë¹„ê¸‰' " + "\n";
+			sql += "            when v01a.alwfg='2' then 'ë¹„ë³´' " + "\n";
+			sql += "            when v01a.alwfg='4' then 'ë°±' " + "\n";
+			sql += "            when v01a.alwfg='' then 'ê¸‰ì—¬' " + "\n";
+			sql += "            when v01a.alwfg is null then 'ê¸‰ì—¬' " + "\n";
 			sql += "            else '' " + "\n";
 			sql += "       end as alwfgnm " + "\n";
-			sql += "     , case when v01.odivcd='A' then 'ÀÔ¿øÁö½Ã' " + "\n";
-			sql += "            when v01.odivcd='B' then 'Ç÷¾×' " + "\n";
-			sql += "            when v01.odivcd='C' then 'ÇùÀÇÁø·á' " + "\n";
-			sql += "            when v01.odivcd='G' then 'Ä¡·áÀç·á' " + "\n";
-			sql += "            when left(v01.odivcd,1)='L' then 'Áø´Ü°Ë»ç' " + "\n";
-			sql += "            when v01.odivcd='MF' then '¿Ü¿ë¾à' " + "\n";
-			sql += "            when v01.odivcd='MI' then 'ÁÖ»ç¾à' " + "\n";
-			sql += "            when v01.odivcd='MO' then '¸Ô´Â¾à' " + "\n";
-			sql += "            when v01.odivcd='O' then 'ÀçÈ°Ä¡·á' " + "\n";
-			sql += "            when v01.odivcd='Q' then '±â´É°Ë»ç' " + "\n";
-			sql += "            when v01.odivcd='R' then '¿µ»óÁø´Ü' " + "\n";
-			sql += "            when v01.odivcd='S' then '¸Ş½ÃÁö' " + "\n";
-			sql += "            when v01.odivcd='T' then 'Ã³Ä¡' " + "\n";
-			sql += "            when v01.odivcd='X' then 'Áø´Ü¼­/µ¿ÀÇ¼­' " + "\n";
+			sql += "     , case when v01.odivcd='A' then 'ì…ì›ì§€ì‹œ' " + "\n";
+			sql += "            when v01.odivcd='B' then 'í˜ˆì•¡' " + "\n";
+			sql += "            when v01.odivcd='C' then 'í˜‘ì˜ì§„ë£Œ' " + "\n";
+			sql += "            when v01.odivcd='G' then 'ì¹˜ë£Œì¬ë£Œ' " + "\n";
+			sql += "            when left(v01.odivcd,1)='L' then 'ì§„ë‹¨ê²€ì‚¬' " + "\n";
+			sql += "            when v01.odivcd='MF' then 'ì™¸ìš©ì•½' " + "\n";
+			sql += "            when v01.odivcd='MI' then 'ì£¼ì‚¬ì•½' " + "\n";
+			sql += "            when v01.odivcd='MO' then 'ë¨¹ëŠ”ì•½' " + "\n";
+			sql += "            when v01.odivcd='O' then 'ì¬í™œì¹˜ë£Œ' " + "\n";
+			sql += "            when v01.odivcd='Q' then 'ê¸°ëŠ¥ê²€ì‚¬' " + "\n";
+			sql += "            when v01.odivcd='R' then 'ì˜ìƒì§„ë‹¨' " + "\n";
+			sql += "            when v01.odivcd='S' then 'ë©”ì‹œì§€' " + "\n";
+			sql += "            when v01.odivcd='T' then 'ì²˜ì¹˜' " + "\n";
+			sql += "            when v01.odivcd='X' then 'ì§„ë‹¨ì„œ/ë™ì˜ì„œ' " + "\n";
 			sql += "            else '' " + "\n";
 			sql += "       end as odivcdnm " + "\n";
 			sql += "  from tv01 v01 inner join tv01a v01a on v01a.hdid=v01.hdid " + "\n";
@@ -190,9 +190,9 @@ public class MFGetInPatientOrder implements MFGet {
 			sql += " where v01.pid=?" + "\n";
 			sql += "   and v01.bededt=?" + "\n";
 			sql += "   and v01.odt between ? and ?" + "\n";
-			sql += "   and v01.odivcd not like 'H%' " + "\n"; // H·Î ½ÃÀÛÇÏ¸é d/c ½ÃÅ°´Â Ã³¹æÀÓ.
+			sql += "   and v01.odivcd not like 'H%' " + "\n"; // Hë¡œ ì‹œì‘í•˜ë©´ d/c ì‹œí‚¤ëŠ” ì²˜ë°©ì„.
 			if(odivcd.equals("")==false) {
-			sql += "   and v01.odivcd like ?" + "\n"; // Ã³¹æÁ¾·ùº°
+			sql += "   and v01.odivcd like ?" + "\n"; // ì²˜ë°©ì¢…ë¥˜ë³„
 			}
 			sql += " union all " + "\n";
 			sql += "select e01.odt,e01.ono,isnull(e01.rmk,'') as rmk,e01.odivcd,e01.exdt,e01.dcfg,e01.bdiv,e01.exdrid" + "\n";
@@ -203,28 +203,28 @@ public class MFGetInPatientOrder implements MFGet {
 			sql += "     , isnull(a13.empnm,'') as exdrempnm" + "\n";
 			sql += "     , case e01.bdiv when '1' then '1' when '3' then '2' else '3' end as bdiv_order" + "\n";
 			sql += "     , case when e01.usecd='5' then '1' else '' end as prnfg" + "\n";
-			sql += "     , case when e01a.alwfg='0' then '±Ş¿©' " + "\n";
-			sql += "            when e01a.alwfg='1' then 'ºñ±Ş' " + "\n";
-			sql += "            when e01a.alwfg='2' then 'ºñº¸' " + "\n";
-			sql += "            when e01a.alwfg='4' then '¹é' " + "\n";
-			sql += "            when e01a.alwfg='' then '±Ş¿©' " + "\n";
-			sql += "            when e01a.alwfg is null then '±Ş¿©' " + "\n";
+			sql += "     , case when e01a.alwfg='0' then 'ê¸‰ì—¬' " + "\n";
+			sql += "            when e01a.alwfg='1' then 'ë¹„ê¸‰' " + "\n";
+			sql += "            when e01a.alwfg='2' then 'ë¹„ë³´' " + "\n";
+			sql += "            when e01a.alwfg='4' then 'ë°±' " + "\n";
+			sql += "            when e01a.alwfg='' then 'ê¸‰ì—¬' " + "\n";
+			sql += "            when e01a.alwfg is null then 'ê¸‰ì—¬' " + "\n";
 			sql += "            else '' " + "\n";
 			sql += "       end as alwfgnm " + "\n";
-			sql += "     , case when e01.odivcd='A' then 'ÀÔ¿øÁö½Ã' " + "\n";
-			sql += "            when e01.odivcd='B' then 'Ç÷¾×' " + "\n";
-			sql += "            when e01.odivcd='C' then 'ÇùÀÇÁø·á' " + "\n";
-			sql += "            when e01.odivcd='G' then 'Ä¡·áÀç·á' " + "\n";
-			sql += "            when left(e01.odivcd,1)='L' then 'Áø´Ü°Ë»ç' " + "\n";
-			sql += "            when e01.odivcd='MF' then '¿Ü¿ë¾à' " + "\n";
-			sql += "            when e01.odivcd='MI' then 'ÁÖ»ç¾à' " + "\n";
-			sql += "            when e01.odivcd='MO' then '¸Ô´Â¾à' " + "\n";
-			sql += "            when e01.odivcd='O' then 'ÀçÈ°Ä¡·á' " + "\n";
-			sql += "            when e01.odivcd='Q' then '±â´É°Ë»ç' " + "\n";
-			sql += "            when e01.odivcd='R' then '¿µ»óÁø´Ü' " + "\n";
-			sql += "            when e01.odivcd='S' then '¸Ş½ÃÁö' " + "\n";
-			sql += "            when e01.odivcd='T' then 'Ã³Ä¡' " + "\n";
-			sql += "            when e01.odivcd='X' then 'Áø´Ü¼­/µ¿ÀÇ¼­' " + "\n";
+			sql += "     , case when e01.odivcd='A' then 'ì…ì›ì§€ì‹œ' " + "\n";
+			sql += "            when e01.odivcd='B' then 'í˜ˆì•¡' " + "\n";
+			sql += "            when e01.odivcd='C' then 'í˜‘ì˜ì§„ë£Œ' " + "\n";
+			sql += "            when e01.odivcd='G' then 'ì¹˜ë£Œì¬ë£Œ' " + "\n";
+			sql += "            when left(e01.odivcd,1)='L' then 'ì§„ë‹¨ê²€ì‚¬' " + "\n";
+			sql += "            when e01.odivcd='MF' then 'ì™¸ìš©ì•½' " + "\n";
+			sql += "            when e01.odivcd='MI' then 'ì£¼ì‚¬ì•½' " + "\n";
+			sql += "            when e01.odivcd='MO' then 'ë¨¹ëŠ”ì•½' " + "\n";
+			sql += "            when e01.odivcd='O' then 'ì¬í™œì¹˜ë£Œ' " + "\n";
+			sql += "            when e01.odivcd='Q' then 'ê¸°ëŠ¥ê²€ì‚¬' " + "\n";
+			sql += "            when e01.odivcd='R' then 'ì˜ìƒì§„ë‹¨' " + "\n";
+			sql += "            when e01.odivcd='S' then 'ë©”ì‹œì§€' " + "\n";
+			sql += "            when e01.odivcd='T' then 'ì²˜ì¹˜' " + "\n";
+			sql += "            when e01.odivcd='X' then 'ì§„ë‹¨ì„œ/ë™ì˜ì„œ' " + "\n";
 			sql += "            else '' " + "\n";
 			sql += "       end as odivcdnm " + "\n";
 			sql += "  from te01 e01 inner join te01a e01a on e01a.hdid=e01.hdid " + "\n";
@@ -234,11 +234,11 @@ public class MFGetInPatientOrder implements MFGet {
 			sql += "                left  join ta13 a13 on a13.empid=e01.exdrid" + "\n";
 			sql += " where e01.pid=?" + "\n";
 			sql += "   and e01.odt between ? and ?" + "\n";
-			sql += "   and e01.odivcd not like 'H%' " + "\n"; // H·Î ½ÃÀÛÇÏ¸é d/c ½ÃÅ°´Â Ã³¹æÀÓ.
+			sql += "   and e01.odivcd not like 'H%' " + "\n"; // Hë¡œ ì‹œì‘í•˜ë©´ d/c ì‹œí‚¤ëŠ” ì²˜ë°©ì„.
 			if(odivcd.equals("")==false) {
-			sql += "   and e01.odivcd like ?" + "\n"; // Ã³¹æÁ¾·ùº°
+			sql += "   and e01.odivcd like ?" + "\n"; // ì²˜ë°©ì¢…ë¥˜ë³„
 			}
-			sql += " order by v01.odt desc,case v01.bdiv when '1' then '1' when '3' then '2' else '3' end,v01.ono,v01a.seq " + "\n"; // ¿Ü·¡,ÀÀ±Ş½Ç,º´µ¿ ¼ø¼­
+			sql += " order by v01.odt desc,case v01.bdiv when '1' then '1' when '3' then '2' else '3' end,v01.ono,v01a.seq " + "\n"; // ì™¸ë˜,ì‘ê¸‰ì‹¤,ë³‘ë™ ìˆœì„œ
 			sqlMap.put(key, sql);
 		}
 		return sqlMap.get(key);
@@ -264,8 +264,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//			    " where v01.pat_id=?" +
 	//			    "   and v01.bed_in_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select v01.order_date odt,v01.order_no ono,isnull(v01.remark,'') as rmk,v01.order_class odivcd,v01.exam_date exdt,v01.dc_flag dcfg,/*v01.in_out_flag*/'3' bdiv,v01.doctor_id exdrid" +
 	//				"     , a18.code_name onm" +
@@ -283,8 +283,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//			    " where v01.pat_id=?" +
 	//			    "   and v01.visit_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select e01.order_date odt,e01.order_no ono,isnull(e01.remark,'') as rmk,e01.order_class odivcd,e01.exam_date exdt,e01.dc_flag dcfg,/*e01.in_out_flag*/'1' bdiv,e01.doctor_id exdrid" +
 	//				"     , a18.code_name onm" +
@@ -301,10 +301,10 @@ public class MFGetInPatientOrder implements MFGet {
 	//				"                left  join emp_mast a13 on a13.emp_id=e01.doctor_id" +
 	//			    " where e01.pat_id=?" +
 	//			    "   and e01.order_date between ? and ?" +
-	//			    "   and e01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and e01.rad_order_yn = case when ?='Y' then 'Y' else e01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and e01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and e01.rad_order_yn = case when ?='Y' then 'Y' else e01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" order by odt desc,bdiv_order,ono,seq ";
-	//				//" order by v01.order_date desc,case v01.in_out_flag when '1' then '1' when '3' then '2' else '3' end,v01.order_no,v01.order_seq "; // ¿Ü·¡,ÀÀ±Ş½Ç,º´µ¿ ¼ø¼­
+	//				//" order by v01.order_date desc,case v01.in_out_flag when '1' then '1' when '3' then '2' else '3' end,v01.order_no,v01.order_seq "; // ì™¸ë˜,ì‘ê¸‰ì‹¤,ë³‘ë™ ìˆœì„œ
 	//		sqlMap.put(key, sql);
 	//	}
 	//	return sqlMap.get(key);
@@ -331,8 +331,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//			    " where v01.pat_id=?" +
 	//			    "   and v01.bed_in_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select v01.order_date odt,v01.order_no ono,v01.remark as rmk,v01.order_class odivcd,v01.exam_date exdt,v01.dc_flag dcfg,/*v01.in_out_flag*/'3' bdiv,v01.doctor_id exdrid" +
 	//				"     , a18.code_name onm" +
@@ -350,8 +350,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//			    " where v01.pat_id=?" +
 	//			    "   and v01.visit_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and v01.rad_order_yn = case when ?='Y' then 'Y' else v01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select e01.order_date odt,e01.order_no ono,e01.remark as rmk,e01.order_class odivcd,e01.exam_date exdt,e01.dc_flag dcfg,/*e01.in_out_flag*/'1' bdiv,e01.doctor_id exdrid" +
 	//				"     , a18.code_name onm" +
@@ -368,9 +368,9 @@ public class MFGetInPatientOrder implements MFGet {
 	//				"                left  join emp_mast a13 on a13.emp_id=e01.doctor_id" +
 	//			    " where e01.pat_id=?" +
 	//			    "   and e01.order_date between ? and ?" +
-	//			    "   and e01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and e01.rad_order_yn = case when ?='Y' then 'Y' else e01.rad_order_yn end " + // ¹æ»ç¼±Ã³¹æ¸¸
-	//				" ) v01 order by v01.odt desc,v01.bdiv_order,v01.ono,v01.seq "; // ¿Ü·¡,ÀÀ±Ş½Ç,º´µ¿ ¼ø¼­ 
+	//			    "   and e01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and e01.rad_order_yn = case when ?='Y' then 'Y' else e01.rad_order_yn end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
+	//				" ) v01 order by v01.odt desc,v01.bdiv_order,v01.ono,v01.seq "; // ì™¸ë˜,ì‘ê¸‰ì‹¤,ë³‘ë™ ìˆœì„œ 
 	//		sqlMap.put(key, sql);
 	//	}
 	//	return sqlMap.get(key);
@@ -396,8 +396,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//				"   and v01.pat_id2=?" +
 	//			    "   and v01.bed_in_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and nvl(v01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(v01.rad_order_yn,' ') end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and nvl(v01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(v01.rad_order_yn,' ') end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select v01.order_date odt,v01.order_no ono,v01.remark as rmk,v01.order_class odivcd,v01.exam_date exdt,v01.dc_flag dcfg,/*v01.in_out_flag*/'3' bdiv,v01.doctor_id exdrid" +
 	//				"     , (select a18.code_name from order_code_mast a18 where a18.order_code=v01.order_code and a18.start_date in (select max(x.start_date) from order_code_mast x where x.order_code=v01.order_code and x.start_date<=v01.order_date) and rownum<2) onm" +
@@ -414,8 +414,8 @@ public class MFGetInPatientOrder implements MFGet {
 	//				"   and v01.pat_id2=?" +
 	//			    "   and v01.visit_date=?" +
 	//			    "   and v01.order_date between ? and ?" +
-	//			    "   and v01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and nvl(v01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(v01.rad_order_yn,' ') end " + // ¹æ»ç¼±Ã³¹æ¸¸
+	//			    "   and v01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and nvl(v01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(v01.rad_order_yn,' ') end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
 	//				" union all " +
 	//				"select e01.order_date odt,e01.order_no ono,e01.remark as rmk,e01.order_class odivcd,e01.exam_date exdt,e01.dc_flag dcfg,/*e01.in_out_flag*/'1' bdiv,e01.doctor_id exdrid" +
 	//				"     , (select a18.code_name from order_code_mast a18 where a18.order_code=e01.order_code and a18.start_date in (select max(x.start_date) from order_code_mast x where x.order_code=e01.order_code and x.start_date<=e01.order_date) and rownum<2) onm" +
@@ -431,9 +431,9 @@ public class MFGetInPatientOrder implements MFGet {
 	//			    " where e01.pat_id=?" +
 	//				"   and e01.pat_id2=?" +
 	//			    "   and e01.order_date between ? and ?" +
-	//			    "   and e01.order_class like ?" + // Ã³¹æÁ¾·ùº°
-	//			    "   and nvl(e01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(e01.rad_order_yn,' ') end " + // ¹æ»ç¼±Ã³¹æ¸¸
-	//				" ) v01 order by v01.odt desc,v01.bdiv_order,v01.ono,v01.seq "; // ¿Ü·¡,ÀÀ±Ş½Ç,º´µ¿ ¼ø¼­ 
+	//			    "   and e01.order_class like ?" + // ì²˜ë°©ì¢…ë¥˜ë³„
+	//			    "   and nvl(e01.rad_order_yn,' ') = case when ?='Y' then 'Y' else nvl(e01.rad_order_yn,' ') end " + // ë°©ì‚¬ì„ ì²˜ë°©ë§Œ
+	//				" ) v01 order by v01.odt desc,v01.bdiv_order,v01.ono,v01.seq "; // ì™¸ë˜,ì‘ê¸‰ì‹¤,ë³‘ë™ ìˆœì„œ 
 	//		sqlMap.put(key, sql);
 	//	}
 	//	return sqlMap.get(key);

@@ -25,70 +25,70 @@ public class ChartServlet extends HttpServlet {
 		
 		String resultString = "";
 		if (mode.equals("0")&&bdiv.equals("1")){
-			// ¿Ü·¡Ã³¹æÁ¶È¸
+			// ì™¸ë˜ì²˜ë°©ì¡°íšŒ
 			resultString = getOrderOut(request);
 		}else if (mode.equals("0")&&bdiv.equals("2")){
-			// ÀÔ¿øÃ³¹æÁ¶È¸(ÀÔ¿ø´çÀÏÀÀ±Ş+¿Ü·¡)
+			// ì…ì›ì²˜ë°©ì¡°íšŒ(ì…ì›ë‹¹ì¼ì‘ê¸‰+ì™¸ë˜)
 			resultString = getOrder(request);
 		}else if (mode.equals("0")&&bdiv.equals("3")){
-			// ÀÀ±ŞÃ³¹æÁ¶È¸
+			// ì‘ê¸‰ì²˜ë°©ì¡°íšŒ
 			resultString = getOrderEr(request);
 		}else if (mode.equals("1")){
-			// ½ºÄµÁ¤º¸Á¶È¸
+			// ìŠ¤ìº”ì •ë³´ì¡°íšŒ
 			resultString = getEmrScan(request);
 		}else if (mode.equals("2")){
-			// ±â·ÏÁöÁ¶È¸
+			// ê¸°ë¡ì§€ì¡°íšŒ
 			resultString = getChart(request);
 		}else if (mode.equals("3")){
-			// Åõ¾à±â·ÏÁöÁ¶È¸. ÃÖÃÊÀÏÀÚ ÃÖÁ¾ÀÏÀÚ
+			// íˆ¬ì•½ê¸°ë¡ì§€ì¡°íšŒ. ìµœì´ˆì¼ì ìµœì¢…ì¼ì
 			resultString = getMedRecordMinMaxDodt(request);
 		}else if (mode.equals("4")){
-			// Åõ¾à±â·ÏÁöÁ¶È¸
+			// íˆ¬ì•½ê¸°ë¡ì§€ì¡°íšŒ
 			resultString = getMedRecord(request);
 		}else if (mode.equals("5")){
-			// µ¿ÀÇ¼­Á¶È¸
+			// ë™ì˜ì„œì¡°íšŒ
 			resultString = getSignedCertificatePaperList(request);
 		}else if (mode.equals("6")){
-			// µ¿ÀÇ¼­ ³ìÀ½ÆÄÀÏ ¸®½ºÆ®
+			// ë™ì˜ì„œ ë…¹ìŒíŒŒì¼ ë¦¬ìŠ¤íŠ¸
 			resultString = getSignedCertificateMP4List(request);
 		}else if (mode.equals("7")){
-			// µ¿ÀÇ¼­ ÃÔ¿µÆÄÀÏ ¸®½ºÆ®
+			// ë™ì˜ì„œ ì´¬ì˜íŒŒì¼ ë¦¬ìŠ¤íŠ¸
 			resultString = getSignedCertificatePicList(request);
 		}else if (mode.equals("8")){
-			// °ËÃ¼¹øÈ£·Î È¯ÀÚID Ã£±â
+			// ê²€ì²´ë²ˆí˜¸ë¡œ í™˜ìID ì°¾ê¸°
 			resultString = getPidBySpcno(request);
 		}else if (mode.equals("9")){
-			// Ç÷¾×¹øÈ£·Î È¯ÀÚID Ã£±â
+			// í˜ˆì•¡ë²ˆí˜¸ë¡œ í™˜ìID ì°¾ê¸°
 			resultString = getPidByBldno(request);
 		}else if (mode.equals("10")){
-			// È¯ÀÚ ¾ÈÀü°ü¸® Á¡°Ë °á°ú ÀúÀå
+			// í™˜ì ì•ˆì „ê´€ë¦¬ ì ê²€ ê²°ê³¼ ì €ì¥
 			resultString = putPatientSafeCheckResult(request);
 		}else if (mode.equals("11")){
-			// ¿Ü·¡ È¯ÀÚÀÎ °æ¿ì ÃÖ±Ù ³»¿øÀÏ 6ÀÏ Àü ÀÏÀÚ¸¦ ¹İÈ¯
+			// ì™¸ë˜ í™˜ìì¸ ê²½ìš° ìµœê·¼ ë‚´ì›ì¼ 6ì¼ ì „ ì¼ìë¥¼ ë°˜í™˜
 			resultString = getExdtLate6(request);
 		}else if (mode.equals("12")){
-			// ½ºÄµÀÌ¹ÌÁö »èÁ¦
+			// ìŠ¤ìº”ì´ë¯¸ì§€ ì‚­ì œ
 			resultString = delEmrScan(request);
 		}else if (mode.equals("13")){
-			// ÀÓ½ÃÀúÀå ÀÌ¹ÌÁö »èÁ¦
+			// ì„ì‹œì €ì¥ ì´ë¯¸ì§€ ì‚­ì œ
 			resultString = delPreSaved(request);
 		}else if (mode.equals("14")){
-			// CVR¹®ÀÚ È®ÀÎ ¿©ºÎ ÀúÀå
+			// CVRë¬¸ì í™•ì¸ ì—¬ë¶€ ì €ì¥
 			resultString = putCvrConfirm(request);
 		}else if (mode.equals("15")){
-			// Labor Redord ¹İÈ¯
+			// Labor Redord ë°˜í™˜
 			resultString = getLaborRecord(request);
 		}else if (mode.equals("16")){
-			// °£È£±â·ÏÁö ¹İÈ¯
+			// ê°„í˜¸ê¸°ë¡ì§€ ë°˜í™˜
 			resultString = getNrChart(request);
 		}else if (mode.equals("17")){
-			// °£È£±â·ÏÁö ÀúÀå
+			// ê°„í˜¸ê¸°ë¡ì§€ ì €ì¥
 			resultString = putNrChart(request);
 		}else if (mode.equals("18")){
-			// °£È£Á¤º¸Á¶»çÁö Á¶È¸
+			// ê°„í˜¸ì •ë³´ì¡°ì‚¬ì§€ ì¡°íšŒ
 			resultString = getNrAdmAss(request);
 		}else if (mode.equals("19")){
-			// °£È£Á¤º¸Á¶»çÁö ÀúÀå
+			// ê°„í˜¸ì •ë³´ì¡°ì‚¬ì§€ ì €ì¥
 			resultString = putNrAdmAss(request);
 		}
 		
@@ -183,7 +183,7 @@ public class ChartServlet extends HttpServlet {
 	}
 	
 	/***
-	 * getChart : Â÷Æ®ÀÇ ³»¿ëÀ» Á¶È¸ÇÑ´Ù.
+	 * getChart : ì°¨íŠ¸ì˜ ë‚´ìš©ì„ ì¡°íšŒí•œë‹¤.
 	 * @param hospitalId
 	 * @param pid
 	 * @param bededt
@@ -203,7 +203,7 @@ public class ChartServlet extends HttpServlet {
 		}
 	}
 	/***
-	 * getMedRecord : Åõ¾à±â·ÏÁö¸¦ Á¶È¸ÇÑ´Ù.
+	 * getMedRecord : íˆ¬ì•½ê¸°ë¡ì§€ë¥¼ ì¡°íšŒí•œë‹¤.
 	 * @param hospitalId
 	 * @param pid
 	 * @param bededt
@@ -223,7 +223,7 @@ public class ChartServlet extends HttpServlet {
 		}
 	}
 	/***
-	 * getMedRecordMinMaxDodt : Åõ¾à±â·ÏÁö°¡ ÀÛ¼ºµÈ ÃÖ¼Ò¿Í ÃÖ´ëÀÏÀÚ¸¦ ±¸ÇÑ´Ù.
+	 * getMedRecordMinMaxDodt : íˆ¬ì•½ê¸°ë¡ì§€ê°€ ì‘ì„±ëœ ìµœì†Œì™€ ìµœëŒ€ì¼ìë¥¼ êµ¬í•œë‹¤.
 	 * @param hospitalId
 	 * @param pid
 	 * @param bededt

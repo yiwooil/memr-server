@@ -11,7 +11,7 @@ public class MFGetChartList implements MFGet {
 	private MFGetChartList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetChartList getInstance(){
 		if(mInstance==null){
@@ -30,7 +30,7 @@ public class MFGetChartList implements MFGet {
 		String todt = (String)param.get("todt");
 		String bdiv = (String)param.get("bdiv");
 
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		if(bdiv==null) bdiv="2";
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -83,7 +83,7 @@ public class MFGetChartList implements MFGet {
 				}
 			}
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "sql=" + sql);
-			// ÀÏ´Ü °ªÀ» º¸°üÇÑ´Ù.
+			// ì¼ë‹¨ ê°’ì„ ë³´ê´€í•œë‹¤.
 			HashMap<String, Object> paraValue = new HashMap<String, Object>();
 			paraValue.put("pid", pid);
 			paraValue.put("pid2", pid2);
@@ -191,7 +191,7 @@ public class MFGetChartList implements MFGet {
 					columns.put("bdiv", rs.getString(i,"bdiv"));
 				}
 			}
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			JSONArray status = new JSONArray();
 			JSONArray result = new JSONArray();
 			//
@@ -199,7 +199,7 @@ public class MFGetChartList implements MFGet {
 			columns.put("return_code",cnt);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			//

@@ -30,7 +30,7 @@ public class MFGetNoticeList implements MFGet {
 			String sql="";
 			if(interfaceTableYn){
 				sql = getSqlInter();
-				// oracleÀº isnull ÀÌ¾Æ´Ï°í nvlÀ» »ç¿ëÇÑ´Ù.
+				// oracleì€ isnull ì´ì•„ë‹ˆê³  nvlì„ ì‚¬ìš©í•œë‹¤.
 				boolean isOracle = sqlHelper.isOracle();
 				if(isOracle){
 					sql = sql.replace("isnull(", "nvl(");

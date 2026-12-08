@@ -24,7 +24,7 @@ public class ResultLisServlet  extends HttpServlet {
 		
 		String resultString="";
 		if("1".equals(mode)){
-			// Á¢¼ö³»¿ªÀ» ¸ÕÀú ÀĞ´Â´Ù.
+			// ì ‘ìˆ˜ë‚´ì—­ì„ ë¨¼ì € ì½ëŠ”ë‹¤.
 			resultString = getLisAccept(request);
 		}else{
 			resultString = query(request);

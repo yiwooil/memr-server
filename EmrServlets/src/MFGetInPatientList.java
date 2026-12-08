@@ -7,7 +7,7 @@ public class MFGetInPatientList implements MFGet {
 	private MFGetInPatientList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientList getInstance(){
 		if(mInstance==null){
@@ -27,8 +27,8 @@ public class MFGetInPatientList implements MFGet {
 		String pdrid = (String)param.get("pdrid");
 		String retver = (String)param.get("retver"); // 2025.01.10 WOOIL
 		
-		if(sortOrder==null) sortOrder="1"; // ¿À·ù¹æÁö¿ë
-		if(pdrid==null) pdrid=""; // ¿À·ù¹æÁö¿ë
+		if(sortOrder==null) sortOrder="1"; // ì˜¤ë¥˜ë°©ì§€ìš©
+		if(pdrid==null) pdrid=""; // ì˜¤ë¥˜ë°©ì§€ìš©
 		if(dept==null) dept="";
 		if(ward==null) ward="";
 		if(retver==null) retver=""; // 2025.01.10 WOOIL
@@ -72,8 +72,8 @@ public class MFGetInPatientList implements MFGet {
 		return returnString;
 	}
 	
-	// sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
-	// ¼º´É¿¡ ¿µÇâÀÌ ÀÖÀ»±î???
+	// sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
+	// ì„±ëŠ¥ì— ì˜í–¥ì´ ìˆì„ê¹Œ???
 	public String getSql(String ward, String dept, String pdrid, String sortOrder) {
 		String key=ward+","+dept+","+pdrid+","+sortOrder;
 		if(sqlMap.containsKey(key)==false){

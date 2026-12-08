@@ -18,21 +18,21 @@ public class LoadData implements ServletContextListener {
 	@Override
 	public void contextInitialized(ServletContextEvent event) {
 		// TODO Auto-generated method stub
-		// new TA04Server().start(); // <-- ÃßÈÄ ÀÌ°÷ÀÇ ÄÚ¸àÆ®¸¦ Ç®¸é µÈ´Ù.
+		// new TA04Server().start(); // <-- ì¶”í›„ ì´ê³³ì˜ ì½”ë©˜íŠ¸ë¥¼ í’€ë©´ ëœë‹¤.
 	}
 }
 
 //
-// web.xml ÆÄÀÏ¿¡ ¾Æ·¡¿Í °°ÀÌ Å¬·¡½º¸¦ ¼³Á¤ÇØ ÁØ´Ù.
+// web.xml íŒŒì¼ì— ì•„ë˜ì™€ ê°™ì´ í´ë˜ìŠ¤ë¥¼ ì„¤ì •í•´ ì¤€ë‹¤.
 //
 // <web-app...>
 // ...
 // <listener>
-//     <listener-class>Å¬·¡½º</listener-class>
+//     <listener-class>í´ë˜ìŠ¤</listener-class>
 // </listener>
 // ...
 // </web-app...>
 
 
-// web.xml¿¡ servletÁ¤ÀÇ¸¦ ÇÏ½Ã°í 
-// <load-on-startup>1</load-on-startup>µî°ú °°ÀÌ ÁöÁ¤ÇÏ½Ã¸é µË´Ï´Ù.
+// web.xmlì— servletì •ì˜ë¥¼ í•˜ì‹œê³  
+// <load-on-startup>1</load-on-startup>ë“±ê³¼ ê°™ì´ ì§€ì •í•˜ì‹œë©´ ë©ë‹ˆë‹¤.

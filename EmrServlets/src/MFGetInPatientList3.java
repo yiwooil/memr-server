@@ -2,14 +2,14 @@ import java.sql.SQLException;
 import java.util.HashMap;
 
 
-// page´ÜÀ§·Î ÀĞµµ·Ï ÄÚµùµÈ °ÍÀÓ
+// pageë‹¨ìœ„ë¡œ ì½ë„ë¡ ì½”ë”©ëœ ê²ƒì„
 
 public class MFGetInPatientList3 implements MFGet {
 	private static MFGetInPatientList3 mInstance=null;
 	private MFGetInPatientList3(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientList3 getInstance(){
 		if(mInstance==null){
@@ -30,17 +30,17 @@ public class MFGetInPatientList3 implements MFGet {
 		String pageNo = (String)param.get("pageno");
 		
 		
-		if(pdrid==null) pdrid=""; // ¿À·ù¹æÁö¿ë
+		if(pdrid==null) pdrid=""; // ì˜¤ë¥˜ë°©ì§€ìš©
 		
-		if(pageNo==null) pageNo=""; // °Ë»öÇÒ ÆäÀÌÁö ¹øÈ£. ¹øÈ£°¡ ""ÀÌ¸é ÇÑ²¨¹ø¿¡ Á¶È¸ÇÑ´Ù.
-		String startRowNum = ""; // ½ÃÀÛ
-		String endRowNum = ""; // ³¡
+		if(pageNo==null) pageNo=""; // ê²€ìƒ‰í•  í˜ì´ì§€ ë²ˆí˜¸. ë²ˆí˜¸ê°€ ""ì´ë©´ í•œêº¼ë²ˆì— ì¡°íšŒí•œë‹¤.
+		String startRowNum = ""; // ì‹œì‘
+		String endRowNum = ""; // ë
 		
 		try{
 			long pno=Long.parseLong(pageNo);
-			// 1ÆäÀÌÁö´ç 100°Ç
-			long sno=(pno*100)-99; // ½ÃÀÛ¹øÈ£
-			long eno=(pno*100); // ³¡¹øÈ£
+			// 1í˜ì´ì§€ë‹¹ 100ê±´
+			long sno=(pno*100)-99; // ì‹œì‘ë²ˆí˜¸
+			long eno=(pno*100); // ëë²ˆí˜¸
 			startRowNum=String.valueOf(sno);
 			endRowNum=String.valueOf(eno);
 		}catch(NumberFormatException e){
@@ -93,8 +93,8 @@ public class MFGetInPatientList3 implements MFGet {
 		return returnString;
 	}
 	
-	// sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
-	// ¼º´É¿¡ ¿µÇâÀÌ ÀÖÀ»±î???
+	// sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
+	// ì„±ëŠ¥ì— ì˜í–¥ì´ ìˆì„ê¹Œ???
 	public String getSql(String ward, String dept, String pdrid, String sortOrder, String pageNo) {
 		String key=ward+","+dept+","+pdrid+","+sortOrder+","+pageNo;
 		if(sqlMap.containsKey(key)==false){

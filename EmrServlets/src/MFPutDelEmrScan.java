@@ -40,7 +40,7 @@ public class MFPutDelEmrScan implements MFPut {
 			             "   set deldt=convert(varchar,getdate(),112), deltm=substring(replace(convert(varchar,getdate(),114),':',''),1,6), delid=?" +
 			             " where pid=? and bdiv=? and exdt=? and rptcd=? and (seq=?";
 			if(!"".equals(subPageList)){
-				// ¿©·¯ ÆäÀÌÁö·Î ÀÌ·ç¾îÁø µ¿ÀÇ¼­ÀÌ¸é
+				// ì—¬ëŸ¬ í˜ì´ì§€ë¡œ ì´ë£¨ì–´ì§„ ë™ì˜ì„œì´ë©´
 				String pageList[] = subPageList.split(";");
 				for(int i=0;i<pageList.length;i++){
 					sql += "        or seq=?";
@@ -55,7 +55,7 @@ public class MFPutDelEmrScan implements MFPut {
 			para.put(++idx, rptcd);
 			para.put(++idx, seq);
 			if(!"".equals(subPageList)){
-				// ¿©·¯ ÆäÀÌÁö·Î ÀÌ·ç¾îÁø µ¿ÀÇ¼­ÀÌ¸é
+				// ì—¬ëŸ¬ í˜ì´ì§€ë¡œ ì´ë£¨ì–´ì§„ ë™ì˜ì„œì´ë©´
 				String pageList[] = subPageList.split(";");
 				for(int i=0;i<pageList.length;i++){
 					para.put(++idx, pageList[i]);
@@ -66,7 +66,7 @@ public class MFPutDelEmrScan implements MFPut {
 
 			new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "retString="+retString);
 			
-			returnString = "y"; // ¼º°ø
+			returnString = "y"; // ì„±ê³µ
 			
 		} catch (Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "putData", "Exception", ex.getLocalizedMessage());

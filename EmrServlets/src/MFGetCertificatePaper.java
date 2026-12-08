@@ -27,7 +27,7 @@ public class MFGetCertificatePaper implements MFGet {
 		String pid = (String)param.get("pid");
 		String bededt = (String)param.get("bededt");
 		String bdiv = (String)param.get("bdiv");
-		String nofill = (String)param.get("no_fill"); // ÇÊµå¸¦ ±×·¡µµ º¸¿©ÁÖ±â À§ÇÑ ¿ëµµÀÓ. memr editor(c#)¿¡¼­ »ç¿ëÇÏ±â À§ÇÔ.
+		String nofill = (String)param.get("no_fill"); // í•„ë“œë¥¼ ê·¸ë˜ë„ ë³´ì—¬ì£¼ê¸° ìœ„í•œ ìš©ë„ì„. memr editor(c#)ì—ì„œ ì‚¬ìš©í•˜ê¸° ìœ„í•¨.
 		
 		new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "pid=" + pid + ", bededt=" + bededt);
 		
@@ -39,9 +39,9 @@ public class MFGetCertificatePaper implements MFGet {
 		String returnString;
 		try {
 			//sqlHelper = new SqlHelper(hospitalId);
-			// Áõ¸í¼­ ÆÄÀÏÀ» °¡Á®¿Â´Ù.
+			// ì¦ëª…ì„œ íŒŒì¼ì„ ê°€ì ¸ì˜¨ë‹¤.
 			String paperString = getPaperString(hospitalId, ccfId);
-			// È¯ÀÚ Á¤º¸¸¦ Ãß°¡ÇÑ´Ù.
+			// í™˜ì ì •ë³´ë¥¼ ì¶”ê°€í•œë‹¤.
 			if (paperString != null) {
 				if(!"Y".equalsIgnoreCase(nofill)){
 					paperString = getPaperStringFillValue(paperString, hospitalId, ccfId, pid, bededt, bdiv);
@@ -94,7 +94,7 @@ public class MFGetCertificatePaper implements MFGet {
 		//
 		String rsString = "";
 		ResultSetHelper rs = null;
-		// È¯ÀÚ ÀÎÀû»çÇ×¸¸À¸·Î °¡ÁõÇÑ ÀÚ·á
+		// í™˜ì ì¸ì ì‚¬í•­ë§Œìœ¼ë¡œ ê°€ì¦í•œ ìë£Œ
 		rsString = getTA01Value(hospitalId, pid);
 		rs = new ResultSetHelper(rsString, false);
 		if (rs.getReturnCode() <= 0) {
@@ -123,9 +123,9 @@ public class MFGetCertificatePaper implements MFGet {
 			paperString = paperString.replace("@DD@", rs.getString(0, "dd"));
 		}
 		
-		// ÀÔ¿øÈ¯ÀÚÀÇ ±âº»ÀûÀÎ ÀÚ·á
+		// ì…ì›í™˜ìì˜ ê¸°ë³¸ì ì¸ ìë£Œ
 		if(bdiv.equals("2")){
-			// ÀÔ¿øÈ¯ÀÚÀÎ °æ¿ì¸¸
+			// ì…ì›í™˜ìì¸ ê²½ìš°ë§Œ
 			rsString = getTA04Value(hospitalId, pid, bededt);
 			rs = new ResultSetHelper(rsString, false);
 			if (rs.getReturnCode() <= 0) {
@@ -158,7 +158,7 @@ public class MFGetCertificatePaper implements MFGet {
 				paperString = paperString.replace("@IBDDD@", rs.getString(0, "ibddd"));
 			}
 		}else{
-			// ¿Ü·¡È¯ÀÚ
+			// ì™¸ë˜í™˜ì
 			paperString = paperString.replace("@BDEDT@", "");
 			paperString = paperString.replace("@BEDODT@", "");
 			paperString = paperString.replace("@INSNM@", "");
@@ -174,15 +174,15 @@ public class MFGetCertificatePaper implements MFGet {
 			paperString = paperString.replace("@IBDDD@", "");
 		}
 
-		// º´¿ø¸íÀ» Ãâ·ÂÇÏ´Â °æ¿ì
+		// ë³‘ì›ëª…ì„ ì¶œë ¥í•˜ëŠ” ê²½ìš°
 		if(paperString.indexOf("@HOSNM@")!=-1){
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getPaperStringFillValue", "hosnm found");
 			SqlHelper sqlHelper = new SqlHelper(hospitalId);
 			paperString = paperString.replace("@HOSNM@", sqlHelper.getHospitalName());
 		}
-		// Ãß°¡ÀÚ·á°¡ ÇÊ¿äÇÑ °æ¿ì
+		// ì¶”ê°€ìë£Œê°€ í•„ìš”í•œ ê²½ìš°
 		if(paperString.indexOf("@RSVOP@")!=-1){
-			// ¼ö¼ú¸í
+			// ìˆ˜ìˆ ëª…
 			rsString = getTU01Value(hospitalId, pid, bededt);
 			rs = new ResultSetHelper(rsString, false);
 			if (rs.getReturnCode() <= 0) {
@@ -197,7 +197,7 @@ public class MFGetCertificatePaper implements MFGet {
 	}
 	
 	private String getTA01Value(String hospitalId, String pid) throws Exception{
-		// È¯ÀÚ¸¶½ºÅÍ
+		// í™˜ìë§ˆìŠ¤í„°
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -208,7 +208,7 @@ public class MFGetCertificatePaper implements MFGet {
 			sql =
 				"select a01.pat_id as pid" + 
 			    "     , a01.pat_name as pnm" +
-				"     , case isnull(a01.pat_sex,'') when 'M' then '³²' when 'F' then '¿©' end as psex " +
+				"     , case isnull(a01.pat_sex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex " +
 			    "     , '' as age" +
 			    "     , substring(a01.jumin_no,1,6)+'-'+substring(a01.jumin_no,7,1)+'******' as resid" +
 			    "     , isnull(a01.address1,'') + ' ' + isnull(a01.address2,'') as addr" +
@@ -223,7 +223,7 @@ public class MFGetCertificatePaper implements MFGet {
 			sql =
 				"select a01.pid" + 
 		        "     , a01.pnm" +
-				"     , case isnull(a01.psex,'') when 'M' then '³²' when 'F' then '¿©' end as psex " +
+				"     , case isnull(a01.psex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex " +
 		        "     , dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112)) as age" +
 		        "     , substring(a01.resid,1,6)+'-'+substring(a01.resid,7,1)+'******' as resid" +
 		        "     , isnull(a01.addr1,'') + ' ' + isnull(a01.addr2,'') as addr" +
@@ -242,7 +242,7 @@ public class MFGetCertificatePaper implements MFGet {
 	}
 	
 	private String getTA04Value(String hospitalId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.ÀÔ¿ø¾àÁ¤¼­
+		// ìŠ¤ë§ˆíŠ¸.ì…ì›ì•½ì •ì„œ
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -259,7 +259,7 @@ public class MFGetCertificatePaper implements MFGet {
 			    "     , case when isnull(a04.bed_out_date,'')='' then '' else substring(a04.bed_out_date,1,4)+'.'+substring(a04.bed_out_date,5,2)+'.'+substring(a04.bed_out_date,7,2) end as bedodt" +
 			    "     , (select a09.dept_name from dept_mast a09 where a09.dept_code=a04.dept_code) as dptnm" +
 			    "     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=a04.doctor_id) as drnm" +
-			    "     , a04.ward_id+'-'+a04.room_id as ward" + // bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
+			    "     , a04.ward_id+'-'+a04.room_id as ward" + // bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
 			    "     , (select top 1 t05.dise_name from in_pat_dise_hist t05 where t05.pat_id=a04.pat_id and t05.bed_in_date=a04.bed_in_date and t05.dise_no='1') as dxd" +
 			    "     , isnull(a56.insu_address,'') as maddr" +
 			    "     , isnull(a56.insu_name,'') as insnm" +
@@ -277,7 +277,7 @@ public class MFGetCertificatePaper implements MFGet {
 			    "     , case when isnull(a04.bedodt,'')='' then '' else substring(a04.bedodt,1,4)+'.'+substring(a04.bedodt,5,2)+'.'+substring(a04.bedodt,7,2) end as bedodt" +
 			    "     , (select a09.dptnm from ta09 a09 where a09.dptcd=a04.dptcd) as dptnm" +
 			    "     , (select a07.drnm from ta07 a07 where a07.drid=a04.pdrid) as drnm" +
-			    "     , a04.wardid+'-'+a04.rmid as ward" + // bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
+			    "     , a04.wardid+'-'+a04.rmid as ward" + // bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
 			    "     , (select top 1 t05.dxd from tt05 t05 where t05.pid=a04.pid and t05.bdedt=a04.bededt and t05.seq='1') as dxd" +
 			    "     , isnull(a56.maddr,'') as maddr" +
 			    "     , isnull(a56.insnm,'') as insnm" +
@@ -295,8 +295,8 @@ public class MFGetCertificatePaper implements MFGet {
 	}
 	
 	private String getTU01Value(String hospitalId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.¼ö¼úµ¿ÀÇ¼­
-		// ¼ö¼ú¸íÀ» °¡Á®¿Â´Ù.
+		// ìŠ¤ë§ˆíŠ¸.ìˆ˜ìˆ ë™ì˜ì„œ
+		// ìˆ˜ìˆ ëª…ì„ ê°€ì ¸ì˜¨ë‹¤.
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();

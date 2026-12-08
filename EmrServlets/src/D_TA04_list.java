@@ -8,14 +8,14 @@ public class D_TA04_list {
 	public static final Integer WARD=1;
 	public static final Integer DPTCD=2;
 	
-//	private Map<String,D_TA04> ta04map_pnm; // È¯ÀÚ¸í
-//	private Map<String,D_TA04> ta04map_ward; // º´µ¿+º´½Ç+º´»ó
-//	private Map<String,D_TA04> ta04map_dptcd; // Áø·á°ú+È¯ÀÚ¸í
+//	private Map<String,D_TA04> ta04map_pnm; // í™˜ìëª…
+//	private Map<String,D_TA04> ta04map_ward; // ë³‘ë™+ë³‘ì‹¤+ë³‘ìƒ
+//	private Map<String,D_TA04> ta04map_dptcd; // ì§„ë£Œê³¼+í™˜ìëª…
 	
-	// ÀÌÇÏ º´¿øº°
-	private Map<String,Map<String,D_TA04>> ta04map_pnm_hos; // È¯ÀÚ¸í
-	private Map<String,Map<String,D_TA04>> ta04map_ward_hos; // º´µ¿+º´½Ç+º´»ó
-	private Map<String,Map<String,D_TA04>> ta04map_dptcd_hos; // Áø·á°ú+È¯ÀÚ¸í
+	// ì´í•˜ ë³‘ì›ë³„
+	private Map<String,Map<String,D_TA04>> ta04map_pnm_hos; // í™˜ìëª…
+	private Map<String,Map<String,D_TA04>> ta04map_ward_hos; // ë³‘ë™+ë³‘ì‹¤+ë³‘ìƒ
+	private Map<String,Map<String,D_TA04>> ta04map_dptcd_hos; // ì§„ë£Œê³¼+í™˜ìëª…
 	
 	private static D_TA04_list biz = null;
 	public static D_TA04_list getInstance() {
@@ -41,7 +41,7 @@ public class D_TA04_list {
 	}
 	
 	public void set(String hospitalId,int turnNo){
-		// Àç¿øÈ¯ÀÚ¸¶½ºÅÍ¿¡¼­ ÀÚ·á¸¦ ÀĞ¾î MAP¿¡ ³Ö´Â´Ù.
+		// ì¬ì›í™˜ìë§ˆìŠ¤í„°ì—ì„œ ìë£Œë¥¼ ì½ì–´ MAPì— ë„£ëŠ”ë‹¤.
 		HashMap<String, Object> param = new HashMap<String, Object>();
 		param.put("hospitalid", hospitalId);
 		MFGet instance = MFGetInPatientListBatch.getInstance();
@@ -60,7 +60,7 @@ public class D_TA04_list {
 				String key="";
 				Map<String,D_TA04> map=null;
 				D_TA04 dTA04 = null;
-				// È¯ÀÚ¸í ¼ø -----------------------------------------
+				// í™˜ìëª… ìˆœ -----------------------------------------
 				key=pnm+pid;
 				map = ta04map_pnm_hos.get(hospitalId);
 				if(map==null){
@@ -91,7 +91,7 @@ public class D_TA04_list {
 				dTA04.dxd=rs.getString(i, "dxd");
 				dTA04.bthdt=rs.getString(i, "bthdt");
 				dTA04.age="";
-				// º´µ¿ ¼ø ----------------------------------------------------------
+				// ë³‘ë™ ìˆœ ----------------------------------------------------------
 				key=wardid+rmid+bedid+pnm+pid;
 				map = ta04map_ward_hos.get(hospitalId);
 				if(map==null){
@@ -122,7 +122,7 @@ public class D_TA04_list {
 				dTA04.dxd=rs.getString(i, "dxd");
 				dTA04.bthdt=rs.getString(i, "bthdt");
 				dTA04.age="";
-				// Áø·á°ú+È¯ÀÚ¸í ¼ø --------------------------------------------------
+				// ì§„ë£Œê³¼+í™˜ìëª… ìˆœ --------------------------------------------------
 				key=dptcd+pnm+pid;
 				map = ta04map_dptcd_hos.get(hospitalId);
 				if(map==null){
@@ -154,22 +154,22 @@ public class D_TA04_list {
 				dTA04.bthdt=rs.getString(i, "bthdt");
 				dTA04.age="";
 			}
-			// Áö¿ì±â
-			// TA04¿¡ ÀÖ´Â turnno¿Í ÆÄ¶ó¸ŞÅÍ·Î ³Ñ¾î¿Â turnno°¡ ´Ù¸£¸é »èÁ¦ÇÑ´Ù.
+			// ì§€ìš°ê¸°
+			// TA04ì— ìˆëŠ” turnnoì™€ íŒŒë¼ë©”í„°ë¡œ ë„˜ì–´ì˜¨ turnnoê°€ ë‹¤ë¥´ë©´ ì‚­ì œí•œë‹¤.
 			Map<String,D_TA04> map=null;
-			// È¯ÀÚ¸í¼ø
+			// í™˜ìëª…ìˆœ
 			map = ta04map_pnm_hos.get(hospitalId);
 			for(String key : map.keySet()){
 				D_TA04 ta04 = map.get(key);
 				if(turnNo!=ta04.turnno)	map.remove(key);
 			}
-			// º´µ¿¼ø
+			// ë³‘ë™ìˆœ
 			map = ta04map_ward_hos.get(hospitalId);
 			for(String key : map.keySet()){
 				D_TA04 ta04 = map.get(key);
 				if(turnNo!=ta04.turnno)	map.remove(key);
 			}
-			// Áø·á°ú+È¯ÀÚ¸í¼ø
+			// ì§„ë£Œê³¼+í™˜ìëª…ìˆœ
 			map = ta04map_dptcd_hos.get(hospitalId);
 			for(String key : map.keySet()){
 				D_TA04 ta04 = map.get(key);

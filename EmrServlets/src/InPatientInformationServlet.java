@@ -13,7 +13,7 @@ public class InPatientInformationServlet extends HttpServlet  {
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
 		String bdiv = request.getParameter("bdiv");
 		
-		if(bdiv==null) bdiv="2"; // �⺻ �Կ�
+		if(bdiv==null) bdiv="2"; // 기본 입원
 		
 		String resultString = "";
 		if(bdiv.equals("2")) {

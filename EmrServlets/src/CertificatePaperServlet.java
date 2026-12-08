@@ -27,80 +27,80 @@ public class CertificatePaperServlet extends HttpServlet {
 		
 		String resultString = "";
 		if (mode.equals("0")) {
-			// Áõ¸í¼­¸®½ºÆ®Á¶È¸
+			// ì¦ëª…ì„œë¦¬ìŠ¤íŠ¸ì¡°íšŒ
 			resultString = getCertificateList(request);
 		} else if (mode.equals("1")) {
-			// Æ¯Á¤ Áõ¸í¼­ ³»¿ë Á¶È¸
+			// íŠ¹ì • ì¦ëª…ì„œ ë‚´ìš© ì¡°íšŒ
 			resultString = getCertificatePaper(request);
 		} else if (mode.equals("2")) {
-			// ÀúÀåÇÒ ÆÄÀÏ¸íÀ» ±¸ÇÑ´Ù.
+			// ì €ì¥í•  íŒŒì¼ëª…ì„ êµ¬í•œë‹¤.
 			resultString = getFileName(request);
 		} else if (mode.equals("3")) {
-			// »çÀÎµÈ Áõ¸í¼­ ÀÌ¹ÌÁö ÀúÀå
-			// Æ¯Á¤ Áõ¸í¼­ ³»¿ë Á¶È¸
+			// ì‚¬ì¸ëœ ì¦ëª…ì„œ ì´ë¯¸ì§€ ì €ì¥
+			// íŠ¹ì • ì¦ëª…ì„œ ë‚´ìš© ì¡°íšŒ
 			resultString = saveCertificatePaper(request);
 		} else if (mode.equals("4")){
-			// Áõ¸í¼­¸®½ºÆ®±×·ìÁ¶È¸
+			// ì¦ëª…ì„œë¦¬ìŠ¤íŠ¸ê·¸ë£¹ì¡°íšŒ
 			resultString = getCertificateGroupList(request);
 		} else if (mode.equals("5")){
-			// ÀÓ½ÃÀúÀå¸®½ºÆ®Á¶È¸
+			// ì„ì‹œì €ì¥ë¦¬ìŠ¤íŠ¸ì¡°íšŒ
 			resultString = getCertificatePreSavedList(request);
 		} else if (mode.equals("6")){
-			// Ãâ·Â¼ø¼­Á¶Á¤(ÇÏ³ªÀ§·Î)
+			// ì¶œë ¥ìˆœì„œì¡°ì •(í•˜ë‚˜ìœ„ë¡œ)
 			resultString = saveCertificateOrderUp(request);
 		} else if (mode.equals("7")){
-			// Ãâ·Â¼ø¼­Á¶Á¤(ÇÏ³ª¾Æ·¡·Î)
+			// ì¶œë ¥ìˆœì„œì¡°ì •(í•˜ë‚˜ì•„ë˜ë¡œ)
 			resultString = saveCertificateOrderDown(request);
 		} else if (mode.equals("8")){
-			// ±×·ì¼öÁ¤
+			// ê·¸ë£¹ìˆ˜ì •
 			resultString = saveCertificateGroup(request);
 		} else if (mode.equals("9")){
-			// ±×·ì¼öÁ¤
+			// ê·¸ë£¹ìˆ˜ì •
 			resultString = saveCertificateNew(request);
 		} else if (mode.equals("10")){
-			// ¸íÄª¼öÁ¤
+			// ëª…ì¹­ìˆ˜ì •
 			resultString = saveCertificateName(request);
 		} else if (mode.equals("11")){
-			// µ¿ÀÇ¼­¿¡ Ãâ·ÂµÉ È¯ÀÚÁ¤º¸
+			// ë™ì˜ì„œì— ì¶œë ¥ë  í™˜ìì •ë³´
 			resultString = getCcfValues(request);
 		} else if (mode.equals("12")){
-			// µ¿ÀÇ¼­¿¡ Ãâ·ÂµÉ ¾ÆÀÌÅÛ ¸¶½ºÅÍ ÀúÀå
+			// ë™ì˜ì„œì— ì¶œë ¥ë  ì•„ì´í…œ ë§ˆìŠ¤í„° ì €ì¥
 			resultString = saveCcfItems(request);
 		} else if (mode.equals("13")){
-			// µ¿ÀÇ¼­ÀÇ emr scan class ÀúÀå
+			// ë™ì˜ì„œì˜ emr scan class ì €ì¥
 			resultString = saveCertificateEmrScanClass(request);
 		} else if (mode.equals("14")){
-			// ÀÓ½ÃÀúÀå¸®½ºÆ®Á¶È¸(¸ğµçÈ¯ÀÚ)
+			// ì„ì‹œì €ì¥ë¦¬ìŠ¤íŠ¸ì¡°íšŒ(ëª¨ë“ í™˜ì)
 			resultString = getCertificatePreSavedListAll(request);
 		} else if (mode.equals("15")){
-			// 2017.11.13 WOOIL - µ¿ÀÇ¼­ »èÁ¦
+			// 2017.11.13 WOOIL - ë™ì˜ì„œ ì‚­ì œ
 			resultString = saveCertificateDel(request);
 		} else if (mode.equals("16")){
-			// 2022.03.03 WOOIL - ÀÓ½ÃÀúÀåÁ¤º¸ ÀĞ±â
+			// 2022.03.03 WOOIL - ì„ì‹œì €ì¥ì •ë³´ ì½ê¸°
 			resultString = getCertificatePreSavedInfos(request);
 		} else if (mode.equals("17")){
-			// 2022.03.22 WOOIL - TG02ÀÇ PATHÀĞ±â
+			// 2022.03.22 WOOIL - TG02ì˜ PATHì½ê¸°
 			resultString = getCertificatePaperPath(request);
 		} else if (mode.equals("18")) {
-			// 2023.01.06 WOOIL - ÆÄÀÏÀÌ Á¸ÀçÇÏ´ÂÁö Á¡°Ë
+			// 2023.01.06 WOOIL - íŒŒì¼ì´ ì¡´ì¬í•˜ëŠ”ì§€ ì ê²€
 			resultString = getFileExistsYN(request);
 		} else if (mode.equals("19")) {
-			// 2023.03.07 WOOIL - ¼ö¼úÀÌ·ÂÁ¶È¸
+			// 2023.03.07 WOOIL - ìˆ˜ìˆ ì´ë ¥ì¡°íšŒ
 			resultString = getOpHx(request);
 		} else if (mode.equals("20")) {
-			// 2024.07.19 WOOIL - µ¿ÀÇ¼­ ¾ÆÀÌÅÛ ¸®½ºÆ® Á¶È¸(MEE¿¡¼­ »ç¿ë)
+			// 2024.07.19 WOOIL - ë™ì˜ì„œ ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì¡°íšŒ(MEEì—ì„œ ì‚¬ìš©)
 			resultString = getCcfItemList(request);
 		} else if (mode.equals("21")) {
-			// 2024.09.06 WOOIL - ¿©·¯ µ¿ÀÇ¼­¸¦ ÇÑ µ¿ÀÇ¼­·Î ¹­´Â´Ù.
+			// 2024.09.06 WOOIL - ì—¬ëŸ¬ ë™ì˜ì„œë¥¼ í•œ ë™ì˜ì„œë¡œ ë¬¶ëŠ”ë‹¤.
 			resultString = saveCertificatePage(request);
 		} else if (mode.equals("22")) {
-			// 2026.04.01 WOOIL - µ¿ÀÇ¼­°¡ »èÁ¦µÇ¾ú´ÂÁö °Ë»çÇÑ´Ù.
+			// 2026.04.01 WOOIL - ë™ì˜ì„œê°€ ì‚­ì œë˜ì—ˆëŠ”ì§€ ê²€ì‚¬í•œë‹¤.
 			resultString = getCertificateDelCheck(request);
 		} else if (mode.equals("23")) {
-			// 2026.10.14 WOOIL - µ¿ÀÇ¼­ Á¾·ù ÄÚµå¸®½ºÆ®¸¦ Á¶È¸ÇÑ´Ù.
+			// 2026.10.14 WOOIL - ë™ì˜ì„œ ì¢…ë¥˜ ì½”ë“œë¦¬ìŠ¤íŠ¸ë¥¼ ì¡°íšŒí•œë‹¤.
 			resultString = getRptcdList(request);
 		} else if (mode.equals("24")) {
-			// 2026.10.15 WOOIL - ÃÔ¿µÇÑ ÀÌ¹ÌÁö¸¦ µ¿ÀÇ¼­·Î ÀúÀåÇÑ´Ù.
+			// 2026.10.15 WOOIL - ì´¬ì˜í•œ ì´ë¯¸ì§€ë¥¼ ë™ì˜ì„œë¡œ ì €ì¥í•œë‹¤.
 			resultString = saveCertificateCamera(request);
 		} else {
 			resultString = "unimplemented method.";
@@ -129,7 +129,7 @@ public class CertificatePaperServlet extends HttpServlet {
 	}
 
 	private String getCertificatePaper(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaper", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaper", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","pid","bededt","bdiv","no_fill"};
 		MFGet instance = MFGetCertificatePaper.getInstance();
 		try {
@@ -139,7 +139,7 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCertificatePaper", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaper", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaper", "ì¢…ë£Œ");
 		}
 	}
 
@@ -206,7 +206,7 @@ public class CertificatePaperServlet extends HttpServlet {
 	}
 	
 	private String saveCertificateOrderUp(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderUp", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderUp", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid"};
 		MFPut instance = MFPutCertificateOrderUp.getInstance();
 		try {
@@ -216,12 +216,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateOrderUp", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderUp", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderUp", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateOrderDown(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderDown", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderDown", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid"};
 		MFPut instance = MFPutCertificateOrderDown.getInstance();
 		try {
@@ -231,12 +231,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateOrderDown", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderDown", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateOrderDown", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateGroup(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateGroup", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateGroup", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","ccf_group","hx_type"};
 		MFPut instance = MFPutCertificateGroup.getInstance();
 		try {
@@ -246,12 +246,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateGroup", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateGroup", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateGroup", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateNew(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateNew", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateNew", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","ccf_name","ccf_file","ccf_group","emr_scan_class"};
 		MFPut instance = MFPutCertificateNew.getInstance();
 		try {
@@ -261,12 +261,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateNew", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateNew", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateNew", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateName(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateName", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateName", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","ccf_name"};
 		MFPut instance = MFPutCertificateName.getInstance();
 		try {
@@ -276,12 +276,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateName", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateName", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateName", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateDel(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateDel", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateDel", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid"};
 		MFPut instance = MFPutCertificateDel.getInstance();
 		try {
@@ -291,12 +291,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCertificateDel", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateDel", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCertificateDel", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getCcfValues(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfValues", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfValues", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","pid","bededt","bdiv","dptcd","bedodt","u01_pk_yn","u01_opdt","u01_dptcd","u01_opseq","u01_seq","dong_exdt"};
 		MFGet instance = MFGetCcfValues.getInstance();
 		try {
@@ -306,12 +306,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCcfValues", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfValues", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfValues", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCcfItems(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCcfItems", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveCcfItems", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","ccfitems"};
 		MFPut instance = MFPutCcfItems.getInstance();
 		try {
@@ -321,12 +321,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveCcfItems", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCcfItems", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveCcfItems", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificateEmrScanClass(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","ccfid","emrscanclass"};
 		MFPut instance = MFPutCertificateEmrScanClass.getInstance();
 		try {
@@ -336,12 +336,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveEmrScanClass", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getCertificatePreSavedInfos(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePreSavedFileInfo", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePreSavedFileInfo", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bdiv","exdt","seq","pre_saved_bdiv","re_save_yn"};
 		MFGet instance = MFGetCertificatePreSavedInfos.getInstance();
 		try {
@@ -351,12 +351,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCertificatePreSavedFileInfo", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePreSavedFileInfo", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePreSavedFileInfo", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getCertificatePaperPath(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaperPath", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaperPath", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bdiv","exdt","seq"};
 		MFGet instance = MFGetCertificatePaperPath.getInstance();
 		try {
@@ -366,12 +366,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCertificatePaperPath", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaperPath", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificatePaperPath", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getFileExistsYN(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getFileExistsYN", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getFileExistsYN", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","file_name","file_type","pre_save"};
 		MFGet instance = MFGetFileExistsYN.getInstance();
 		try {
@@ -381,12 +381,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getFileExistsYN", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getFileExistsYN", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getFileExistsYN", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getOpHx(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getOpHx", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getOpHx", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt","bdiv"};
 		MFGet instance = MFGetOpHx.getInstance();
 		try {
@@ -396,12 +396,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getOpHx", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getOpHx", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getOpHx", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getCcfItemList(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfItemList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfItemList", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid"};
 		MFGet instance = MFGetCcfItemList.getInstance();
 		try {
@@ -411,12 +411,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCcfItemList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfItemList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCcfItemList", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String saveCertificatePage(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","bf_page1_ccfid","bf_page1_sub_page_list","af_page1_ccfid","af_page1_sub_page_list","ccf_group","disp_ccf_list"};
 		MFPut instance = MFPutCertificatePage.getInstance();
 		try {
@@ -426,12 +426,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "saveEmrScanClass", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "saveEmrScanClass", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getCertificateDelCheck(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificateDelCheck", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificateDelCheck", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bdiv","exdt","seq","presaved_yn"};
 		MFGet instance = MFGetCertificateDelCheck.getInstance();
 		try {
@@ -441,12 +441,12 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getCertificateDelCheck", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificateDelCheck", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getCertificateDelCheck", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getRptcdList(HttpServletRequest request){
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getRptcdList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getRptcdList", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid"};
 		MFGet instance = MFGetRptcdList.getInstance();
 		try {
@@ -456,7 +456,7 @@ public class CertificatePaperServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getRptcdList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getRptcdList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getRptcdList", "ì¢…ë£Œ");
 		}
 	}
 	

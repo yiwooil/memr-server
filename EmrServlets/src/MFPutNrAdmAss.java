@@ -76,7 +76,7 @@ public class MFPutNrAdmAss implements MFPut {
 		} catch (SQLException e) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "putData", "SQLException",
 					"SQLState=" + e.getSQLState() + ", errorCode=" + e.getErrorCode());
-			return ExceptionHelper.toJSONString(-1, "°£È£Á¤º¸Á¶»çÁö ÀúÀå Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù.");
+			return ExceptionHelper.toJSONString(-1, "ê°„í˜¸ì •ë³´ì¡°ì‚¬ì§€ ì €ì¥ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤.");
 		}
 	}
 
@@ -152,7 +152,7 @@ public class MFPutNrAdmAss implements MFPut {
 		}
 	}
 
-	// ESignVer2::GetAuthRecord¿Í °°Àº XML ¹®ÀÚ¿­À» ¼­¸í ´ë±â Ç×¸ñ¿¡ ÀúÀåÇÑ´Ù.
+	// ESignVer2::GetAuthRecordì™€ ê°™ì€ XML ë¬¸ìì—´ì„ ì„œëª… ëŒ€ê¸° í•­ëª©ì— ì €ì¥í•œë‹¤.
 	private static void prepareESign(Connection connection, String pid, String bededt, String empid, String sysdt, String systm) throws SQLException {
 		String sql = "select (select * from TV95 where PID = ? and BEDEDT = ? for xml auto) as tabledata";
 		String tableData;
@@ -239,7 +239,7 @@ public class MFPutNrAdmAss implements MFPut {
 	}
 
 	private static boolean assessmentExists(Connection connection, String pid, String bededt) throws SQLException {
-		// ±âÁ¸ Çà°ú ½Å±Ô ÇàÀÇ Å° ¹üÀ§¸¦ ¾²±â ¿Ï·á ½ÃÁ¡±îÁö Àá±Ù´Ù.
+		// ê¸°ì¡´ í–‰ê³¼ ì‹ ê·œ í–‰ì˜ í‚¤ ë²”ìœ„ë¥¼ ì“°ê¸° ì™„ë£Œ ì‹œì ê¹Œì§€ ì ê·¼ë‹¤.
 		String sql = "select 1 from tv95 with (updlock, holdlock) where pid = ? and bededt = ?";
 		PreparedStatement statement = connection.prepareStatement(sql);
 		try {

@@ -8,7 +8,7 @@ public class ExceptionHelper {
 //		this.ex=ex;
 //	}
 	public static String toJSONString(Exception ex) {
-		// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		JSONArray result = new JSONArray();
 		JSONArray status = new JSONArray();
 		JSONObject columns = null;
@@ -17,13 +17,13 @@ public class ExceptionHelper {
 		columns.put("return_code",-1);
 		columns.put("return_desc",ex.getMessage());
 		status.add(columns);
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		return result.toJSONString();
 	}
 	
 	public static String toJSONString(int code, String message) {
-		// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		JSONArray result = new JSONArray();
 		JSONArray status = new JSONArray();
 		JSONObject columns = null;
@@ -32,7 +32,7 @@ public class ExceptionHelper {
 		columns.put("return_code",code);
 		columns.put("return_desc",message);
 		status.add(columns);
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		return result.toJSONString();
 	}

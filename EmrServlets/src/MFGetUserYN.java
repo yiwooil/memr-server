@@ -22,7 +22,7 @@ public class MFGetUserYN implements MFGet {
 		String ver = (String)param.get("ver");
 		
 		if(ver==null) ver="";
-		if(userId.equalsIgnoreCase("mmsdev")) userId = "mms"; // 2022.06.14 WOOIL - mmsdevÀÌ¸é mms·Î ·Î±×ÀÎµÇµµ·Ï.
+		if(userId.equalsIgnoreCase("mmsdev")) userId = "mms"; // 2022.06.14 WOOIL - mmsdevì´ë©´ mmsë¡œ ë¡œê·¸ì¸ë˜ë„ë¡.
 		
 		//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "userId="+userId+", password="+password+", ver="+ver);
 		
@@ -45,25 +45,25 @@ public class MFGetUserYN implements MFGet {
 			if (cnt<0) {
 				returnString=rsHelper.getReturnDesc();
 			}else if(cnt==0) {
-				returnString="ÀÎ°¡µÇÁö ¾ÊÀº »ç¿ëÀÚÀÔ´Ï´Ù¨ç.";
+				returnString="ì¸ê°€ë˜ì§€ ì•Šì€ ì‚¬ìš©ìì…ë‹ˆë‹¤â‘ .";
 			}else if (cnt>0) {
-				returnString="ÀÎ°¡µÇÁö ¾ÊÀº »ç¿ëÀÚÀÔ´Ï´Ù¨è.";
+				returnString="ì¸ê°€ë˜ì§€ ì•Šì€ ì‚¬ìš©ìì…ë‹ˆë‹¤â‘¡.";
 				for(int i=0;i<cnt;i++){
 					String passwd=rsHelper.getString(i, "passwd");
-					passwd=passwd.trim(); // ºñ¹Ğ¹øÈ£µÚ¿¡ ½ºÆäÀÌ½º¹®ÀÚ°¡ ÀÖ´Â °æ¿ì°¡ ÀÖÀ½.
+					passwd=passwd.trim(); // ë¹„ë°€ë²ˆí˜¸ë’¤ì— ìŠ¤í˜ì´ìŠ¤ë¬¸ìê°€ ìˆëŠ” ê²½ìš°ê°€ ìˆìŒ.
 					if("****".equals(passwd)){
-						// ºñ¹Ğ¹øÈ£°¡ ¾ÏÈ£È­µÇ¾î ÀÖ´Ù.
-						String passwdenc=rsHelper.getString(i, "passwdenc"); // ¾ÏÈ£È­µÇ¾î ÀúÀåµÈ °ª.
+						// ë¹„ë°€ë²ˆí˜¸ê°€ ì•”í˜¸í™”ë˜ì–´ ìˆë‹¤.
+						String passwdenc=rsHelper.getString(i, "passwdenc"); // ì•”í˜¸í™”ë˜ì–´ ì €ì¥ëœ ê°’.
 						String encryption = getEncryption(hospitalId, password);
-						if(encryption.equalsIgnoreCase(passwdenc)){ // ºñ±³ÇØ¼­ ¸ÂÀ¸¸é
+						if(encryption.equalsIgnoreCase(passwdenc)){ // ë¹„êµí•´ì„œ ë§ìœ¼ë©´
 							returnString="yes";
-							if("2".equals(ver)) returnString+=rsHelper.getString(i,"usrnm"); // »ç¿ëÀÚ ÀÌ¸§À» °°ÀÌ ³Ñ±ä´Ù.
+							if("2".equals(ver)) returnString+=rsHelper.getString(i,"usrnm"); // ì‚¬ìš©ì ì´ë¦„ì„ ê°™ì´ ë„˜ê¸´ë‹¤.
 							break;
 						}
 					}else if(pwdSkpYn==true || password.equalsIgnoreCase(passwd)){
-						// ºñ¹Ğ¹øÈ£¸¦ Á¡°ËÇÏÁö ¾Ê´Â ¿É¼Ç Ãß°¡
+						// ë¹„ë°€ë²ˆí˜¸ë¥¼ ì ê²€í•˜ì§€ ì•ŠëŠ” ì˜µì…˜ ì¶”ê°€
 						returnString="yes";
-						if("2".equals(ver)) returnString+=rsHelper.getString(i,"usrnm"); // »ç¿ëÀÚ ÀÌ¸§À» °°ÀÌ ³Ñ±ä´Ù.
+						if("2".equals(ver)) returnString+=rsHelper.getString(i,"usrnm"); // ì‚¬ìš©ì ì´ë¦„ì„ ê°™ì´ ë„˜ê¸´ë‹¤.
 						break;
 					}
 				}
@@ -82,7 +82,7 @@ public class MFGetUserYN implements MFGet {
 		//	sql = "select password passwd,user_name usrnm from login_user_mast where user_id=?";
 		//}else{
 			if(existsMEMR){
-				// 2019.07.25 WOOIL - »ç¿ëÀÚ ·Î±×ÀÎ °ü¸®¸¦ ÇÒ ¼ö ÀÖµµ·Ï
+				// 2019.07.25 WOOIL - ì‚¬ìš©ì ë¡œê·¸ì¸ ê´€ë¦¬ë¥¼ í•  ìˆ˜ ìˆë„ë¡
 				sql = "select usrnm,passwd,passwdenc from ta94 where usrid=? and prjid='MEMR'";
 			}else{
 				sql = "select usrnm,passwd,passwdenc from ta94 where usrid=?";
@@ -109,10 +109,10 @@ public class MFGetUserYN implements MFGet {
 	
 	private String getEncryption(String hospitalId, String password) throws Exception {
 		SqlHelper sqlHelper = new SqlHelper(hospitalId);
-		String sql = "SELECT dbo.MFN_GET_ENCSTR('" + password + "') 'ENCRYPTION'"; // ÀÔ·ÂÇÑ ºñ¹Ğ¹øÈ£¸¦ ¾ÏÈ£È­ÇÑ´Ù.
-		String rsString = sqlHelper.executeQuery(sql); // ¾ÏÈ£È­ sql ½ÇÇà
-		ResultSetHelper rsHelper = new ResultSetHelper(rsString); // °á°ú¸¦ ±¸ÇÔ.
-		String encryption = rsHelper.getString(0, "encryption"); // ¾ÏÈ£È­µÈ °ª.
+		String sql = "SELECT dbo.MFN_GET_ENCSTR('" + password + "') 'ENCRYPTION'"; // ì…ë ¥í•œ ë¹„ë°€ë²ˆí˜¸ë¥¼ ì•”í˜¸í™”í•œë‹¤.
+		String rsString = sqlHelper.executeQuery(sql); // ì•”í˜¸í™” sql ì‹¤í–‰
+		ResultSetHelper rsHelper = new ResultSetHelper(rsString); // ê²°ê³¼ë¥¼ êµ¬í•¨.
+		String encryption = rsHelper.getString(0, "encryption"); // ì•”í˜¸í™”ëœ ê°’.
 		return encryption;
 	}
 

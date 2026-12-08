@@ -15,21 +15,21 @@ public class CommonCodeServlet extends HttpServlet {
 		
 		String resultString = "";
 		if(mode.equals("0")) {
-			// º´µ¿¸®½ºÆ®
+			// ë³‘ë™ë¦¬ìŠ¤íŠ¸
 			resultString=getWardList(request);
 		} else if (mode.equals("1")) {
-			// Áø·á°ú¸®½ºÆ®
+			// ì§„ë£Œê³¼ë¦¬ìŠ¤íŠ¸
 			resultString=getDeptList(request);
 		} else if (mode.equals("2")) {
-			// ÀÇ»ç¸®½ºÆ®
+			// ì˜ì‚¬ë¦¬ìŠ¤íŠ¸
 			resultString=getDoctList(request);
 		} else if (mode.equals("3")) {
-			// scan class ¸®½ºÆ®
+			// scan class ë¦¬ìŠ¤íŠ¸
 			resultString=getScanClassList(request);
 		} else if (mode.equals("4")) {
 			resultString=getStructedText(request);
 		} else if (mode.equals("5")) {
-			// Á÷¿ø¸®½ºÆ®
+			// ì§ì›ë¦¬ìŠ¤íŠ¸
 			resultString=getEmpList(request);
 		}
 		response.setContentType("text/html;charset=utf-8");
