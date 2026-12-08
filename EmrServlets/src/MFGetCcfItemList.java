@@ -8,7 +8,7 @@ public class MFGetCcfItemList implements MFGet  {
 	private MFGetCcfItemList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetCcfItemList getInstance(){
 		if(mInstance==null){
@@ -31,7 +31,7 @@ public class MFGetCcfItemList implements MFGet  {
 		int rowCount=0;
 		
 		String[] ary = new String[] { 
-				"pid", "pnm", "resid", "bthdt", "bthdt_mdy", "bthdt_dmy", "age", "psex", "addr", "htelno", "otelno", "ntelno", "bededt", "bedodt", "qfynm", 
+				"pid", "pnm", "resid", "resid_nomasking", "bthdt", "bthdt_mdy", "bthdt_dmy", "age", "psex", "addr", "htelno", "otelno", "ntelno", "bededt", "bedodt", "qfynm",
 				"ibdyy", "ibdmm", "ibddd", "dptcd", "dptnm", "drnm", "drnm_eng", "drsign", "gdrlcid", "sdrlcid", "logindrnm", "logindrsign", "logingdrlcid", "loginsdrlcid", 
 				"login_nm", "login_sign",
 				"ward", "wardnm", "rmid", "dxd", 
@@ -46,7 +46,7 @@ public class MFGetCcfItemList implements MFGet  {
 			rowData.add(columns);
 		}
 		
-        // ³ª¹«º´¿ø Àü¿ë
+        // ë‚˜ë¬´ë³‘ì› ì „ìš©
         if ("0051".equalsIgnoreCase(hospitalId)) {
             String[] ary_0051 = null;
             ary_0051 = new String[] { 
@@ -82,7 +82,7 @@ public class MFGetCcfItemList implements MFGet  {
     			rowData.add(columns);
     		}
         }
-        // ¹éµÎº´¿ø Àü¿ë
+        // ë°±ë‘ë³‘ì› ì „ìš©
         if ("0134".equalsIgnoreCase(hospitalId)){
             String[] ary_0134 = null;
             ary_0134 = new String[] { 
@@ -95,7 +95,7 @@ public class MFGetCcfItemList implements MFGet  {
                 "bd_1591_15",
                 "bd_1591_24",
 
-                // 2022.01.02 WOOIL - ÀÌÇÏ ¸¶ÃëÀü È¯ÀÚ Æò°¡Ç¥
+                // 2022.01.02 WOOIL - ì´í•˜ ë§ˆì·¨ì „ í™˜ì í‰ê°€í‘œ
                 "bd2_rptdt",
                 "bd2_rpttm",
                 "bd2_opdt",
@@ -179,7 +179,7 @@ public class MFGetCcfItemList implements MFGet  {
     		}
         }
         
-        // 2023.12.12 WOOIL - ºñ±Ş¿© µ¿ÀÇ¼­
+        // 2023.12.12 WOOIL - ë¹„ê¸‰ì—¬ ë™ì˜ì„œ
         String[] ary_bi_dong = new String[] { 
             "bi_no_1","bi_onm_1","bi_gumak_1",
             "bi_no_2","bi_onm_2","bi_gumak_2",
@@ -206,7 +206,7 @@ public class MFGetCcfItemList implements MFGet  {
 			rowData.add(columns);
 		}
 		
-		// 2026.04.21 WOOIL - PDF¹®¼­¿ë
+		// 2026.04.21 WOOIL - PDFë¬¸ì„œìš©
         String[] ary_pdf = new String[] { 
                 "pdf_field"
         };
@@ -220,12 +220,12 @@ public class MFGetCcfItemList implements MFGet  {
 		
 		
 
-		// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		columns = new JSONObject();
 		columns.put("return_code",rowCount);
 		columns.put("return_desc","ok");
 		status.add(columns);
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		result.add(rowData);
 		
@@ -234,131 +234,132 @@ public class MFGetCcfItemList implements MFGet  {
 	
     private String getFieldText(String field)
     {
-        if (field == "pid") return "È¯ÀÚID";
-        if (field == "pnm") return "È¯ÀÚ¸í";
-        if (field == "psex") return "¼ºº°";
-        if (field == "age") return "³ªÀÌ";
-        if (field == "resid") return "ÁÖ¹Îµî·Ï¹øÈ£";
-        if (field == "bthdt") return "»ı³â¿ùÀÏ";
-        if (field == "bthdt_mdy") return "»ı³â¿ùÀÏ(¿ù.ÀÏ.³â)";
-        if (field == "bthdt_dmy") return "»ı³â¿ùÀÏ(ÀÏ.¿ù.³â)";
-        if (field == "addr") return "ÁÖ¼Ò";
-        if (field == "htelno") return "ÀüÈ­¹øÈ£1";
-        if (field == "otelno") return "ÀüÈ­¹øÈ£2";
-        if (field == "ntelno") return "ÀüÈ­¹øÈ£3";
-        if (field == "yy") return "³âµµ(ÇöÀç)";
-        if (field == "mm") return "¿ù(ÇöÀç)";
-        if (field == "dd") return "ÀÏ(ÇöÀç)";
-        if (field == "mm_eng") return "¿µ¹®¿ù(ÇöÀç)";
-        if (field == "hhhh") return "½Ã(ÇöÀç)";
-        if (field == "mmmm") return "ºĞ(ÇöÀç)";
-        if (field == "ssss") return "ÃÊ(ÇöÀç)";
-        if (field == "yyyymmdd") return "ÇöÀçÀÏ(³â.¿ù.ÀÏ)";
-        if (field == "yyyymmdd_2") return "ÇöÀçÀÏ(yyyy³â mm¿ù ddÀÏ)";
-        if (field == "bededt") return "ÀÔ¿øÀÏÀÚ(8ÀÚ¸®)";
-        if (field == "bedodt") return "Åğ¿øÀÏÀÚ(8ÀÚ¸®)";
-        if (field == "qfynm") return "ÀÚ°İ¸í";
-        if (field == "insnm") return "º¸È£ÀÚ¸í";
-        if (field == "famrelnm") return "°ü°è";
-        if (field == "p_resid") return "º¸È£ÀÚÁÖ¹Îµî·Ï¹øÈ£";
-        if (field == "dptcd") return "Áø·á°úÄÚµå";
-        if (field == "dptnm") return "Áø·á°ú";
-        if (field == "drnm") return "ÁÖÄ¡ÀÇ";
-        if (field == "drnm_eng") return "ÁÖÄ¡ÀÇ(¿µ¹®¸í)";
-        if (field == "logindrnm") return "·Î±×ÀÎÀÇ»ç(>ÁÖÄ¡ÀÇ)";
-        if (field == "drsign") return "ÁÖÄ¡ÀÇsign";
-        if (field == "logindrsign") return "·Î±×ÀÎÀÇ»çsign(>ÁÖÄ¡ÀÇ)";
-        if (field == "gdrlcid") return "ÁÖÄ¡ÀÇ¸éÇã¹øÈ£";
-        if (field == "logingdrlcid") return "·Î±×ÀÎÀÇ»ç¸éÇã¹øÈ£(>ÁÖÄ¡ÀÇ)";
-        if (field == "sdrlcid") return "ÁÖÄ¡ÀÇÀü¹®ÀÇ¹øÈ£";
-        if (field == "loginsdrlcid") return "·Î±×ÀÎÀÇ»çÀü¹®ÀÇ¹øÈ£(>ÁÖÄ¡ÀÇ)";
-        if (field == "login_nm") return "·Î±×ÀÎ»ç¿ëÀÚ_¸í";
-        if (field == "login_sign") return "·Î±×ÀÎ»ç¿ëÀÚ_»çÀÎ";
-        if (field == "ward") return "º´½Ç(º´µ¿-º´½Ç)";
-        if (field == "wardnm") return "º´µ¿¸í"; // 2024.07.19 WOOIL - Ãß°¡
-        if (field == "rmid") return "º´½ÇID"; // 2024.07.19 WOOIL - Ãß°¡
-        if (field == "maddr") return "º¸È£ÀÚÁÖ¼Ò";
-        if (field == "ibdyy") return "³âµµ(ÀÔ¿ø)";
-        if (field == "ibdmm") return "¿ù(ÀÔ¿ø)";
-        if (field == "ibddd") return "ÀÏ(ÀÔ¿ø)";
-        if (field == "rsvop") return "¼ö¼ú¸í";
-        if (field == "rsvdacd") return "¼ö¼úÀüÁø´Ü";
-        if (field == "rsvopdt") return "¼ö¼ú(¿¹Á¤)ÀÏ(8ÀÚ¸®)";
-        if (field == "rsvopdt_ymd") return "¼ö¼ú(¿¹Á¤)ÀÏ(³â¿ùÀÏÇ¥½Ã)";
-        if (field == "rsvopdptnm") return "¼ö¼ú°ú";
-        if (field == "rsvopdrnm") return "¼ö¼úÀÇ¸í";
-        if (field == "dxd") return "ÁÖÁø´Ü¸í";
+        if (field == "pid") return "í™˜ìID";
+        if (field == "pnm") return "í™˜ìëª…";
+        if (field == "psex") return "ì„±ë³„";
+        if (field == "age") return "ë‚˜ì´";
+        if (field == "resid") return "ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸";
+        if ("resid_nomasking".equals(field)) return "ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸(ë§ˆìŠ¤í‚¹ ì—†ìŒ)";
+        if (field == "bthdt") return "ìƒë…„ì›”ì¼";
+        if (field == "bthdt_mdy") return "ìƒë…„ì›”ì¼(ì›”.ì¼.ë…„)";
+        if (field == "bthdt_dmy") return "ìƒë…„ì›”ì¼(ì¼.ì›”.ë…„)";
+        if (field == "addr") return "ì£¼ì†Œ";
+        if (field == "htelno") return "ì „í™”ë²ˆí˜¸1";
+        if (field == "otelno") return "ì „í™”ë²ˆí˜¸2";
+        if (field == "ntelno") return "ì „í™”ë²ˆí˜¸3";
+        if (field == "yy") return "ë…„ë„(í˜„ì¬)";
+        if (field == "mm") return "ì›”(í˜„ì¬)";
+        if (field == "dd") return "ì¼(í˜„ì¬)";
+        if (field == "mm_eng") return "ì˜ë¬¸ì›”(í˜„ì¬)";
+        if (field == "hhhh") return "ì‹œ(í˜„ì¬)";
+        if (field == "mmmm") return "ë¶„(í˜„ì¬)";
+        if (field == "ssss") return "ì´ˆ(í˜„ì¬)";
+        if (field == "yyyymmdd") return "í˜„ì¬ì¼(ë…„.ì›”.ì¼)";
+        if (field == "yyyymmdd_2") return "í˜„ì¬ì¼(yyyyë…„ mmì›” ddì¼)";
+        if (field == "bededt") return "ì…ì›ì¼ì(8ìë¦¬)";
+        if (field == "bedodt") return "í‡´ì›ì¼ì(8ìë¦¬)";
+        if (field == "qfynm") return "ìê²©ëª…";
+        if (field == "insnm") return "ë³´í˜¸ìëª…";
+        if (field == "famrelnm") return "ê´€ê³„";
+        if (field == "p_resid") return "ë³´í˜¸ìì£¼ë¯¼ë“±ë¡ë²ˆí˜¸";
+        if (field == "dptcd") return "ì§„ë£Œê³¼ì½”ë“œ";
+        if (field == "dptnm") return "ì§„ë£Œê³¼";
+        if (field == "drnm") return "ì£¼ì¹˜ì˜";
+        if (field == "drnm_eng") return "ì£¼ì¹˜ì˜(ì˜ë¬¸ëª…)";
+        if (field == "logindrnm") return "ë¡œê·¸ì¸ì˜ì‚¬(>ì£¼ì¹˜ì˜)";
+        if (field == "drsign") return "ì£¼ì¹˜ì˜sign";
+        if (field == "logindrsign") return "ë¡œê·¸ì¸ì˜ì‚¬sign(>ì£¼ì¹˜ì˜)";
+        if (field == "gdrlcid") return "ì£¼ì¹˜ì˜ë©´í—ˆë²ˆí˜¸";
+        if (field == "logingdrlcid") return "ë¡œê·¸ì¸ì˜ì‚¬ë©´í—ˆë²ˆí˜¸(>ì£¼ì¹˜ì˜)";
+        if (field == "sdrlcid") return "ì£¼ì¹˜ì˜ì „ë¬¸ì˜ë²ˆí˜¸";
+        if (field == "loginsdrlcid") return "ë¡œê·¸ì¸ì˜ì‚¬ì „ë¬¸ì˜ë²ˆí˜¸(>ì£¼ì¹˜ì˜)";
+        if (field == "login_nm") return "ë¡œê·¸ì¸ì‚¬ìš©ì_ëª…";
+        if (field == "login_sign") return "ë¡œê·¸ì¸ì‚¬ìš©ì_ì‚¬ì¸";
+        if (field == "ward") return "ë³‘ì‹¤(ë³‘ë™-ë³‘ì‹¤)";
+        if (field == "wardnm") return "ë³‘ë™ëª…"; // 2024.07.19 WOOIL - ì¶”ê°€
+        if (field == "rmid") return "ë³‘ì‹¤ID"; // 2024.07.19 WOOIL - ì¶”ê°€
+        if (field == "maddr") return "ë³´í˜¸ìì£¼ì†Œ";
+        if (field == "ibdyy") return "ë…„ë„(ì…ì›)";
+        if (field == "ibdmm") return "ì›”(ì…ì›)";
+        if (field == "ibddd") return "ì¼(ì…ì›)";
+        if (field == "rsvop") return "ìˆ˜ìˆ ëª…";
+        if (field == "rsvdacd") return "ìˆ˜ìˆ ì „ì§„ë‹¨";
+        if (field == "rsvopdt") return "ìˆ˜ìˆ (ì˜ˆì •)ì¼(8ìë¦¬)";
+        if (field == "rsvopdt_ymd") return "ìˆ˜ìˆ (ì˜ˆì •)ì¼(ë…„ì›”ì¼í‘œì‹œ)";
+        if (field == "rsvopdptnm") return "ìˆ˜ìˆ ê³¼";
+        if (field == "rsvopdrnm") return "ìˆ˜ìˆ ì˜ëª…";
+        if (field == "dxd") return "ì£¼ì§„ë‹¨ëª…";
 
-        if (field == "rsvop_2nd") return "¼ö¼ú¸í(µÎ¹øÂ°)"; // 2023.10.19 WOOIL - Ãß°¡
-        if (field == "rsvdacd_2nd") return "¼ö¼ú Áø´Ü¸í(µÎ¹øÂ°)"; // 2024.09.24 WOOIL - Ãß°¡
+        if (field == "rsvop_2nd") return "ìˆ˜ìˆ ëª…(ë‘ë²ˆì§¸)"; // 2023.10.19 WOOIL - ì¶”ê°€
+        if (field == "rsvdacd_2nd") return "ìˆ˜ìˆ  ì§„ë‹¨ëª…(ë‘ë²ˆì§¸)"; // 2024.09.24 WOOIL - ì¶”ê°€
 
-        // ³ª¹«º´¿ù¿¡¼­ »ç¿ëÇÏ´Â ÇÊµå
-        if (field == "disetc1") return "°íÇ÷¾Ğ³»¿ë";
-        if (field == "disetc2") return "´ç´¢º´³»¿ë";
-        if (field == "disetc3") return "½ÉÀåÁúÈ¯³»¿ë";
-        if (field == "disetc4") return "È£Èí±â°èÁúÈ°³»¿ë";
-        if (field == "disetc5") return "½ÅÀåÁúÈ¯³»¿ë";
-        if (field == "disetc6") return "¾Ï³»¿ë";
-        if (field == "disetc7") return "°£ÁúÈ¯³»¿ë";
-        if (field == "disetc8") return "³úÇ÷°üÁúÈ¯³»¿ë";
-        if (field == "disetc9") return "³ì³»Àå³»¿ë";
-        if (field == "disetc10") return "Àü¸³¼±ºñ´ë³»¿ë";
-        if (field == "disetc11") return "Ç÷¾×ÀÀ°íÁúÈ¯³»¿ë";
-        if (field == "disetc12") return "±âÅ¸ÁúÈ¯³»¿ë";
-        if (field == "opration") return "¼ö¼ú·Â À¯Ã¼Å©";
-        if (field == "opretc") return "¼ö¼ú·Â À¯³»¿ë";
-        if (field == "medetc1") return "Ç×Ç÷¼ÒÆÇ³»¿ë";
-        if (field == "medetc2") return "°æ±¸Ç÷´ç³»¿ë";
-        if (field == "medetc3") return "º¹¿ë¾à¹°±âÅ¸³»¿ë";
-        if (field == "specetc1") return "¾Ë·¹¸£±â³»¿ë";
-        if (field == "specetc5") return "±âÅ¸±âÅ¸³»¿ë";
-        if (field == "dischk1") return "°íÇ÷¾ĞÃ¼Å©";
-        if (field == "dischk2") return "´ç´¢º´Ã¼Å©";
-        if (field == "dischk3") return "½ÉÀåÁúÈ¯Ã¼Å©";
-        if (field == "dischk4") return "È£Èí±âÁúÈ¯Ã¼Å©";
-        if (field == "dischk5") return "½ÅÀåÁúÈ¯Ã¼Å©";
-        if (field == "dischk6") return "¾ÏÃ¼Å©";
-        if (field == "dischk7") return "°£ÁúÈ¯Ã¼Å©";
-        if (field == "dischk8") return "³úÇ÷°üÁúÈ¯Ã¼Å©";
-        if (field == "dischk9") return "³ì³»ÀåÃ¼Å©";
-        if (field == "dischk10") return "Àü¸³¼±ºñ´ëÃ¼Å©";
-        if (field == "dischk11") return "Ç÷¾×ÀÀ°íÁúÈ¯Ã¼Å©";
-        if (field == "dischk12") return "±âÅ¸ÁúÈ¯Ã¼Å©";
-        if (field == "medchk1") return "Ç×Ç÷¼ÒÆÇÃ¼Å©";
-        if (field == "medchk2") return "°æ±¸Ç÷´çÃ¼Å©";
-        if (field == "medchk3") return "º¹¿ë¾à¹°±âÅ¸Ã¼Å©";
-        if (field == "specchk1") return "¾Ë·¹¸£±âÃ¼Å©";
-        if (field == "specchk2") return "±âµµÀÌ»óÃ¼Å©";
-        if (field == "specchk3") return "ÅÎ°üÀıÀå¾ÖÃ¼Å©";
-        if (field == "specchk5") return "±âÅ¸±âÅ¸Ã¼Å©";
-        if (field == "esigned") return "(ÀüÀÚ¼­¸íµÊ)";
-        if (field == "nonmed") return "ÇØ´ç»çÇ×¾øÀ½"; // 2021.01.21 WOOIL
-        if (field == "stopdt") return "ÀÏÀüÁßÁö"; // 2021.01.21 WOOIL
-        if (field == "namu_rsvdt") return "³»½Ã°æ¿¹¾àÀÏ"; // 2021.02.15 WOOIL
+        // ë‚˜ë¬´ë³‘ì›”ì—ì„œ ì‚¬ìš©í•˜ëŠ” í•„ë“œ
+        if (field == "disetc1") return "ê³ í˜ˆì••ë‚´ìš©";
+        if (field == "disetc2") return "ë‹¹ë‡¨ë³‘ë‚´ìš©";
+        if (field == "disetc3") return "ì‹¬ì¥ì§ˆí™˜ë‚´ìš©";
+        if (field == "disetc4") return "í˜¸í¡ê¸°ê³„ì§ˆí™œë‚´ìš©";
+        if (field == "disetc5") return "ì‹ ì¥ì§ˆí™˜ë‚´ìš©";
+        if (field == "disetc6") return "ì•”ë‚´ìš©";
+        if (field == "disetc7") return "ê°„ì§ˆí™˜ë‚´ìš©";
+        if (field == "disetc8") return "ë‡Œí˜ˆê´€ì§ˆí™˜ë‚´ìš©";
+        if (field == "disetc9") return "ë…¹ë‚´ì¥ë‚´ìš©";
+        if (field == "disetc10") return "ì „ë¦½ì„ ë¹„ëŒ€ë‚´ìš©";
+        if (field == "disetc11") return "í˜ˆì•¡ì‘ê³ ì§ˆí™˜ë‚´ìš©";
+        if (field == "disetc12") return "ê¸°íƒ€ì§ˆí™˜ë‚´ìš©";
+        if (field == "opration") return "ìˆ˜ìˆ ë ¥ ìœ ì²´í¬";
+        if (field == "opretc") return "ìˆ˜ìˆ ë ¥ ìœ ë‚´ìš©";
+        if (field == "medetc1") return "í•­í˜ˆì†ŒíŒë‚´ìš©";
+        if (field == "medetc2") return "ê²½êµ¬í˜ˆë‹¹ë‚´ìš©";
+        if (field == "medetc3") return "ë³µìš©ì•½ë¬¼ê¸°íƒ€ë‚´ìš©";
+        if (field == "specetc1") return "ì•Œë ˆë¥´ê¸°ë‚´ìš©";
+        if (field == "specetc5") return "ê¸°íƒ€ê¸°íƒ€ë‚´ìš©";
+        if (field == "dischk1") return "ê³ í˜ˆì••ì²´í¬";
+        if (field == "dischk2") return "ë‹¹ë‡¨ë³‘ì²´í¬";
+        if (field == "dischk3") return "ì‹¬ì¥ì§ˆí™˜ì²´í¬";
+        if (field == "dischk4") return "í˜¸í¡ê¸°ì§ˆí™˜ì²´í¬";
+        if (field == "dischk5") return "ì‹ ì¥ì§ˆí™˜ì²´í¬";
+        if (field == "dischk6") return "ì•”ì²´í¬";
+        if (field == "dischk7") return "ê°„ì§ˆí™˜ì²´í¬";
+        if (field == "dischk8") return "ë‡Œí˜ˆê´€ì§ˆí™˜ì²´í¬";
+        if (field == "dischk9") return "ë…¹ë‚´ì¥ì²´í¬";
+        if (field == "dischk10") return "ì „ë¦½ì„ ë¹„ëŒ€ì²´í¬";
+        if (field == "dischk11") return "í˜ˆì•¡ì‘ê³ ì§ˆí™˜ì²´í¬";
+        if (field == "dischk12") return "ê¸°íƒ€ì§ˆí™˜ì²´í¬";
+        if (field == "medchk1") return "í•­í˜ˆì†ŒíŒì²´í¬";
+        if (field == "medchk2") return "ê²½êµ¬í˜ˆë‹¹ì²´í¬";
+        if (field == "medchk3") return "ë³µìš©ì•½ë¬¼ê¸°íƒ€ì²´í¬";
+        if (field == "specchk1") return "ì•Œë ˆë¥´ê¸°ì²´í¬";
+        if (field == "specchk2") return "ê¸°ë„ì´ìƒì²´í¬";
+        if (field == "specchk3") return "í„±ê´€ì ˆì¥ì• ì²´í¬";
+        if (field == "specchk5") return "ê¸°íƒ€ê¸°íƒ€ì²´í¬";
+        if (field == "esigned") return "(ì „ìì„œëª…ë¨)";
+        if (field == "nonmed") return "í•´ë‹¹ì‚¬í•­ì—†ìŒ"; // 2021.01.21 WOOIL
+        if (field == "stopdt") return "ì¼ì „ì¤‘ì§€"; // 2021.01.21 WOOIL
+        if (field == "namu_rsvdt") return "ë‚´ì‹œê²½ì˜ˆì•½ì¼"; // 2021.02.15 WOOIL
 
-        // ¹éµÎº´¿ø ¿ë
-        if (field == "bd_1591_5") return "SP.È¯ÀÚ¼º¸í"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_9") return "SP.ÀÇ»ç¸í"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_22") return "SP.¼ºº°"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_23") return "SP.³ªÀÌ"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_11") return "SP.¼ö¼úÀÏ"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_14") return "SP.¼ö¼ú¸í"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_15") return "SP.³»¿ë"; // 2021.07.27 WOOIL
-        if (field == "bd_1591_24") return "SP.ÁÖÄ¡ÀÇ"; // 2021.07.27 WOOIL
+        // ë°±ë‘ë³‘ì› ìš©
+        if (field == "bd_1591_5") return "SP.í™˜ìì„±ëª…"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_9") return "SP.ì˜ì‚¬ëª…"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_22") return "SP.ì„±ë³„"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_23") return "SP.ë‚˜ì´"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_11") return "SP.ìˆ˜ìˆ ì¼"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_14") return "SP.ìˆ˜ìˆ ëª…"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_15") return "SP.ë‚´ìš©"; // 2021.07.27 WOOIL
+        if (field == "bd_1591_24") return "SP.ì£¼ì¹˜ì˜"; // 2021.07.27 WOOIL
 
-        // 2023.01.02 WOOIL - ¹éµÎº´¿ø ¸¶ÃëÀü È¯ÀÚ Æò°¡Ç¥
-        if (field == "bd2_rptdt") return "BD2.ÀÛ¼ºÀÏÀÚ";
-        if (field == "bd2_rpttm") return "BD2.ÀÛ¼º½Ã°£";
-        if (field == "bd2_opdt") return "BD2.¼ö¼úÀÏÀÚ";
-        if (field == "bd2_opnm") return "BD2.¼ö¼ú¸í";
-        if (field == "bd2_dxnm") return "BD2.Áø´Ü¸í";
-        if (field == "bd2_preop1") return "BD2.Ç÷¾Ğ(¼öÃà±â)";
-        if (field == "bd2_preop2") return "BD2.Ç÷¾Ğ(ÀÌ¿Ï±â)";
-        if (field == "bd2_preop3") return "BD2.¸Æ¹Ú";
-        if (field == "bd2_preop4") return "BD2.È£Èí";
-        if (field == "bd2_preop5") return "BD2.Ã¼¿Â";
-        if (field == "bd2_preop6") return "BD2.½ÅÀå";
-        if (field == "bd2_preop7") return "BD2.Ã¼Áß";
+        // 2023.01.02 WOOIL - ë°±ë‘ë³‘ì› ë§ˆì·¨ì „ í™˜ì í‰ê°€í‘œ
+        if (field == "bd2_rptdt") return "BD2.ì‘ì„±ì¼ì";
+        if (field == "bd2_rpttm") return "BD2.ì‘ì„±ì‹œê°„";
+        if (field == "bd2_opdt") return "BD2.ìˆ˜ìˆ ì¼ì";
+        if (field == "bd2_opnm") return "BD2.ìˆ˜ìˆ ëª…";
+        if (field == "bd2_dxnm") return "BD2.ì§„ë‹¨ëª…";
+        if (field == "bd2_preop1") return "BD2.í˜ˆì••(ìˆ˜ì¶•ê¸°)";
+        if (field == "bd2_preop2") return "BD2.í˜ˆì••(ì´ì™„ê¸°)";
+        if (field == "bd2_preop3") return "BD2.ë§¥ë°•";
+        if (field == "bd2_preop4") return "BD2.í˜¸í¡";
+        if (field == "bd2_preop5") return "BD2.ì²´ì˜¨";
+        if (field == "bd2_preop6") return "BD2.ì‹ ì¥";
+        if (field == "bd2_preop7") return "BD2.ì²´ì¤‘";
         if (field == "bd2_bmi") return "BD2.BMI";
         if (field == "bd2_gumsa1") return "BD2.Chest X-ray";
         if (field == "bd2_gumsa2") return "BD2.EKG";
@@ -373,103 +374,103 @@ public class MFGetCcfItemList implements MFGet  {
         if (field == "bd2_gumsa11") return "BD2.VDRL";
         if (field == "bd2_gumsa12") return "BD2.GOT/GPT";
         if (field == "bd2_gumsa13") return "BD2.HCV/Ab";
-        if (field == "bd2_rh") return "BD2.Ç÷¾×Çü";
+        if (field == "bd2_rh") return "BD2.í˜ˆì•¡í˜•";
         if (field == "bd2_dise1") return "BD2.DM";
         if (field == "bd2_dise2") return "BD2.HTN";
         if (field == "bd2_dise3") return "BD2.Asthma";
         if (field == "bd2_dise4") return "BD2.Thyroid dz";
         if (field == "bd2_dise5") return "BD2.Allergy";
-        if (field == "bd2_dise6") return "BD2.¾øÀ½";
-        if (field == "bd2_dise7") return "BD2.±âÅ¸";
-        if (field == "bd2_disetxt") return "BD2.±âÅ¸³»¿ë";
-        if (field == "bd2_ophis") return "BD2.°ú°Å¼ö¼úÆ¯ÀÌ»çÇ×¾øÀ½";
-        if (field == "bd2_ophistxt") return "BD2.°ú°Å¼ö¼ú";
-        if (field == "bd2_bigo") return "BD2.°ú°Å¼ö¼úºñ°í";
+        if (field == "bd2_dise6") return "BD2.ì—†ìŒ";
+        if (field == "bd2_dise7") return "BD2.ê¸°íƒ€";
+        if (field == "bd2_disetxt") return "BD2.ê¸°íƒ€ë‚´ìš©";
+        if (field == "bd2_ophis") return "BD2.ê³¼ê±°ìˆ˜ìˆ íŠ¹ì´ì‚¬í•­ì—†ìŒ";
+        if (field == "bd2_ophistxt") return "BD2.ê³¼ê±°ìˆ˜ìˆ ";
+        if (field == "bd2_bigo") return "BD2.ê³¼ê±°ìˆ˜ìˆ ë¹„ê³ ";
         if (field == "bd2_asa1") return "BD2.ASA class1";
         if (field == "bd2_asa2") return "BD2.ASA class2";
         if (field == "bd2_asa3") return "BD2.ASA class3";
         if (field == "bd2_asa4") return "BD2.ASA class4";
         if (field == "bd2_asa5") return "BD2.ASA class5";
         if (field == "bd2_asa6") return "BD2.ASA Emergency";
-        if (field == "bd2_mallampati1") return "BD2.»ó±âµµ Class1";
-        if (field == "bd2_mallampati2") return "BD2.»ó±âµµ Class2";
-        if (field == "bd2_mallampati3") return "BD2.»ó±âµµ Class3";
-        if (field == "bd2_mallampati4") return "BD2.»ó±âµµ Class4";
-        if (field == "bd2_aneplan1") return "BD2.¸¶Ãë°èÈ¹ Gen";
-        if (field == "bd2_aneplan2") return "BD2.¸¶Ãë°èÈ¹ Spinal";
-        if (field == "bd2_aneplan3") return "BD2.¸¶Ãë°èÈ¹ Epidural";
-        if (field == "bd2_aneplan4") return "BD2.¸¶Ãë°èÈ¹ BPB";
-        if (field == "bd2_aneplan5") return "BD2.¸¶Ãë°èÈ¹ IV Gen";
-        if (field == "bd2_aneplan6") return "BD2.¸¶Ãë°èÈ¹ ±âÅ¸";
-        if (field == "bd2_drug_allergy1") return "BD2.¾à¹° ¾Ë·¹¸£±â NO";
-        if (field == "bd2_drug_allergy2") return "BD2.¾à¹° ¾Ë·¹¸£±â YES";
+        if (field == "bd2_mallampati1") return "BD2.ìƒê¸°ë„ Class1";
+        if (field == "bd2_mallampati2") return "BD2.ìƒê¸°ë„ Class2";
+        if (field == "bd2_mallampati3") return "BD2.ìƒê¸°ë„ Class3";
+        if (field == "bd2_mallampati4") return "BD2.ìƒê¸°ë„ Class4";
+        if (field == "bd2_aneplan1") return "BD2.ë§ˆì·¨ê³„íš Gen";
+        if (field == "bd2_aneplan2") return "BD2.ë§ˆì·¨ê³„íš Spinal";
+        if (field == "bd2_aneplan3") return "BD2.ë§ˆì·¨ê³„íš Epidural";
+        if (field == "bd2_aneplan4") return "BD2.ë§ˆì·¨ê³„íš BPB";
+        if (field == "bd2_aneplan5") return "BD2.ë§ˆì·¨ê³„íš IV Gen";
+        if (field == "bd2_aneplan6") return "BD2.ë§ˆì·¨ê³„íš ê¸°íƒ€";
+        if (field == "bd2_drug_allergy1") return "BD2.ì•½ë¬¼ ì•Œë ˆë¥´ê¸° NO";
+        if (field == "bd2_drug_allergy2") return "BD2.ì•½ë¬¼ ì•Œë ˆë¥´ê¸° YES";
         if (field == "bd2_medication1") return "BD2.Medication NO";
         if (field == "bd2_medication2") return "BD2.Medication YES";
-        if (field == "bd2_drug_his") return "BD2.Drug Hx ºñ°í";
+        if (field == "bd2_drug_his") return "BD2.Drug Hx ë¹„ê³ ";
         if (field == "bd2_neck_ex1") return "BD2.Neck Good";
         if (field == "bd2_neck_ex2") return "BD2.Neck Poor";
         if (field == "bd2_mouth1") return "BD2.Mouth Good";
         if (field == "bd2_mouth2") return "BD2.Mouth Poor";
         if (field == "bd2_teeth_ex1") return "BD2.Teeth Good";
         if (field == "bd2_teeth_ex2") return "BD2.Teeth Poor";
-        if (field == "bd2_alcoh1") return "BD2.À½ÁÖ NO";
-        if (field == "bd2_alcoh2") return "BD2.À½ÁÖ YES";
-        if (field == "bd2_alcoh3") return "BD2.À½ÁÖ ³»¿ë";
-        if (field == "bd2_smoke1") return "BD2.Èí¿¬ NO";
-        if (field == "bd2_smoke2") return "BD2.Èí¿¬ YES";
-        if (field == "bd2_smoke3") return "BD2.Èí¿¬ ³»¿ë";
-        if (field == "bd2_neck") return "BD2.±âµµ»óÅÂ ºñ°í";
-        if (field == "bd2_anedrnm") return "BD2.¸¶ÃëÀÇ¼º¸í";
+        if (field == "bd2_alcoh1") return "BD2.ìŒì£¼ NO";
+        if (field == "bd2_alcoh2") return "BD2.ìŒì£¼ YES";
+        if (field == "bd2_alcoh3") return "BD2.ìŒì£¼ ë‚´ìš©";
+        if (field == "bd2_smoke1") return "BD2.í¡ì—° NO";
+        if (field == "bd2_smoke2") return "BD2.í¡ì—° YES";
+        if (field == "bd2_smoke3") return "BD2.í¡ì—° ë‚´ìš©";
+        if (field == "bd2_neck") return "BD2.ê¸°ë„ìƒíƒœ ë¹„ê³ ";
+        if (field == "bd2_anedrnm") return "BD2.ë§ˆì·¨ì˜ì„±ëª…";
 
-        // 2023.12.12 WOOIL - ºñ±Ş¿© »ç¿ë µ¿ÀÇ¼­
-        if (field == "bi_no_1") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 1";
-        if (field == "bi_onm_1") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 1";
-        if (field == "bi_gumak_1") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 1";
-        if (field == "bi_no_2") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 2";
-        if (field == "bi_onm_2") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 2";
-        if (field == "bi_gumak_2") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 2";
-        if (field == "bi_no_3") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 3";
-        if (field == "bi_onm_3") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 3";
-        if (field == "bi_gumak_3") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 3";
-        if (field == "bi_no_4") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 4";
-        if (field == "bi_onm_4") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 4";
-        if (field == "bi_gumak_4") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 4";
-        if (field == "bi_no_5") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 5";
-        if (field == "bi_onm_5") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 5";
-        if (field == "bi_gumak_5") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 5";
-        if (field == "bi_no_6") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 6";
-        if (field == "bi_onm_6") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 6";
-        if (field == "bi_gumak_6") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 6";
-        if (field == "bi_no_7") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 7";
-        if (field == "bi_onm_7") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 7";
-        if (field == "bi_gumak_7") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 7";
-        if (field == "bi_no_8") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 8";
-        if (field == "bi_onm_8") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 8";
-        if (field == "bi_gumak_8") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 8";
-        if (field == "bi_no_9") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 9";
-        if (field == "bi_onm_9") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 9";
-        if (field == "bi_gumak_9") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 9";
-        if (field == "bi_no_10") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 10";
-        if (field == "bi_onm_10") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 10";
-        if (field == "bi_gumak_10") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 10";
-        if (field == "bi_no_11") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 11";
-        if (field == "bi_onm_11") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 11";
-        if (field == "bi_gumak_11") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 11";
-        if (field == "bi_no_12") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 12";
-        if (field == "bi_onm_12") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 12";
-        if (field == "bi_gumak_12") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 12";
-        if (field == "bi_no_13") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 13";
-        if (field == "bi_onm_13") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 13";
-        if (field == "bi_gumak_13") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 13";
-        if (field == "bi_no_14") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 14";
-        if (field == "bi_onm_14") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 14";
-        if (field == "bi_gumak_14") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 14";
-        if (field == "bi_no_15") return "ºñ±Ş¿© µ¿ÀÇ¼­ no 15";
-        if (field == "bi_onm_15") return "ºñ±Ş¿© µ¿ÀÇ¼­ ¸íÄª 15";
-        if (field == "bi_gumak_15") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× 15";
-        if (field == "bi_gumak_tot") return "ºñ±Ş¿© µ¿ÀÇ¼­ ±İ¾× ÇÕ°è";
+        // 2023.12.12 WOOIL - ë¹„ê¸‰ì—¬ ì‚¬ìš© ë™ì˜ì„œ
+        if (field == "bi_no_1") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 1";
+        if (field == "bi_onm_1") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 1";
+        if (field == "bi_gumak_1") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 1";
+        if (field == "bi_no_2") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 2";
+        if (field == "bi_onm_2") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 2";
+        if (field == "bi_gumak_2") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 2";
+        if (field == "bi_no_3") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 3";
+        if (field == "bi_onm_3") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 3";
+        if (field == "bi_gumak_3") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 3";
+        if (field == "bi_no_4") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 4";
+        if (field == "bi_onm_4") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 4";
+        if (field == "bi_gumak_4") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 4";
+        if (field == "bi_no_5") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 5";
+        if (field == "bi_onm_5") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 5";
+        if (field == "bi_gumak_5") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 5";
+        if (field == "bi_no_6") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 6";
+        if (field == "bi_onm_6") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 6";
+        if (field == "bi_gumak_6") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 6";
+        if (field == "bi_no_7") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 7";
+        if (field == "bi_onm_7") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 7";
+        if (field == "bi_gumak_7") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 7";
+        if (field == "bi_no_8") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 8";
+        if (field == "bi_onm_8") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 8";
+        if (field == "bi_gumak_8") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 8";
+        if (field == "bi_no_9") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 9";
+        if (field == "bi_onm_9") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 9";
+        if (field == "bi_gumak_9") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 9";
+        if (field == "bi_no_10") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 10";
+        if (field == "bi_onm_10") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 10";
+        if (field == "bi_gumak_10") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 10";
+        if (field == "bi_no_11") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 11";
+        if (field == "bi_onm_11") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 11";
+        if (field == "bi_gumak_11") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 11";
+        if (field == "bi_no_12") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 12";
+        if (field == "bi_onm_12") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 12";
+        if (field == "bi_gumak_12") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 12";
+        if (field == "bi_no_13") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 13";
+        if (field == "bi_onm_13") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 13";
+        if (field == "bi_gumak_13") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 13";
+        if (field == "bi_no_14") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 14";
+        if (field == "bi_onm_14") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 14";
+        if (field == "bi_gumak_14") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 14";
+        if (field == "bi_no_15") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ no 15";
+        if (field == "bi_onm_15") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ëª…ì¹­ 15";
+        if (field == "bi_gumak_15") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ 15";
+        if (field == "bi_gumak_tot") return "ë¹„ê¸‰ì—¬ ë™ì˜ì„œ ê¸ˆì•¡ í•©ê³„";
         
-        if (field == "pdf_field") return "PDF ÇÊµå";
+        if (field == "pdf_field") return "PDF í•„ë“œ";
 
         return field;
     }
