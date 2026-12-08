@@ -26,7 +26,7 @@ public class MFPutCcfItems implements MFPut {
 		
 		SqlHelper sqlHelper = new SqlHelper(hospitalId);
 		
-		// ±âÁ¸³»¿ª»èÁ¦
+		// ê¸°ì¡´ë‚´ì—­ì‚­ì œ
 		HashMap<Integer, Object>para = new HashMap<Integer, Object>();
 		boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 		String sql = "";
@@ -45,7 +45,7 @@ public class MFPutCcfItems implements MFPut {
 			sql2 = "insert into ta88a(mst1cd,mst2cd,mst3cd,mst4cd,cdnm,fld1qty,fld2qty,fld3qty,fld4qty,fld1cd,fld2cd,fld3cd) values('EMR','FORM',?,?,?,?,?,?,?,?,?,?)";
 		//}
 		
-		ccfItems += ":"; // ¿À·ù¹æÁö¿ë
+		ccfItems += ":"; // ì˜¤ë¥˜ë°©ì§€ìš©
 		String[] itemArray = ccfItems.split(":");
 		int itemArrayCount = itemArray.length;
 		for(int i=0;i<itemArrayCount;i++){

@@ -19,19 +19,19 @@ public class NoticeServlet extends HttpServlet {
 		String resultString="";
 
 		if (mode.equals("0")) {
-			// °øÁö»çÇ× ÀüÃ¼¸®½ºÆ®
+			// ê³µì§€ì‚¬í•­ ì „ì²´ë¦¬ìŠ¤íŠ¸
 			resultString = getNoticeList(request);
 		}
 		else if (mode.equals("1")) {
-			// °øÁö»çÇ× ³»¿ë
+			// ê³µì§€ì‚¬í•­ ë‚´ìš©
 			resultString = getNoticeDetail(request);
 		}
 		else if (mode.equals("2")) {
-			// »õ·Î¿î °øÁö»çÇ×ÀÌ ÀÖ´ÂÁö ¾ø´ÂÁö?
+			// ìƒˆë¡œìš´ ê³µì§€ì‚¬í•­ì´ ìˆëŠ”ì§€ ì—†ëŠ”ì§€?
 			resultString = getNoticeYN(request);
 		}
 		else if (mode.equals("3")) {
-			// °øÁö»çÇ× ÀüÃ¼¸®½ºÆ®. ¸®½ºÆ® ¿ë
+			// ê³µì§€ì‚¬í•­ ì „ì²´ë¦¬ìŠ¤íŠ¸. ë¦¬ìŠ¤íŠ¸ ìš©
 			resultString = getNoticeList2(request);
 		}
 		
@@ -50,8 +50,8 @@ public class NoticeServlet extends HttpServlet {
 		MFGet instance = MFGetNoticeListHtml.getInstance();
 		try {
 			HashMap<String,Object>param = Utility.getParaMap(paraKeys, request);
-			param.put("servername", request.getServerName()); // ¼­¹öip
-			param.put("serverport", request.getServerPort()); // ¼­¹öport
+			param.put("servername", request.getServerName()); // ì„œë²„ip
+			param.put("serverport", request.getServerPort()); // ì„œë²„port
 			return instance.getData(param);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

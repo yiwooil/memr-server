@@ -13,7 +13,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 	private MFGetSignedCertificatePicList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetSignedCertificatePicList getInstance(){
 		if(mInstance==null){
@@ -53,7 +53,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "pid="+pid+", exdt="+exdt+", seq="+seq);
 			if(interfaceTableYn){
 				sql =
-					"select '»çÁøÆÄÀÏ' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
+					"select 'ì‚¬ì§„íŒŒì¼' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
 					"  from signed_consent_form_hist g02 " +
 					" where g02.pat_id=?" +
 					"   and g02.scan_date=?" +
@@ -61,7 +61,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 					"   and g02.scan_class='ZZ01'";
 			}else{
 				sql =
-					"select '»çÁøÆÄÀÏ' title, path,exdt,seq,bfexdt,bfseq " +
+					"select 'ì‚¬ì§„íŒŒì¼' title, path,exdt,seq,bfexdt,bfseq " +
 					"  from tg02 g02 " +
 					" where g02.pid=?" +
 					"   and g02.exdt=?" +
@@ -82,14 +82,14 @@ public class MFGetSignedCertificatePicList implements MFGet {
 			String bfExdt="";
 			String bfSeq="";
 			
-			// µ¿ÀÇ¼­°¡ ÀÖÀ¸¸é ÁøÇà.
+			// ë™ì˜ì„œê°€ ìˆìœ¼ë©´ ì§„í–‰.
 			if (rs.next()) {
 				new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "exdt="+rs.getString("exdt")+", seq="+rs.getString("seq")+", bfexdt="+rs.getString("bfexdt")+", bfseq"+rs.getString("bfseq"));
 				//path=rs.getString("path");
-				// ÀÓ½ÃÀúÀå³»¿ª¿¡ ´ëÇÑ ¿¬°áÅ°
+				// ì„ì‹œì €ì¥ë‚´ì—­ì— ëŒ€í•œ ì—°ê²°í‚¤
 				bfExdt=rs.getString("bfexdt");
 				bfSeq=rs.getString("bfseq");
-				// µ¿ÀÇ¼­¿¡ ¿¬°áµÈ »çÁø
+				// ë™ì˜ì„œì— ì—°ê²°ëœ ì‚¬ì§„
 				int idx=0;
 				if(interfaceTableYn){
 					sql2 = "select file_path pic_path from signed_consent_form_pic_hist where pat_id=? and scan_date=? and scan_seq=? and scan_class='ZZ01' order by pic_seq";
@@ -124,7 +124,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 					//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "picPath = " + picPath + ", " + isFile);
 					if(!isFile)break;
 
-					// ÆÄÀÏÀÌ ÀÖ´Â °æ¿ì¸¸...
+					// íŒŒì¼ì´ ìˆëŠ” ê²½ìš°ë§Œ...
 					rowCount++;
 					columns = new JSONObject();
 					for(int i=0;i<rs.getMetaData().getColumnCount();i++) {
@@ -139,17 +139,17 @@ public class MFGetSignedCertificatePicList implements MFGet {
 			rs.close();
 			pstmt.close();
 			
-			// ÀÓ½ÃÀúÀåµÈ ³»¿ªÀÌ ÀÖ´ÂÁö Ã£¾Æº»´Ù.
+			// ì„ì‹œì €ì¥ëœ ë‚´ì—­ì´ ìˆëŠ”ì§€ ì°¾ì•„ë³¸ë‹¤.
 			String orgExdt="";
 			String orgSeq="";
 			while(true){
-				// ÀÓ½ÃÀúÀå³»¿ªÀÌ ¾øÀ¸¸é Á¾·á
+				// ì„ì‹œì €ì¥ë‚´ì—­ì´ ì—†ìœ¼ë©´ ì¢…ë£Œ
 				if("".equalsIgnoreCase(bfExdt)) break;
 				if("".equalsIgnoreCase(bfSeq)) break;
-				// Ã£¾Æº»´Ù.
+				// ì°¾ì•„ë³¸ë‹¤.
 				if(interfaceTableYn){
 					sql =
-						"select '»çÁøÆÄÀÏ' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
+						"select 'ì‚¬ì§„íŒŒì¼' title, file_path path,scan_date exdt,scan_seq seq,bf_scan_date bfexdt,bf_scan_seq bfseq " +
 						"  from presaved_consent_form_hist g02 " +
 						" where g02.pat_id=?" +
 						"   and g02.scan_date=?" +
@@ -157,7 +157,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 						"   and g02.scan_class='ZZ01'";
 				}else{
 					sql =
-						"select '»çÁøÆÄÀÏ' title, path,exdt,seq,bfexdt,bfseq " +
+						"select 'ì‚¬ì§„íŒŒì¼' title, path,exdt,seq,bfexdt,bfseq " +
 						"  from tg02t g02 " +
 						" where g02.pid=?" +
 						"   and g02.exdt=?" +
@@ -177,7 +177,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 					bfSeq="";
 				}else{
 					new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "exdt="+rs.getString("exdt")+", seq="+rs.getString("seq")+", bfexdt="+rs.getString("bfexdt")+", bfseq"+rs.getString("bfseq"));
-					// »çÁøÀ» Ã£´Â´Ù.
+					// ì‚¬ì§„ì„ ì°¾ëŠ”ë‹¤.
 					int idx=0;
 					if(interfaceTableYn){
 						sql2 = "select file_path pic_path from presaved_consent_form_pic_hist where pat_id=? and scan_date=? and scan_seq=? and scan_class='ZZ01' order by pic_seq";
@@ -209,7 +209,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 					bfSeq=rs.getString("bfseq");
 					orgExdt=rs.getString("exdt");
 					orgSeq=rs.getString("seq");
-					// ÀÚ·á°¡ Àß¸ø¹ß»ıÇÑ °æ¿ì°¡ ÀÖÀ½.
+					// ìë£Œê°€ ì˜ëª»ë°œìƒí•œ ê²½ìš°ê°€ ìˆìŒ.
 					if(bfExdt.equalsIgnoreCase(orgExdt) && bfSeq.equalsIgnoreCase(orgSeq)){
 						bfExdt="";
 						bfSeq="";
@@ -222,7 +222,7 @@ public class MFGetSignedCertificatePicList implements MFGet {
 						//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "picPath = " + picPath + ", " + isFile);
 						if(!isFile)break;
 
-						// ÆÄÀÏÀÌ ÀÖ´Â °æ¿ì¸¸...
+						// íŒŒì¼ì´ ìˆëŠ” ê²½ìš°ë§Œ...
 						rowCount++;
 						columns = new JSONObject();
 						for(int i=0;i<rs.getMetaData().getColumnCount();i++) {
@@ -239,24 +239,24 @@ public class MFGetSignedCertificatePicList implements MFGet {
 			}
 			
 			con.close();
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			
 			return result.toJSONString();
 		} catch(Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getData", "Exception", ex.getLocalizedMessage());
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",-1);
 			columns.put("return_desc",ex.getMessage());
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			
 			return result.toJSONString();

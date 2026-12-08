@@ -11,7 +11,7 @@ public class MFGetInPatientSearchList implements MFGet {
 	private MFGetInPatientSearchList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientSearchList getInstance(){
 		if(mInstance==null){
@@ -31,32 +31,32 @@ public class MFGetInPatientSearchList implements MFGet {
 		String searchText = (String)param.get("searchtext");
 		String exdt = (String)param.get("exdt");
 		String exdtto = (String)param.get("exdtto"); // 2023.03.27 WOOIL - 
-		String searchiofg = (String)param.get("searchiofg"); // 2025.08.07 WOOIL - 0:¿Ü·¡+ÀÔ¿ø 1:¿Ü·¡¸¸ 2:ÀÔ¿ø¸¸
+		String searchiofg = (String)param.get("searchiofg"); // 2025.08.07 WOOIL - 0:ì™¸ë˜+ì…ì› 1:ì™¸ë˜ë§Œ 2:ì…ì›ë§Œ
 		
 		if(exdt==null) exdt="";
 		if(exdtto==null) exdtto=exdt;
 		if(searchiofg==null) searchiofg="0";
 		
-		String pidYn = ""; // È¯ÀÚid°Ë»öÀÎÁö
-		String pnmYn = ""; // È¯ÀÚ¸í°Ë»öÀÎÁö
-		String residYn = ""; // ÁÖ¹Î¹øÈ£°Ë»öÀÎÁö
+		String pidYn = ""; // í™˜ìidê²€ìƒ‰ì¸ì§€
+		String pnmYn = ""; // í™˜ìëª…ê²€ìƒ‰ì¸ì§€
+		String residYn = ""; // ì£¼ë¯¼ë²ˆí˜¸ê²€ìƒ‰ì¸ì§€
 		
 		if(searchText.length()==9 && (searchText.startsWith("T")||searchText.startsWith("t"))){
-			// T·Î ½ÃÀÛÇÏ°í 9ÀÚ¸®ÀÌ¸é È¯ÀÚID·Î °Ë»ö.
+			// Të¡œ ì‹œì‘í•˜ê³  9ìë¦¬ì´ë©´ í™˜ìIDë¡œ ê²€ìƒ‰.
 			pidYn = "Y";
 			pnmYn = "";
 			residYn = "";
 		}else if(searchText.matches("\\d{9}")){
-			// 9ÀÚ¸® ¼ıÀÚÀÌ¸é È¯ÀÚID·Î °Ë»ö.
+			// 9ìë¦¬ ìˆ«ìì´ë©´ í™˜ìIDë¡œ ê²€ìƒ‰.
 			pidYn = "Y";
 			pnmYn = "";
 			residYn = "";
 		}else if(searchText.matches("\\d{6}")){
-			// 6ÀÚ¸® ¼ıÀÚÀÌ¸é ÁÖ¹Î¹øÈ£ ¾Õ 6ÀÚ¸®¿Í È¯ÀÚid·Î °Ë»ö.
+			// 6ìë¦¬ ìˆ«ìì´ë©´ ì£¼ë¯¼ë²ˆí˜¸ ì• 6ìë¦¬ì™€ í™˜ìidë¡œ ê²€ìƒ‰.
 			pidYn = "Y";
 			pnmYn = "";
 			residYn = "";
-			// 6ÀÚ¸® ¼ıÀÚÀÌ°í ÀÏÀÚ Çü½ÄÀÎ °æ¿ì¸¸ ÁÖ¹Î¹øÈ£ ¾ÕÀÚ¸®·Î °£ÁÖÇÑ´Ù.
+			// 6ìë¦¬ ìˆ«ìì´ê³  ì¼ì í˜•ì‹ì¸ ê²½ìš°ë§Œ ì£¼ë¯¼ë²ˆí˜¸ ì•ìë¦¬ë¡œ ê°„ì£¼í•œë‹¤.
 			SimpleDateFormat sdf = new SimpleDateFormat("yyMMdd");
 			sdf.setLenient(false);
 			try{
@@ -64,18 +64,18 @@ public class MFGetInPatientSearchList implements MFGet {
 				residYn = "Y";
 			}catch(Exception ex){}
 		}else if(searchText.matches("\\d+")){
-			// ¸ğµÎ ¼ıÀÚÀÓ È¯ÀÚid·Î °Ë»ö.
+			// ëª¨ë‘ ìˆ«ìì„ í™˜ìidë¡œ ê²€ìƒ‰.
 			pidYn = "Y";
 			pnmYn = "";
 			residYn = "";
 		}else{
-			// È¯ÀÚ¸íÀ¸·Î °Ë»ö.
+			// í™˜ìëª…ìœ¼ë¡œ ê²€ìƒ‰.
 			pidYn = "";
 			pnmYn = "Y";
 			residYn = "";
 		}
 		
-		// È¯ÀÚID°Ë»öÀ» 9ÀÚ·Î ÇÏ±âÀ§ÇÑ Ã³¸®
+		// í™˜ìIDê²€ìƒ‰ì„ 9ìë¡œ í•˜ê¸°ìœ„í•œ ì²˜ë¦¬
 		String pidText = "";
 		String pnmText = "";
 		String residText = "";
@@ -107,27 +107,27 @@ public class MFGetInPatientSearchList implements MFGet {
 			sql=getSql(sortOrder,exdt,searchiofg,pidYn,pnmYn,residYn);
  
 			if("".equals(exdt)){
-				// ÇöÀç Àç¿øÈ¯ÀÚ Áß¿¡¼­ °Ë»ö. 
-				// È­¸é¿¡ Áø·áÀÏÀÚ°¡ Ãß°¡µÇÁö ¾ÊÀº ¾Û¿¡¼­ È£ÃâÇÒ °æ¿ì¸¦ ´ëºñÇÏ±â À§ÇÑ ¿ëµµÀÓ.
-				if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ÀÌ¸§
-				if("Y".equals(residYn)) para.put(++idx, residText); // ÁÖ¹Î¹øÈ£ 6ÀÚ¸®
-				if("Y".equals(pidYn)) para.put(++idx, pidText); // È¯ÀÚID
+				// í˜„ì¬ ì¬ì›í™˜ì ì¤‘ì—ì„œ ê²€ìƒ‰. 
+				// í™”ë©´ì— ì§„ë£Œì¼ìê°€ ì¶”ê°€ë˜ì§€ ì•Šì€ ì•±ì—ì„œ í˜¸ì¶œí•  ê²½ìš°ë¥¼ ëŒ€ë¹„í•˜ê¸° ìœ„í•œ ìš©ë„ì„.
+				if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ì´ë¦„
+				if("Y".equals(residYn)) para.put(++idx, residText); // ì£¼ë¯¼ë²ˆí˜¸ 6ìë¦¬
+				if("Y".equals(pidYn)) para.put(++idx, pidText); // í™˜ìID
 			}else{
-				// ¿Ü·¡ Á¢¼öÈ¯ÀÚÁß¿¡¼­ °Ë»ö(½ÃÀÛÀÏ~Á¾·áÀÏ)
+				// ì™¸ë˜ ì ‘ìˆ˜í™˜ìì¤‘ì—ì„œ ê²€ìƒ‰(ì‹œì‘ì¼~ì¢…ë£Œì¼)
 				para.put(++idx, exdt);
 				para.put(++idx, exdtto);
-				if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ÀÌ¸§
-				if("Y".equals(residYn)) para.put(++idx, residText); // ÁÖ¹Î¹øÈ£ 6ÀÚ¸®
-				if("Y".equals(pidYn)) para.put(++idx, pidText); // È¯ÀÚID
-				// Àç¿ø È¯ÀÚÁß¿¡¼­ °Ë»ö(½ÃÀÛÀÏ~Á¾·áÀÏ)
+				if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ì´ë¦„
+				if("Y".equals(residYn)) para.put(++idx, residText); // ì£¼ë¯¼ë²ˆí˜¸ 6ìë¦¬
+				if("Y".equals(pidYn)) para.put(++idx, pidText); // í™˜ìID
+				// ì¬ì› í™˜ìì¤‘ì—ì„œ ê²€ìƒ‰(ì‹œì‘ì¼~ì¢…ë£Œì¼)
 				if("0".equals(searchiofg)){
-					// iofg=0 ÀÎ °æ¿ì¸¸ ¿Ü·¡+ÀÔ¿ø¿¡¼­ °Ë»öÇÏ¹Ç·Î ÀÌ ºí·°ÀÌ ÇÊ¿äÇÔ.
-					//           ¾Æ´Ï¸é ¿Ü·¡³ª ÀÔ¿ø Áß ÇÏ³ª¸¸ °Ë»öÇÏ¹Ç·Î ÀÌ ºí·°ÀÌ ÇÊ¿ä¾øÀ½.
+					// iofg=0 ì¸ ê²½ìš°ë§Œ ì™¸ë˜+ì…ì›ì—ì„œ ê²€ìƒ‰í•˜ë¯€ë¡œ ì´ ë¸”ëŸ­ì´ í•„ìš”í•¨.
+					//           ì•„ë‹ˆë©´ ì™¸ë˜ë‚˜ ì…ì› ì¤‘ í•˜ë‚˜ë§Œ ê²€ìƒ‰í•˜ë¯€ë¡œ ì´ ë¸”ëŸ­ì´ í•„ìš”ì—†ìŒ.
 					para.put(++idx, exdt);
 					para.put(++idx, exdtto);
-					if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ÀÌ¸§
-					if("Y".equals(residYn)) para.put(++idx, residText); // ÁÖ¹Î¹øÈ£ 6ÀÚ¸®
-					if("Y".equals(pidYn)) para.put(++idx, pidText); // È¯ÀÚID
+					if("Y".equals(pnmYn)) para.put(++idx, pnmText + "%"); // ì´ë¦„
+					if("Y".equals(residYn)) para.put(++idx, residText); // ì£¼ë¯¼ë²ˆí˜¸ 6ìë¦¬
+					if("Y".equals(pidYn)) para.put(++idx, pidText); // í™˜ìID
 				}
 			}
 			
@@ -150,7 +150,7 @@ public class MFGetInPatientSearchList implements MFGet {
 		key+=","+searchiofg+","+pidYn+","+pnmYn+","+residYn;
 		if(sqlMap.containsKey(key)==false){
 			if("".equals(exdt)){
-				// 2023.03.27 WOOIL - ÀÏÀÚ°¡ ¾øÀ¸¸é(È­¸é¿¡ ÀÏÀÚ°¡ ¾øÀ¸¸é) Àç¿øÈ¯ÀÚ¿¡¼­¸¸ Ã£´Â´Ù.
+				// 2023.03.27 WOOIL - ì¼ìê°€ ì—†ìœ¼ë©´(í™”ë©´ì— ì¼ìê°€ ì—†ìœ¼ë©´) ì¬ì›í™˜ìì—ì„œë§Œ ì°¾ëŠ”ë‹¤.
 				String sql = "";
 				sql += "select a01.pnm";
 				sql += "     , a01.psex";
@@ -186,10 +186,10 @@ public class MFGetInPatientSearchList implements MFGet {
 				}
 				sqlMap.put(key, sql);
 			}else{
-				// 2023.03.27 WOOIL - ÀÏÀÚ ¹üÀ§¿¡ ¿Ü·¡ Á¢¼ö È¯ÀÚ¿Í Àç¿ø È¯ÀÚ¸¦ Ã£´Â´Ù.
+				// 2023.03.27 WOOIL - ì¼ì ë²”ìœ„ì— ì™¸ë˜ ì ‘ìˆ˜ í™˜ìì™€ ì¬ì› í™˜ìë¥¼ ì°¾ëŠ”ë‹¤.
 				String sql = "";
 				if("0".equals(searchiofg)||"1".equals(searchiofg)){
-					// ¿Ü·¡+ÀÔ¿ø ÀÌ°Å³ª ¿Ü·¡¸¸
+					// ì™¸ë˜+ì…ì› ì´ê±°ë‚˜ ì™¸ë˜ë§Œ
 					sql += "select a01.pnm" + "\r\n";
 					sql += "     , a01.psex" + "\r\n";
 					sql += "     , s21.dptcd" + "\r\n";
@@ -197,7 +197,7 @@ public class MFGetInPatientSearchList implements MFGet {
 					sql += "     , s21.pid" + "\r\n";
 					sql += "     , s21.hms as bedodt" + "\r\n";
 					sql += "     , convert(varchar,dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112))) as age" + "\r\n";
-					sql += "     , case when s21.dptcd='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" + "\r\n";
+					sql += "     , case when s21.dptcd='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" + "\r\n";
 					sql += "     , (select a07.drnm from ta07 a07 (nolock) where a07.drid=s21.drid) as pdrnm" + "\r\n";
 					sql += "     , s21.qfycd as qfycd" + "\r\n";
 					sql += "     , (select a88.cdnm from ta88 a88 (nolock) where a88.mst1cd='a' and a88.mst2cd='26' and a88.mst3cd=s21.qfycd) as qfycdnm" + "\r\n";
@@ -227,11 +227,11 @@ public class MFGetInPatientSearchList implements MFGet {
 					sql += "   and isnull(s21.ccfg,'') in ('','0')" + "\r\n";
 				}
 				if("0".equals(searchiofg)){
-					// ¿Ü·¡+ÀÔ¿ø
+					// ì™¸ë˜+ì…ì›
 					sql += " union all " + "\r\n";
 				}
 				if("0".equals(searchiofg)||"2".equals(searchiofg)){
-					// ¿Ü·¡+ÀÔ¿ø ÀÌ°Å³ª ÀÔ¿ø¸¸
+					// ì™¸ë˜+ì…ì› ì´ê±°ë‚˜ ì…ì›ë§Œ
 					sql += "select a01.pnm" + "\r\n";
 					sql += "     , a01.psex" + "\r\n";
 					sql += "     , a04.dptcd" + "\r\n";

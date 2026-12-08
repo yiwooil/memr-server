@@ -18,7 +18,7 @@ public class TA04Server implements Runnable {
 		if(serverRunning) return;
 		serverRunning = true;
 		
-		// º´¿øid¸¦ ºÒ·¯¿Â´Ù. ÇÑ ¼­¹ö¿¡¼­ ¿©·¯ º´¿øÀ» Ã³¸®ÇÏ´Â °æ¿ì¸¦ ´ëºñÇÑ ÀÛ¾÷.
+		// ë³‘ì›idë¥¼ ë¶ˆëŸ¬ì˜¨ë‹¤. í•œ ì„œë²„ì—ì„œ ì—¬ëŸ¬ ë³‘ì›ì„ ì²˜ë¦¬í•˜ëŠ” ê²½ìš°ë¥¼ ëŒ€ë¹„í•œ ì‘ì—….
 		List<String> hosList=getHosList();
 		System.out.println(Utility.getCurrentDateTime() + " : TA04Server " + hosList);
 		
@@ -30,8 +30,8 @@ public class TA04Server implements Runnable {
 				String hospitalid=hosList.get(i);
 				new TA04ServerThread(hospitalid, turnno).run();
 			}
-			sleep(600); // 600ÃÊ = 10ºĞ
-			//sleep(30); // <-- Å×½ºÆ®ÇÒ¶§
+			sleep(600); // 600ì´ˆ = 10ë¶„
+			//sleep(30); // <-- í…ŒìŠ¤íŠ¸í• ë•Œ
 		}
 	}
 	

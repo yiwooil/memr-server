@@ -45,7 +45,7 @@ public class MFGetNoticeDetail  implements MFGet {
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
 				returnString.append(rs.getReturnDesc());
@@ -56,25 +56,25 @@ public class MFGetNoticeDetail  implements MFGet {
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
-				returnString.append("³»¿ëÀÌ  ¾ø½À´Ï´Ù.");
+				returnString.append("ë‚´ìš©ì´  ì—†ìŠµë‹ˆë‹¤.");
 				returnString.append("</body>");
 				returnString.append("</html>");
 			}
 			else {
 				String comment=rs.getString(0,"comment");
-				// ¿£ÅÍ¹®ÀÚÃ³¸®
+				// ì—”í„°ë¬¸ìì²˜ë¦¬
 				comment = comment.replace("\n", "<br>");
-				// °ø¹é¹®ÀÚÃ³¸®
+				// ê³µë°±ë¬¸ìì²˜ë¦¬
 				comment = comment.replace(" ", "&nbsp;");
 				comment = comment.replace("%", "&#37;");
 				
 				returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 				returnString.append("<html>");
 				returnString.append("<head>");
-				returnString.append("<title>°øÁö»çÇ×</title>");
+				returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 				returnString.append("</head>");
 				returnString.append("<body>");
 				returnString.append("<font bold=true>");
@@ -93,7 +93,7 @@ public class MFGetNoticeDetail  implements MFGet {
 			returnString.append("<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />");
 			returnString.append("<html>");
 			returnString.append("<head>");
-			returnString.append("<title>°øÁö»çÇ×</title>");
+			returnString.append("<title>ê³µì§€ì‚¬í•­</title>");
 			returnString.append("</head>");
 			returnString.append("<body>");
 			returnString.append(ex.getMessage());

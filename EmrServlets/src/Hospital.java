@@ -10,32 +10,32 @@ public class Hospital {
 	public String mp4Url;
 	public String picUrl;
 	public String interfaceTableYn;
-//	public String tprTableSepYn; // ºñÆ®¿¡¼­´Â tprÀÌ °¢°¢ÀÇ Å×ÀÌºí·Î ºĞ¸®µÇ¾îÀÖÀ½.
-//	public String tprTableBedInDateNoYn; // ºñÆ®¿¡¼­´Â tpr¿¡ ÀÔ¿øÀÏÀÌ ¾øÀ½.
-//	public String chartHistTableBedInDateNoYn; // ºñÆ®¿¡¼­´Â Â÷Æ®¿¡ ÀÔ¿øÀÏÀÌ ¾øÀ½.
-	public String emrCompany; // emr ¾÷Ã¼
-	public String emrScanUrl; // emr ¾÷Ã¼°¡ ÁöÁ¤ÇÑ µ¿ÀÇ¼­ÀÌ¹ÌÁö Æú´õ. °ªÀÌ ¾øÀ¸¸é ÀúÀåµÇÁö ¾Ê´Â´Ù.
-	public String emrScanUrlFormat; // emr¾÷Ã¼°¡ ÁöÁ¤ÇÑ µ¿ÀÇ¼­ Æú´õ »ı¼º ±ÔÄ¢
-	public String emrDateFormat; // ºñÆ®¿¡¼­ ÀÏÀÚ¸¦ yyyy-mm-dd ·Î °ü¸®ÇÏ¿© ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÑ ¿ëµµ
-	public String emrTimeFormat; // ºñÆ®¿¡¼­ ½Ã°£À» hh:mm:ss ·Î °ü¸®ÇÏ¿© ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÑ ¿ëµµ
-	public String emrResidFormat; // ºñÆ®¿¡¼­ ÁÖ¹Î¹øÈ£¸¦ 123456-1234567·Î °ü¸®ÇÏ¿© ÀÌ¸¦ Ã³¸®ÇÏ±â À§ÇÑ ¿ëµµ
+//	public String tprTableSepYn; // ë¹„íŠ¸ì—ì„œëŠ” tprì´ ê°ê°ì˜ í…Œì´ë¸”ë¡œ ë¶„ë¦¬ë˜ì–´ìˆìŒ.
+//	public String tprTableBedInDateNoYn; // ë¹„íŠ¸ì—ì„œëŠ” tprì— ì…ì›ì¼ì´ ì—†ìŒ.
+//	public String chartHistTableBedInDateNoYn; // ë¹„íŠ¸ì—ì„œëŠ” ì°¨íŠ¸ì— ì…ì›ì¼ì´ ì—†ìŒ.
+	public String emrCompany; // emr ì—…ì²´
+	public String emrScanUrl; // emr ì—…ì²´ê°€ ì§€ì •í•œ ë™ì˜ì„œì´ë¯¸ì§€ í´ë”. ê°’ì´ ì—†ìœ¼ë©´ ì €ì¥ë˜ì§€ ì•ŠëŠ”ë‹¤.
+	public String emrScanUrlFormat; // emrì—…ì²´ê°€ ì§€ì •í•œ ë™ì˜ì„œ í´ë” ìƒì„± ê·œì¹™
+	public String emrDateFormat; // ë¹„íŠ¸ì—ì„œ ì¼ìë¥¼ yyyy-mm-dd ë¡œ ê´€ë¦¬í•˜ì—¬ ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•œ ìš©ë„
+	public String emrTimeFormat; // ë¹„íŠ¸ì—ì„œ ì‹œê°„ì„ hh:mm:ss ë¡œ ê´€ë¦¬í•˜ì—¬ ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•œ ìš©ë„
+	public String emrResidFormat; // ë¹„íŠ¸ì—ì„œ ì£¼ë¯¼ë²ˆí˜¸ë¥¼ 123456-1234567ë¡œ ê´€ë¦¬í•˜ì—¬ ì´ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•œ ìš©ë„
 //	public String hosLogoImageFile;
 //	public String hosLogoImageUrl;
-	public String inPatientListDoctDeptnmYn; // Àç¿øÈ¯ÀÚ¸®½ºÆ®Á¶È¸½Ã ÀÇ»çÄÃ·³¿¡ ºÎ¼­¸íÀ» Ãâ·ÂÇÒÁö ¿©ºÎ(ºñÆ®¿ë)
-	public String inPatientListDoctPopupButtonHideYn; // Àç¿øÈ¯ÀÚ¸®½ºÆ®Á¶È¸È­¸é¿¡ ÀÇ»ç°Ë»ö¹öÆ° ¼û±è¿©ºÎ
-	public String tprEditButtonHideYn; // TPRÈ­¸é¿¡¼­ µî·Ï¹öÆ° ¼û±è¿©ºÎ
-	public String pwdSkpYn; // ·Î±×ÀÎ½Ã ºñ¹Ğ¹øÈ£ Ã¼Å©¸¦ ÇÏÁö ¾Ê´ÂÁö¿©ºÎ
-	public String jainComPidLen; // ÀÚÀÎÄÄÀÎ °æ¿ì È¯ÀÚ1ÀÇ ±æÀÌ(º´¿ø¸¶´Ù ´Ù¸§) 
-	public String fileNamePrefix; // TG02ÀÇ PATH¿¡ ÀúÀåÇÒ ¶§ Ãß°¡ÇÒ °æ·Î. ÆÄÀÏÀ» ÀúÀåÇÏ´Â ¹°¸®ÀûÀÎ À§Ä¡´Â ¾Æ´Ô.
-	public String fileNamePrefixPresave; // TG02TÀÇ PATH¿¡ ÀúÀåÇÒ ¶§ Ãß°¡ÇÒ °æ·Î. ÆÄÀÏÀ» ÀúÀåÇÏ´Â ¹°¸®ÀûÀÎ À§Ä¡´Â ¾Æ´Ô.
-	public String fileNamePrefixPic; // TG02PICÀÇ PATH¿¡ ÀúÀåÇÒ ¶§ Ãß°¡ÇÒ °æ·Î. ÆÄÀÏÀ» ÀúÀåÇÏ´Â ¹°¸®ÀûÀÎ À§Ä¡´Â ¾Æ´Ô.
-	public String fileNamePrefixMP4; // TG02MP4ÀÇ PATH¿¡ ÀúÀåÇÒ ¶§ Ãß°¡ÇÒ °æ·Î. ÆÄÀÏÀ» ÀúÀåÇÏ´Â ¹°¸®ÀûÀÎ À§Ä¡´Â ¾Æ´Ô.
-	public String patientSafeCheckYn; // È¯ÀÚ¾ÈÀü°ü¸®¸¦ »ç¿ëÇÏ´ÂÁö ¿©ºÎ
-	public String certificateHideYn; // µ¿ÀÇ¼­¸¦ »ç¿ëÇÏÁö ¾ÊÀ»Áö ¿©ºÎ
-	public String collapseYn; // 2024.04.23 WOOIL - µ¿ÀÇ¼­ ¸®½ºÆ®¸¦ ±âº» ÆîÄ¡Áö ¾ÊÀ»Áö ¿©ºÎ
-	public String useDrSignTable; // 2025.08.12 WOOIL - ÀÇ»ç »çÀÎÀ» Å×ÀÌºí¿¡¼­ ÀĞÀ»Áö ¿©ºÎ
-	public String barcodeScannerYn; // 2026.01.29 WOOIL - È¯ÀÚ¾ÈÀü°ü¸® È­¸é¿¡¼­ ³»Àå Ä«¸Ş¶ó·Î ¹ÙÄÚµå¸¦ ÀĞÀ»Áö ¿©ºÎ
-	public String nrChartAiYn; // 2026.03.20 WOOIL - °£È£±â·ÏÁö¿¡ AI±â´É È°¼ºÈ­ ¿©ºÎ
-	public String presavedConsentFormListCollapseYn; // 2026.05.13 WOOIL - ÀÓ½ÃÀúÀåµ¿ÀÇ¼­¸®¼­Æ® Á¶È¸½Ã µ¿ÀÇ¼­+È¯ÀÚ¸íÀÎ °æ¿ì µ¿ÀÇ¼­º°·Î Á¢Çô¼­ Á¶È¸µÇ´ÂÁö ¿©ºÎ
-	public String nrAdmAssYn; // 2026.12.02 WOOIL - °£È£Á¤º¸Á¶»çÁö »ç¿ë¿©ºÎ
+	public String inPatientListDoctDeptnmYn; // ì¬ì›í™˜ìë¦¬ìŠ¤íŠ¸ì¡°íšŒì‹œ ì˜ì‚¬ì»¬ëŸ¼ì— ë¶€ì„œëª…ì„ ì¶œë ¥í• ì§€ ì—¬ë¶€(ë¹„íŠ¸ìš©)
+	public String inPatientListDoctPopupButtonHideYn; // ì¬ì›í™˜ìë¦¬ìŠ¤íŠ¸ì¡°íšŒí™”ë©´ì— ì˜ì‚¬ê²€ìƒ‰ë²„íŠ¼ ìˆ¨ê¹€ì—¬ë¶€
+	public String tprEditButtonHideYn; // TPRí™”ë©´ì—ì„œ ë“±ë¡ë²„íŠ¼ ìˆ¨ê¹€ì—¬ë¶€
+	public String pwdSkpYn; // ë¡œê·¸ì¸ì‹œ ë¹„ë°€ë²ˆí˜¸ ì²´í¬ë¥¼ í•˜ì§€ ì•ŠëŠ”ì§€ì—¬ë¶€
+	public String jainComPidLen; // ìì¸ì»´ì¸ ê²½ìš° í™˜ì1ì˜ ê¸¸ì´(ë³‘ì›ë§ˆë‹¤ ë‹¤ë¦„) 
+	public String fileNamePrefix; // TG02ì˜ PATHì— ì €ì¥í•  ë•Œ ì¶”ê°€í•  ê²½ë¡œ. íŒŒì¼ì„ ì €ì¥í•˜ëŠ” ë¬¼ë¦¬ì ì¸ ìœ„ì¹˜ëŠ” ì•„ë‹˜.
+	public String fileNamePrefixPresave; // TG02Tì˜ PATHì— ì €ì¥í•  ë•Œ ì¶”ê°€í•  ê²½ë¡œ. íŒŒì¼ì„ ì €ì¥í•˜ëŠ” ë¬¼ë¦¬ì ì¸ ìœ„ì¹˜ëŠ” ì•„ë‹˜.
+	public String fileNamePrefixPic; // TG02PICì˜ PATHì— ì €ì¥í•  ë•Œ ì¶”ê°€í•  ê²½ë¡œ. íŒŒì¼ì„ ì €ì¥í•˜ëŠ” ë¬¼ë¦¬ì ì¸ ìœ„ì¹˜ëŠ” ì•„ë‹˜.
+	public String fileNamePrefixMP4; // TG02MP4ì˜ PATHì— ì €ì¥í•  ë•Œ ì¶”ê°€í•  ê²½ë¡œ. íŒŒì¼ì„ ì €ì¥í•˜ëŠ” ë¬¼ë¦¬ì ì¸ ìœ„ì¹˜ëŠ” ì•„ë‹˜.
+	public String patientSafeCheckYn; // í™˜ìì•ˆì „ê´€ë¦¬ë¥¼ ì‚¬ìš©í•˜ëŠ”ì§€ ì—¬ë¶€
+	public String certificateHideYn; // ë™ì˜ì„œë¥¼ ì‚¬ìš©í•˜ì§€ ì•Šì„ì§€ ì—¬ë¶€
+	public String collapseYn; // 2024.04.23 WOOIL - ë™ì˜ì„œ ë¦¬ìŠ¤íŠ¸ë¥¼ ê¸°ë³¸ í¼ì¹˜ì§€ ì•Šì„ì§€ ì—¬ë¶€
+	public String useDrSignTable; // 2025.08.12 WOOIL - ì˜ì‚¬ ì‚¬ì¸ì„ í…Œì´ë¸”ì—ì„œ ì½ì„ì§€ ì—¬ë¶€
+	public String barcodeScannerYn; // 2026.01.29 WOOIL - í™˜ìì•ˆì „ê´€ë¦¬ í™”ë©´ì—ì„œ ë‚´ì¥ ì¹´ë©”ë¼ë¡œ ë°”ì½”ë“œë¥¼ ì½ì„ì§€ ì—¬ë¶€
+	public String nrChartAiYn; // 2026.03.20 WOOIL - ê°„í˜¸ê¸°ë¡ì§€ì— AIê¸°ëŠ¥ í™œì„±í™” ì—¬ë¶€
+	public String presavedConsentFormListCollapseYn; // 2026.05.13 WOOIL - ì„ì‹œì €ì¥ë™ì˜ì„œë¦¬ì„œíŠ¸ ì¡°íšŒì‹œ ë™ì˜ì„œ+í™˜ìëª…ì¸ ê²½ìš° ë™ì˜ì„œë³„ë¡œ ì ‘í˜€ì„œ ì¡°íšŒë˜ëŠ”ì§€ ì—¬ë¶€
+	public String nrAdmAssYn; // 2026.12.02 WOOIL - ê°„í˜¸ì •ë³´ì¡°ì‚¬ì§€ ì‚¬ìš©ì—¬ë¶€
 }

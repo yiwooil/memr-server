@@ -31,13 +31,13 @@ public class MFPutCertificatePaper implements MFPut {
 		String fileNameList = (String)param.get("filename"); // 2024.07.15 WOOIL - fileName -> fileNameList
 		String mp4FileList = (String)param.get("mp4filelist");
 		String picFileList = (String)param.get("picfilelist");
-		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - sysdt¿Í ºĞ¸®ÇÑ´Ù. »ç¿ëÀÚ°¡ exdt¸¦ ¼öÁ¤ÇÒ ¼ö ÀÖ°Ô ÇÔ.
+		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - sysdtì™€ ë¶„ë¦¬í•œë‹¤. ì‚¬ìš©ìê°€ exdtë¥¼ ìˆ˜ì •í•  ìˆ˜ ìˆê²Œ í•¨.
 		String seqList = (String)param.get("seq"); // 2024.07.15 WOOIL - seq -> seqList
 		String sysdt = (String)param.get("sysdt");
 		String systm = (String)param.get("systm");
 		String rptnm = (String)param.get("rptnm");
-		String presave = (String)param.get("presave"); // ÀÓ½ÃÀúÀå ÁßÀÎÁö(TG02T¿¡ ÀúÀåÇØ¾ßÇÔ.)
-		String bfPresaved = (String)param.get("bf_presaved"); // ÀÓ½ÃÀúÀåÀÌ¹ÌÁö¸¦ ºÒ·¯¿Í¼­ ÀúÀåÇÏ´Â ÁßÀÎÁö(TG02T¿¡ »èÁ¦Ç¥½Ã¸¦ ÇØ¾ßÇØ¼­)
+		String presave = (String)param.get("presave"); // ì„ì‹œì €ì¥ ì¤‘ì¸ì§€(TG02Tì— ì €ì¥í•´ì•¼í•¨.)
+		String bfPresaved = (String)param.get("bf_presaved"); // ì„ì‹œì €ì¥ì´ë¯¸ì§€ë¥¼ ë¶ˆëŸ¬ì™€ì„œ ì €ì¥í•˜ëŠ” ì¤‘ì¸ì§€(TG02Tì— ì‚­ì œí‘œì‹œë¥¼ í•´ì•¼í•´ì„œ)
 		String bfExdt = (String)param.get("bf_exdt");
 		String bfSeqList = (String)param.get("bf_seq"); // 2024.07.15 WOOIL - bfSeq -> bfSeqList
 		String emrScanClass = (String)param.get("emr_scan_class");
@@ -46,7 +46,7 @@ public class MFPutCertificatePaper implements MFPut {
 		String dptcd = (String)param.get("dptcd"); // 2024.06.21 WOOIL -
 		String drid = (String)param.get("drid"); // 2024.06.21 WOOIL -
 		String qfycd = (String)param.get("qfycd"); // 2024.06.24 WOOIL - 
-		String reSaveYn = (String)param.get("re_save_yn"); // 2026.02.03 WOOIL - ÇÑ ¹ø ÀúÀåÇÑ µ¿ÀÇ¼­¸¦ ´Ù½Ã ÀúÀåÇÔ.
+		String reSaveYn = (String)param.get("re_save_yn"); // 2026.02.03 WOOIL - í•œ ë²ˆ ì €ì¥í•œ ë™ì˜ì„œë¥¼ ë‹¤ì‹œ ì €ì¥í•¨.
 
 		if (pid == null) pid = "";
 		if (bededt == null) bededt = "";
@@ -59,7 +59,7 @@ public class MFPutCertificatePaper implements MFPut {
 		if (dptcd == null) dptcd = ""; // 2024.06.21 WOOIL -
 		if (drid == null) drid = ""; // 2024.06.21 WOOIL -
 		if (qfycd == null) qfycd = ""; // 2024.06.24 WOOIL -
-		if (applyExdt == null) applyExdt = sysdt; // 2026.01.30 WOOIL - ¾ÛÀÌ ³ªÁß¿¡ ¾÷µ¥ÀÌÆ®µÇ´Â °æ¿ì¸¦ ´ëºñÇÔ.
+		if (applyExdt == null) applyExdt = sysdt; // 2026.01.30 WOOIL - ì•±ì´ ë‚˜ì¤‘ì— ì—…ë°ì´íŠ¸ë˜ëŠ” ê²½ìš°ë¥¼ ëŒ€ë¹„í•¨.
 		if (reSaveYn == null) reSaveYn = ""; // 2026.02.03 WOOIL - 
 		
 		new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "pid="+pid+"");
@@ -88,8 +88,8 @@ public class MFPutCertificatePaper implements MFPut {
 		String returnString;
 		try {
 			String inoutdiv = "I"; // 
-			if(bdiv.equals("1")) inoutdiv = "O"; // ¿Ü·¡
-			String rptcd = "ZZ01"; // android¿¡¼­ ¿Ã¸° »çÀÎÀÌ¹ÌÁö
+			if(bdiv.equals("1")) inoutdiv = "O"; // ì™¸ë˜
+			String rptcd = "ZZ01"; // androidì—ì„œ ì˜¬ë¦° ì‚¬ì¸ì´ë¯¸ì§€
 			
 			//int idx=0;
 			String tg02="tg02";
@@ -111,7 +111,7 @@ public class MFPutCertificatePaper implements MFPut {
 
 			String insString="";
 			
-			// 2024.07.02 WOOIL - ¿©·¯ ÆäÀÌÁö¸¦ ÇÑ Æ®·£Á§¼ÇÀ¸·Î ÀúÀåÇÏµµ·Ï ¼öÁ¤
+			// 2024.07.02 WOOIL - ì—¬ëŸ¬ í˜ì´ì§€ë¥¼ í•œ íŠ¸ëœì ì…˜ìœ¼ë¡œ ì €ì¥í•˜ë„ë¡ ìˆ˜ì •
 			String[] aryCcfid = ccfIdList.split(",");
 			String[] arySeq = seqList.split(",", -1); // 2024.07.15 WOOIL
 			String[] aryFileName = fileNameList.split(",", -1); // 2024.07.15 WOOIL
@@ -130,9 +130,9 @@ public class MFPutCertificatePaper implements MFPut {
 				String subPageNo = arySubPageNo[ccfidx];
 			
 				if(ccfidx==0){
-					// ³ìÀ½ÆÄÀÏ°ú »çÁøÆÄÀÏÀº µ¿ÀÇ¼­ 1¹ø ÆäÀÌÁö ÀúÀåÇÒ ¶§ ÀúÀåÇÑ´Ù.
+					// ë…¹ìŒíŒŒì¼ê³¼ ì‚¬ì§„íŒŒì¼ì€ ë™ì˜ì„œ 1ë²ˆ í˜ì´ì§€ ì €ì¥í•  ë•Œ ì €ì¥í•œë‹¤.
 					if(!"".equalsIgnoreCase(mp4FileList)){
-						// ³ìÀ½ÆÄÀÏÀÌ ÀÖÀ½.ÀúÀåÇÏÀÚ.
+						// ë…¹ìŒíŒŒì¼ì´ ìˆìŒ.ì €ì¥í•˜ì.
 						StringBuilder sbmp4;
 						sbmp4 = new StringBuilder();
 						String tg02mp4="";
@@ -162,7 +162,7 @@ public class MFPutCertificatePaper implements MFPut {
 						}
 					}
 					if(!"".equalsIgnoreCase(picFileList)){
-						// »çÁøÆÄÀÏÀÌ ÀÖÀ½.ÀúÀåÇÏÀÚ.
+						// ì‚¬ì§„íŒŒì¼ì´ ìˆìŒ.ì €ì¥í•˜ì.
 						StringBuilder sbpic;
 						sbpic = new StringBuilder();
 						String tg02pic="";
@@ -170,9 +170,9 @@ public class MFPutCertificatePaper implements MFPut {
 						if("Y".equalsIgnoreCase(presave)) tg02pic="tg02tpic";
 						sbpic.append("insert into "+tg02pic+"(pid,bdiv,exdt,seq,rptcd,seqno,path,sysdt,systm,empid,path2)");
 						sbpic.append("values(?,?,?,?,?,?,?,?,?,?,?)");
-						// emr ÂÊ¿¡ ÀúÀåÇÒ Æú´õ¸íÀ» ±¸ÇÑ´Ù.
+						// emr ìª½ì— ì €ì¥í•  í´ë”ëª…ì„ êµ¬í•œë‹¤.
 						String emrScanPicFolder4save = File.separator + pid + File.separator + sysdt;
-						// ¿É¼Ç1 È¯ÀÚID + ÀÏÀÚ(YYYY-MM-DD)
+						// ì˜µì…˜1 í™˜ìID + ì¼ì(YYYY-MM-DD)
 						if("1".equalsIgnoreCase(emrScanUrlFormat)){
 							emrScanPicFolder4save = File.separator + pid + File.separator + Utility.getFormattedDate(sysdt, "yyyy-mm-dd");
 						}
@@ -183,8 +183,8 @@ public class MFPutCertificatePaper implements MFPut {
 						//new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "picFileList=" + picFileList + ", picCount=" + picCount + ", aryPicFile.length=" + aryPicFile.length);
 						for(int picidx=0 ; picidx < picCount ; picidx++){
 							String scanFilePic = picUrl + File.separator + aryPicFile[picidx];
-							File file = new File(scanFilePic); // µ¿ÀÇ¼­ »çÁøÆÄÀÏ(full path)
-							String emrScanPicFile4save = emrScanPicFolder4save + File.separator + file.getName(); // emrÂÊÀ¸·Î ³Ñ±æ ÆÄÀÏ¸í
+							File file = new File(scanFilePic); // ë™ì˜ì„œ ì‚¬ì§„íŒŒì¼(full path)
+							String emrScanPicFile4save = emrScanPicFolder4save + File.separator + file.getName(); // emrìª½ìœ¼ë¡œ ë„˜ê¸¸ íŒŒì¼ëª…
 							
 							HashMap<Integer, Object>parapic=new HashMap<Integer,Object>();
 							parapic.put(1, pid);
@@ -206,23 +206,23 @@ public class MFPutCertificatePaper implements MFPut {
 				}
 									
 				if("Y".equalsIgnoreCase(reSaveYn)){
-					// 2026.02.04 WOOIL - ÀÌÀü ÀúÀåÇÑ ³»¿ªÀÇ AFEXDT,AFSEQ¸¦ UPDATE ÇÑ´Ù.
+					// 2026.02.04 WOOIL - ì´ì „ ì €ì¥í•œ ë‚´ì—­ì˜ AFEXDT,AFSEQë¥¼ UPDATE í•œë‹¤.
 					HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 					String sql = "";
 					sql = "update tg02 set afexdt=?, afseq=? where pid=? and bdiv=? and exdt=? and seq=? and rptcd=?";
 					//
-					para.put(1, applyExdt); // »õ·Î ÀúÀåµÇ´Â exdt
-					para.put(2, seq);       // »õ·Î ÀúÀåµÇ´Â seq
-					para.put(3, pid);            // ÀÌÀü µ¿ÀÇ¼­ pid
-					para.put(4, inoutdiv);       // ÀÌÀü µ¿ÀÇ¼­ bdiv
-					para.put(5, bfExdt);         // ÀÌÀü µ¿ÀÇ¼­ exdt
-					para.put(6, bfSeq);          // ÀÌÀü µ¿ÀÇ¼­ seq
+					para.put(1, applyExdt); // ìƒˆë¡œ ì €ì¥ë˜ëŠ” exdt
+					para.put(2, seq);       // ìƒˆë¡œ ì €ì¥ë˜ëŠ” seq
+					para.put(3, pid);            // ì´ì „ ë™ì˜ì„œ pid
+					para.put(4, inoutdiv);       // ì´ì „ ë™ì˜ì„œ bdiv
+					para.put(5, bfExdt);         // ì´ì „ ë™ì˜ì„œ exdt
+					para.put(6, bfSeq);          // ì´ì „ ë™ì˜ì„œ seq
 					para.put(7, rptcd);
 					
 					sqlList.add(sql);
 					paraList.add(para);
 					
-					// 2026.02.04 WOOIL - CCF_ID¸¦ ±¸ÇØ¾ßÇÔ.
+					// 2026.02.04 WOOIL - CCF_IDë¥¼ êµ¬í•´ì•¼í•¨.
 					String qSql =
 							"select ccf_id from tg02 where pid=? and bdiv=? and exdt=? and seq=? and rptcd=?";
 					HashMap<Integer, Object>qPara=new HashMap<Integer,Object>();
@@ -233,23 +233,23 @@ public class MFPutCertificatePaper implements MFPut {
 					qPara.put(5, rptcd);
 					String rsString = sqlHelper.executeQuery(qSql, qPara, null);
 					ResultSetHelper rsHelper = new ResultSetHelper(rsString);
-					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞ´Â Áß(ÀĞÀº °Ç¼ö="+rsHelper.getRecordCount()+")");
+					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ëŠ” ì¤‘(ì½ì€ ê±´ìˆ˜="+rsHelper.getRecordCount()+")");
 					if(rsHelper.getRecordCount()>0){
 						ccfId = rsHelper.getString(0, "ccf_id");
 					}			
 					
 				}else if("Y".equalsIgnoreCase(bfPresaved)){
-					// 2021.09.30 WOOIL - ÀÓ½ÃÀúÀåÇÑ ÀÚ·á¸¦ ºÒ·¯¿Í¼­ ÀúÀåÇÏ´Â °æ¿ì ccf_id°¡ Àß¸ø ÀúÀåµÇ´Â °æ¿ì°¡ ÀÖ¾î¼­ ·Î±×¸¦ ³²±è
-					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ÀÓ½ÃÀúÀå³»¿ª Á¤»óÀúÀåÁß");
+					// 2021.09.30 WOOIL - ì„ì‹œì €ì¥í•œ ìë£Œë¥¼ ë¶ˆëŸ¬ì™€ì„œ ì €ì¥í•˜ëŠ” ê²½ìš° ccf_idê°€ ì˜ëª» ì €ì¥ë˜ëŠ” ê²½ìš°ê°€ ìˆì–´ì„œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
+					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ì„ì‹œì €ì¥ë‚´ì—­ ì •ìƒì €ì¥ì¤‘");
 					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "pid="+pid+", inoutdiv="+inoutdiv+", bfExdt="+bfExdt+", bfSeq="+bfSeq);
 	
-					// 2021.10.07 WOOIL - ÀÌºÎºĞÀ» ¾ÕÀ¸·Î ¿Å°å´Ù.
-					//                    inoutdiv°¡ Àß ¸ø ¼³Á¤µÇ´Â °æ¿ì ¹Ù·ÎÀâ±â À§ÇØ¼­ÀÓ.
-					// 2021.08.30 WOOIL - ÀÓ½ÃÀúÀåµÇ¾ú´ø ÀÚ·á¸¦ ÀúÀåÇÏ¸é ccf_id¿¡ "presaved" ¶ó°í ³Ñ¾î¿Â´Ù.
-					//                    Å¬¶óÀÌ¾ğÆ®¿¡¼­ ÀÓ½ÃÀúÀåµÇ¾ú´ø Å×ºñÀ»¿¡¼­ ÀÚ·á¿¡¼­ ccf_id¸¦ °¡Á®¿Â´Ù.
-					//                    Å¬¶óÀÌ¾ğÆ®¿¡¼­ ÀÚ·á¸¦ ³Ñ°Üµµ µÇÁö¸¸ »¡¸® Ã³¸®ÇØ¾ßÇÏ±â À§ÇØ ÀÌ°÷¿¡¼­ Ã³¸®ÇÑ´Ù.
+					// 2021.10.07 WOOIL - ì´ë¶€ë¶„ì„ ì•ìœ¼ë¡œ ì˜®ê²¼ë‹¤.
+					//                    inoutdivê°€ ì˜ ëª» ì„¤ì •ë˜ëŠ” ê²½ìš° ë°”ë¡œì¡ê¸° ìœ„í•´ì„œì„.
+					// 2021.08.30 WOOIL - ì„ì‹œì €ì¥ë˜ì—ˆë˜ ìë£Œë¥¼ ì €ì¥í•˜ë©´ ccf_idì— "presaved" ë¼ê³  ë„˜ì–´ì˜¨ë‹¤.
+					//                    í´ë¼ì´ì–¸íŠ¸ì—ì„œ ì„ì‹œì €ì¥ë˜ì—ˆë˜ í…Œë¹„ì„ì—ì„œ ìë£Œì—ì„œ ccf_idë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+					//                    í´ë¼ì´ì–¸íŠ¸ì—ì„œ ìë£Œë¥¼ ë„˜ê²¨ë„ ë˜ì§€ë§Œ ë¹¨ë¦¬ ì²˜ë¦¬í•´ì•¼í•˜ê¸° ìœ„í•´ ì´ê³³ì—ì„œ ì²˜ë¦¬í•œë‹¤.
 					boolean bReadOk = false;
-					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞ±â Àü(ccfId="+ccfId+")");
+					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ê¸° ì „(ccfId="+ccfId+")");
 					String qSql =
 							"select ccf_id from tg02t where pid=? and bdiv=? and exdt=? and seq=? and rptcd=?";
 					HashMap<Integer, Object>qPara=new HashMap<Integer,Object>();
@@ -260,17 +260,17 @@ public class MFPutCertificatePaper implements MFPut {
 					qPara.put(5, rptcd);
 					String rsString = sqlHelper.executeQuery(qSql, qPara, null);
 					ResultSetHelper rsHelper = new ResultSetHelper(rsString);
-					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞ´Â Áß(ÀĞÀº °Ç¼ö="+rsHelper.getRecordCount()+")");
+					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ëŠ” ì¤‘(ì½ì€ ê±´ìˆ˜="+rsHelper.getRecordCount()+")");
 					if(rsHelper.getRecordCount()>0){
 						ccfId = rsHelper.getString(0, "ccf_id");
 						bReadOk = true;
 					}			
-					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞÀº ÈÄ(ccfId="+ccfId+")");
+					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ì€ í›„(ccfId="+ccfId+")");
 					if(bReadOk==false){
-						// 2021.10.07 WOOIL - inoutdiv¸¦ º¯°æÇÏ¿© ½ÃµµÇÑ´Ù.
+						// 2021.10.07 WOOIL - inoutdivë¥¼ ë³€ê²½í•˜ì—¬ ì‹œë„í•œë‹¤.
 						if("I".equalsIgnoreCase(inoutdiv)) inoutdiv="O";
 						else if("O".equalsIgnoreCase(inoutdiv)) inoutdiv="I";
-						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞ±â Àü(µÎ¹øÂ°½Ãµµ)(ccfId="+ccfId+")");
+						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ê¸° ì „(ë‘ë²ˆì§¸ì‹œë„)(ccfId="+ccfId+")");
 						String qSql_2 =
 								"select ccf_id from tg02t where pid=? and bdiv=? and exdt=? and seq=? and rptcd=?";
 						HashMap<Integer, Object>qPara_2=new HashMap<Integer,Object>();
@@ -281,16 +281,16 @@ public class MFPutCertificatePaper implements MFPut {
 						qPara_2.put(5, rptcd);
 						String rsString_2 = sqlHelper.executeQuery(qSql_2, qPara_2, null);
 						ResultSetHelper rsHelper_2 = new ResultSetHelper(rsString_2);
-						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞ´Â Áß(µÎ¹øÂ°½Ãµµ)(ÀĞÀº °Ç¼ö="+rsHelper_2.getRecordCount()+")");
+						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ëŠ” ì¤‘(ë‘ë²ˆì§¸ì‹œë„)(ì½ì€ ê±´ìˆ˜="+rsHelper_2.getRecordCount()+")");
 						if(rsHelper_2.getRecordCount()>0){
 							ccfId = rsHelper_2.getString(0, "ccf_id");
 						}			
-						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ÀĞÀº ÈÄ(µÎ¹øÂ°½Ãµµ)(ccfId="+ccfId+")");
+						new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "ccf_id ì½ì€ í›„(ë‘ë²ˆì§¸ì‹œë„)(ccfId="+ccfId+")");
 					}
 					
-					// 2021.09.30 WOOIL - ÀÓ½ÃÀúÀåÇÑ ÀÚ·á¸¦ ºÒ·¯¿Ó ÀúÀåÇÏ´Â °æ¿ì ccf_id°¡ Àß¸ø ÀúÀåµÇ´Â °æ¿ì°¡ ÀÖ¾î¼­ ·Î±×¸¦ ³²±è
+					// 2021.09.30 WOOIL - ì„ì‹œì €ì¥í•œ ìë£Œë¥¼ ë¶ˆëŸ¬ì™“ ì €ì¥í•˜ëŠ” ê²½ìš° ccf_idê°€ ì˜ëª» ì €ì¥ë˜ëŠ” ê²½ìš°ê°€ ìˆì–´ì„œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
 					new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "pid="+pid+", inoutdiv="+inoutdiv+", bfExdt="+bfExdt+", bfSeq="+bfSeq);
-					// ÀÓ½ÃÀúÀåµÈ µ¿ÀÇ¼­¸¦ ºÒ·¯¼­ ÀúÀåÇÏ´Â °æ¿ì ÀÓ½ÃÀúÀå Å×ÀÌºí¿¡ »èÁ¦Ç¥½Ã(del_flag='1')¸¦ ÇØÁÖ¾î¾ßÇÑ´Ù.
+					// ì„ì‹œì €ì¥ëœ ë™ì˜ì„œë¥¼ ë¶ˆëŸ¬ì„œ ì €ì¥í•˜ëŠ” ê²½ìš° ì„ì‹œì €ì¥ í…Œì´ë¸”ì— ì‚­ì œí‘œì‹œ(del_flag='1')ë¥¼ í•´ì£¼ì–´ì•¼í•œë‹¤.
 					HashMap<Integer, Object>para2=new HashMap<Integer,Object>();
 					String sql2 = "";
 					sql2 = "update tg02t set delfg='1' where pid=? and bdiv=? and exdt=? and seq=? and rptcd=?";
@@ -306,7 +306,7 @@ public class MFPutCertificatePaper implements MFPut {
 				}
 				
 				// 
-				// Å×ÀÌºí TG02¿¡ ÀúÀåÇÑ´Ù.
+				// í…Œì´ë¸” TG02ì— ì €ì¥í•œë‹¤.
 				StringBuilder sb;
 				sb = new StringBuilder();
 				
@@ -332,8 +332,8 @@ public class MFPutCertificatePaper implements MFPut {
 				para.put(8, systm);
 				para.put(9, userId);
 				if("Y".equalsIgnoreCase(reSaveYn)){
-					para.put(10, ""); // ´Ù½Ã ÀúÀåÇÏ´Â °æ¿ì´Â orgexdt¿¡ ÀúÀåÇÏ°í bfexdt¿¡´Â ÀúÀåÇÏÁö ¾Ê´Â´Ù
-					para.put(11, ""); // ´Ù½Ã ÀúÀåÇÏ´Â °æ¿ì´Â orgseq¿¡ ÀúÀåÇÏ°í bfseq¿¡´Â ÀúÀåÇÏÁö ¾Ê´Â´Ù
+					para.put(10, ""); // ë‹¤ì‹œ ì €ì¥í•˜ëŠ” ê²½ìš°ëŠ” orgexdtì— ì €ì¥í•˜ê³  bfexdtì—ëŠ” ì €ì¥í•˜ì§€ ì•ŠëŠ”ë‹¤
+					para.put(11, ""); // ë‹¤ì‹œ ì €ì¥í•˜ëŠ” ê²½ìš°ëŠ” orgseqì— ì €ì¥í•˜ê³  bfseqì—ëŠ” ì €ì¥í•˜ì§€ ì•ŠëŠ”ë‹¤
 				}else{
 					para.put(10, bfExdt);
 					para.put(11, bfSeq);
@@ -341,7 +341,7 @@ public class MFPutCertificatePaper implements MFPut {
 				para.put(12, emrScanFile4save);
 				para.put(13, emrScanClass);
 				
-				// tsa¿©ºÎ¸¦ ÀúÀåÇÑ´Ù.
+				// tsaì—¬ë¶€ë¥¼ ì €ì¥í•œë‹¤.
 				String tsaStatus = "";
 				String qSql =
 						"select cdnm,fld4cd from ta88 (nolock) where mst1cd='EMR' and mst2cd='FORM' and mst3cd=?";
@@ -354,24 +354,24 @@ public class MFPutCertificatePaper implements MFPut {
 					String fld4cd = rsHelper.getString(0, "fld4cd");
 					rptnm = cdnm;
 					if("1".equals(fld4cd)) tsaStatus="Y";
-					if("Y".equalsIgnoreCase(presave)) tsaStatus=""; // 2024.07.09 WOOIL - ÀÓ½ÃÀúÀåÀÌ¸é ÇÃ·¡±×¸¦ Áö¿î´Ù.
+					if("Y".equalsIgnoreCase(presave)) tsaStatus=""; // 2024.07.09 WOOIL - ì„ì‹œì €ì¥ì´ë©´ í”Œë˜ê·¸ë¥¼ ì§€ìš´ë‹¤.
 				}
 					
 				//new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "(3) tsaStatus="+tsaStatus);
-				// µ¿ÀÇ¼­ ÀÌ¸§. 2Àå ÀÌ»óÀÎ µ¿ÀÇ¼­ÀÎ °æ¿ì ´Ü¸»±â¿¡¼­ ¸íÄªÀ» ³Ñ±âÁö ¸øÇÏ¹Ç·Î ÀÌ°÷¿¡¼­ ÀĞ¾î¼­ Ã³¸®ÇÑ´Ù.
+				// ë™ì˜ì„œ ì´ë¦„. 2ì¥ ì´ìƒì¸ ë™ì˜ì„œì¸ ê²½ìš° ë‹¨ë§ê¸°ì—ì„œ ëª…ì¹­ì„ ë„˜ê¸°ì§€ ëª»í•˜ë¯€ë¡œ ì´ê³³ì—ì„œ ì½ì–´ì„œ ì²˜ë¦¬í•œë‹¤.
 				para.put(14, rptnm);
-				// µ¿ÀÇ¼­ID¸¦ ÀúÀåÇÑ´Ù
+				// ë™ì˜ì„œIDë¥¼ ì €ì¥í•œë‹¤
 				para.put(15, ccfId); 
-				// 2022.03.22 WOOIL - ½ÇÀúÀå, ÀÓ½ÃÀúÀå ¸ğµÎ ÆäÀÌÁö Á¤º¸¸¦ ÀúÀåÇÑ´Ù.
+				// 2022.03.22 WOOIL - ì‹¤ì €ì¥, ì„ì‹œì €ì¥ ëª¨ë‘ í˜ì´ì§€ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤.
 				para.put(16, subPageList);
 				para.put(17, subPageNo);
-				para.put(18, dptcd); // 2024.06.21 WOOIL - Áø·á°ú Á¤º¸¸¦ ÀúÀåÇÑ´Ù.
-				para.put(19, drid); // 2024.06.21 WOOIL - ÀÇ»ç Á¤º¸¸¦ ÀúÀåÇÑ´Ù.
-				para.put(20, qfycd); // 2024.06.24 WOOIL - ÀÚ°İÀ» ÀúÀåÇÑ´Ù.
-				para.put(21, tsaStatus); // tsa¿©ºÎ¸¦ ÀúÀåÇÑ´Ù.
+				para.put(18, dptcd); // 2024.06.21 WOOIL - ì§„ë£Œê³¼ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤.
+				para.put(19, drid); // 2024.06.21 WOOIL - ì˜ì‚¬ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤.
+				para.put(20, qfycd); // 2024.06.24 WOOIL - ìê²©ì„ ì €ì¥í•œë‹¤.
+				para.put(21, tsaStatus); // tsaì—¬ë¶€ë¥¼ ì €ì¥í•œë‹¤.
 				if("Y".equalsIgnoreCase(reSaveYn)){
-					para.put(22, bfExdt); // orgexdt (¾î´À µ¿ÀÇ¼­¿¡¼­ ¿Ô´ÂÁö)
-					para.put(23, bfSeq);  // orgseq (¾î´À µ¿ÀÇ¼­¿¡¼­ ¿Ô´ÂÁö)
+					para.put(22, bfExdt); // orgexdt (ì–´ëŠ ë™ì˜ì„œì—ì„œ ì™”ëŠ”ì§€)
+					para.put(23, bfSeq);  // orgseq (ì–´ëŠ ë™ì˜ì„œì—ì„œ ì™”ëŠ”ì§€)
 				}else{
 					para.put(22, ""); // orgexdt
 					para.put(23, ""); // orgseq

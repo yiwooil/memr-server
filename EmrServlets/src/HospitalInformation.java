@@ -32,18 +32,18 @@ public class HospitalInformation {
 			hos.inPatientListDoctPopupButtonHideYn="";
 			hos.tprEditButtonHideYn="";
 			hos.pwdSkpYn="";
-			hos.jainComPidLen="7"; // ±âº» 7
+			hos.jainComPidLen="7"; // ê¸°ë³¸ 7
 			hos.fileNamePrefix="";
 			hos.fileNamePrefixPresave="";
 			hos.fileNamePrefixPic="";
 			hos.fileNamePrefixMP4="";
 			hos.patientSafeCheckYn="";
 			hos.certificateHideYn="";
-			hos.collapseYn="";// 2024.04.23 WOOIL - µ¿ÀÇ¼­ ¸®½ºÆ®¸¦ ±âº» ÆîÄ¡Áö ¾ÊÀ»Áö ¿©ºÎ
-			hos.useDrSignTable=""; // 2025.08.12 WOOIL - ÀÇ»ç »çÀÎÀ» Å×ÀÌºí¿¡¼­ ÀĞÀ»Áö ¿©ºÎ
-			hos.barcodeScannerYn=""; // 2026.01.29 WOOIL - È¯ÀÚ¾ÈÀü°ü¸® È­¸é¿¡¼­ ³»Àå Ä«¸Ş¶ó·Î ¹ÙÄÚµå¸¦ ÀĞÀ»Áö ¿©ºÎ
-			hos.nrChartAiYn=""; // 2026.03.20 WOOIL - °£È£±â·ÏÁö¿¡ AI±â´É È°¼ºÈ­ ¿©ºÎ
-			hos.nrAdmAssYn=""; // 2026.12.02 WOOIL - °£È£Á¤º¸Á¶»çÁö »ç¿ë¿©ºÎ
+			hos.collapseYn="";// 2024.04.23 WOOIL - ë™ì˜ì„œ ë¦¬ìŠ¤íŠ¸ë¥¼ ê¸°ë³¸ í¼ì¹˜ì§€ ì•Šì„ì§€ ì—¬ë¶€
+			hos.useDrSignTable=""; // 2025.08.12 WOOIL - ì˜ì‚¬ ì‚¬ì¸ì„ í…Œì´ë¸”ì—ì„œ ì½ì„ì§€ ì—¬ë¶€
+			hos.barcodeScannerYn=""; // 2026.01.29 WOOIL - í™˜ìì•ˆì „ê´€ë¦¬ í™”ë©´ì—ì„œ ë‚´ì¥ ì¹´ë©”ë¼ë¡œ ë°”ì½”ë“œë¥¼ ì½ì„ì§€ ì—¬ë¶€
+			hos.nrChartAiYn=""; // 2026.03.20 WOOIL - ê°„í˜¸ê¸°ë¡ì§€ì— AIê¸°ëŠ¥ í™œì„±í™” ì—¬ë¶€
+			hos.nrAdmAssYn=""; // 2026.12.02 WOOIL - ê°„í˜¸ì •ë³´ì¡°ì‚¬ì§€ ì‚¬ìš©ì—¬ë¶€
 			/*
 			ServletHelper servletHelper = null;
 			servletHelper = new ServletHelper();
@@ -92,11 +92,11 @@ public class HospitalInformation {
 				hos.fileNamePrefixMP4 = rsHelper.getString(0,"filename_prefix_mp4");
 				hos.patientSafeCheckYn = rsHelper.getString(0,"patient_safe_check_yn");
 				hos.certificateHideYn = rsHelper.getString(0,"certificate_hide_yn");
-				hos.collapseYn = rsHelper.getString(0,"collapse_yn");// 2024.04.23 WOOIL - µ¿ÀÇ¼­ ¸®½ºÆ®¸¦ ±âº» ÆîÄ¡Áö ¾ÊÀ»Áö ¿©ºÎ
-				hos.useDrSignTable = rsHelper.getString(0,"use_dr_sign_table"); // 2025.08.12 WOOIL - ÀÇ»ç »çÀÎÀ» Å×ÀÌºí¿¡¼­ ÀĞÀ»Áö ¿©ºÎ
-				hos.barcodeScannerYn = rsHelper.getString(0,"barcode_scanner_yn"); // 2026.01.29 WOOIL - È¯ÀÚ¾ÈÀü°ü¸® È­¸é¿¡¼­ ³»Àå Ä«¸Ş¶ó·Î ¹ÙÄÚµå¸¦ ÀĞÀ»Áö ¿©ºÎ
-				hos.nrChartAiYn = rsHelper.getString(0,"nr_chart_ai_yn"); // 2026.03.20 WOOIL - °£È£±â·ÏÁö¿¡ AI±â´É È°¼ºÈ­ ¿©ºÎ
-				hos.presavedConsentFormListCollapseYn = rsHelper.getString(0,"presaved_consent_form_list_collapse_yn"); // 2026.05.13 WOOIL - ÀÓ½ÃÀúÀåµ¿ÀÇ¼­¸®¼­Æ® Á¶È¸½Ã µ¿ÀÇ¼­+È¯ÀÚ¸íÀÎ °æ¿ì µ¿ÀÇ¼­º°·Î Á¢Çô¼­ Á¶È¸µÇ´ÂÁö ¿©ºÎ
+				hos.collapseYn = rsHelper.getString(0,"collapse_yn");// 2024.04.23 WOOIL - ë™ì˜ì„œ ë¦¬ìŠ¤íŠ¸ë¥¼ ê¸°ë³¸ í¼ì¹˜ì§€ ì•Šì„ì§€ ì—¬ë¶€
+				hos.useDrSignTable = rsHelper.getString(0,"use_dr_sign_table"); // 2025.08.12 WOOIL - ì˜ì‚¬ ì‚¬ì¸ì„ í…Œì´ë¸”ì—ì„œ ì½ì„ì§€ ì—¬ë¶€
+				hos.barcodeScannerYn = rsHelper.getString(0,"barcode_scanner_yn"); // 2026.01.29 WOOIL - í™˜ìì•ˆì „ê´€ë¦¬ í™”ë©´ì—ì„œ ë‚´ì¥ ì¹´ë©”ë¼ë¡œ ë°”ì½”ë“œë¥¼ ì½ì„ì§€ ì—¬ë¶€
+				hos.nrChartAiYn = rsHelper.getString(0,"nr_chart_ai_yn"); // 2026.03.20 WOOIL - ê°„í˜¸ê¸°ë¡ì§€ì— AIê¸°ëŠ¥ í™œì„±í™” ì—¬ë¶€
+				hos.presavedConsentFormListCollapseYn = rsHelper.getString(0,"presaved_consent_form_list_collapse_yn"); // 2026.05.13 WOOIL - ì„ì‹œì €ì¥ë™ì˜ì„œë¦¬ì„œíŠ¸ ì¡°íšŒì‹œ ë™ì˜ì„œ+í™˜ìëª…ì¸ ê²½ìš° ë™ì˜ì„œë³„ë¡œ ì ‘í˜€ì„œ ì¡°íšŒë˜ëŠ”ì§€ ì—¬ë¶€
 				hos.nrAdmAssYn = rsHelper.getString(0,"nr_adm_ass_yn");
 			}
 			hosMap.put(hospitalId, hos);

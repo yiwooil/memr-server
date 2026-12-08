@@ -45,7 +45,7 @@ public class MFGetDoctList implements MFGet {
 			//		sql += " order by doctor_name";
 			//	}
 			//}else{
-				// 2019.07.25 WOOIL - Åğ»çÀÇ»çÁ¦¿Ü,DRG,DRGBALÁ¦¿Ü
+				// 2019.07.25 WOOIL - í‡´ì‚¬ì˜ì‚¬ì œì™¸,DRG,DRGBALì œì™¸
 				sql = "";
 				sql += "select a07.drid,a07.drnm,a07.drengnm,a07.gdrlcid,a07.sdrlcid,a07.dptcd,'sign_'+drid as drsign";
 				sql += "     , a09.dptnm";
@@ -54,7 +54,7 @@ public class MFGetDoctList implements MFGet {
 				sql += "   and isnull(a07.expdt,'')=''";
 				sql += "   and drid not in ('DRG','DRGBAL')";
 				if(!"".equals(dptcd)){
-				sql += "   and a07.dptcd='" + dptcd + "'"; // Æ¯Á¤Áø·á°úÀÇ ÀÇ»ç¸¸
+				sql += "   and a07.dptcd='" + dptcd + "'"; // íŠ¹ì •ì§„ë£Œê³¼ì˜ ì˜ì‚¬ë§Œ
 				}
 				sql += " order by case when a07.drid like 'AATEST%' then 1 else 0 end, a07.drnm";
 			//}

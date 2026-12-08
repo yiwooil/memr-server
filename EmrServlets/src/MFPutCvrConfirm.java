@@ -75,7 +75,7 @@ public class MFPutCvrConfirm implements MFPut {
 				returnString+="<br>";
 				returnString+="<br>";
 				returnString+="<center>";
-				returnString+="°á°ú¸¦ È®ÀÎÇÏ¿´½À´Ï´Ù(" + returnCode + "°Ç).";
+				returnString+="ê²°ê³¼ë¥¼ í™•ì¸í•˜ì˜€ìŠµë‹ˆë‹¤(" + returnCode + "ê±´).";
 				returnString+="</center>";
 				returnString+="</font>";
 			}else{

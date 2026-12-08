@@ -55,7 +55,7 @@ public class MFPutCertificateGroup implements MFPut {
 				paraList.add(para);
 			}
 			
-			// 2024.09.06 WOOIL - Å¬¶óÀÌ¾ğÆ® ¸ğµâ°ú ¼­¹ö ¸ğµâÀÌ updateµÇ´Â ½ÃÁ¡ÀÌ ¸ÂÁö ¾Ê¾Æ nullÀÌ ³Ñ¾î¿À´Â °æ¿ì¸¦ ´ëºñÇÔ.
+			// 2024.09.06 WOOIL - í´ë¼ì´ì–¸íŠ¸ ëª¨ë“ˆê³¼ ì„œë²„ ëª¨ë“ˆì´ updateë˜ëŠ” ì‹œì ì´ ë§ì§€ ì•Šì•„ nullì´ ë„˜ì–´ì˜¤ëŠ” ê²½ìš°ë¥¼ ëŒ€ë¹„í•¨.
 			if(hxType==null){}
 			else{
 				HashMap<Integer, Object>para=new HashMap<Integer,Object>();

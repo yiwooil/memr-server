@@ -18,31 +18,31 @@ public class InPatientListServlet extends HttpServlet {
 		
 		String resultString = "";
 		if(mode.equals("0")) {
-			// Àç¿ø
+			// ì¬ì›
 			resultString=getPatientList(request);
 		}else if(mode.equals("1")) {
-			// È¯ÀÚ¸íÀ¸·Î °Ë»ö
+			// í™˜ìëª…ìœ¼ë¡œ ê²€ìƒ‰
 			resultString=getSearchInPatientList(request);
 		}else if(mode.equals("2")) {
-			// ÀÔ¿øÀÌ·Â
+			// ì…ì›ì´ë ¥
 			resultString=getPatientHosHxIn(request);
 		}else if(mode.equals("3")) {
-			// ¿Ü·¡ÀÌ·Â
+			// ì™¸ë˜ì´ë ¥
 			resultString=getPatientHosHxOut(request);
 		}else if(mode.equals("4")) {
-			// ÀÀ±ŞÀÌ·Â
+			// ì‘ê¸‰ì´ë ¥
 			resultString=getPatientHosHxEr(request);
 		}else if(mode.equals("5")) {
-			// È¯ÀÚ¸íÀ¸·Î °Ë»ö(ÀÔ¿ø¿Ü·¡±¸ºĞ¾øÀÌ)
+			// í™˜ìëª…ìœ¼ë¡œ ê²€ìƒ‰(ì…ì›ì™¸ë˜êµ¬ë¶„ì—†ì´)
 			resultString=getSearchPatientList(request);
 		}else if(mode.equals("outp")){
-			// ¿Ü·¡ Á¢¼öÈ¯ÀÚ¸®½ºÆ®
+			// ì™¸ë˜ ì ‘ìˆ˜í™˜ìë¦¬ìŠ¤íŠ¸
 			resultString=getOutPatientList(request);
 		}else if(mode.equals("6")) {
-			// È¯ÀÚID·Î ÇöÀç Àç¿øÈ¯ÀÚÀÎÁö °Ë»öÇÏ°í Á¤º¸¸¦ ¹İÈ¯ÇÑ´Ù.
+			// í™˜ìIDë¡œ í˜„ì¬ ì¬ì›í™˜ìì¸ì§€ ê²€ìƒ‰í•˜ê³  ì •ë³´ë¥¼ ë°˜í™˜í•œë‹¤.
 			resultString=getInPatientInfo(request);
 		}else if(mode.equals("7")) {
-			// Ãë¼ÒµÈ ¿Ü·¡ Á¢¼ö³»¿ªÀÎÁö °Ë»ç
+			// ì·¨ì†Œëœ ì™¸ë˜ ì ‘ìˆ˜ë‚´ì—­ì¸ì§€ ê²€ì‚¬
 			resultString=getOutPatientCancelCheck(request);
 		}
 		
@@ -55,7 +55,7 @@ public class InPatientListServlet extends HttpServlet {
 		doGet(request,response);
 	}
 	private String getPatientList(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientList", "ì‹œì‘");
 		//String modeOld = request.getParameter("modeold");
 		//if(modeOld==null) modeOld="";
 		String paraKeys[] = new String[] {"hospitalid","userid","sortorder","ward","dept","pdrid","retver"/*,"pageno"*/};
@@ -72,11 +72,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getPatientList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientList", "ì¢…ë£Œ");
 		}
 	}
 	private String getSearchInPatientList(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchInPatientList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchInPatientList", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","sortorder","ward","dept","searchtext","exdt","exdtto","searchiofg"};
 		MFGet instance = MFGetInPatientSearchList.getInstance();
 		try {
@@ -86,11 +86,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getSearchInPatientList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchInPatientList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchInPatientList", "ì¢…ë£Œ");
 		}
 	}
 	private String getPatientHosHxIn(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxIn", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxIn", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt"};
 		MFGet instance = MFGetInPatientHx.getInstance();
 		try {
@@ -100,11 +100,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getPatientHosHxIn", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxIn", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxIn", "ì¢…ë£Œ");
 		}
 	}
 	private String getPatientHosHxOut(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxOut", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxOut", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt"};
 		MFGet instance = MFGetOutPatientHx.getInstance();
 		try {
@@ -114,11 +114,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getPatientHosHxOut", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxOut", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxOut", "ì¢…ë£Œ");
 		}
 	}
 	private String getPatientHosHxEr(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxEr", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxEr", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt"};
 		MFGet instance = MFGetErPatientHx.getInstance();
 		try {
@@ -128,11 +128,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getPatientHosHxEr", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxEr", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getPatientHosHxEr", "ì¢…ë£Œ");
 		}
 	}
 	private String getSearchPatientList(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchPatientList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchPatientList", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","sortorder","ward","dept","searchtext"};
 		MFGet instance = MFGetPatientSearchList.getInstance();
 		try {
@@ -142,11 +142,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getSearchPatientList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchPatientList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getSearchPatientList", "ì¢…ë£Œ");
 		}
 	}
 	private String getOutPatientList(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientList", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientList", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","sortorder","exdt","dept","pdrid","sortorder","rsv_in_only"};
 		MFGet instance = null;
 		instance = MFGetOutPatientList.getInstance();
@@ -157,11 +157,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getOutPatientList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientList", "ì¢…ë£Œ");
 		}
 	}
 	private String getInPatientInfo(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getInPatientInfo", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getInPatientInfo", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","pid"};
 		MFGet instance = null;
 		instance = MFGetInPatientInfo.getInstance();
@@ -172,11 +172,11 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getInPatientInfo", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getInPatientInfo", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getInPatientInfo", "ì¢…ë£Œ");
 		}
 	}
 	private String getOutPatientCancelCheck(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientCancelCheck", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientCancelCheck", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid","pid","exdt","dptcd","hms"};
 		MFGet instance = null;
 		instance = MFGetOutPatientCancelCheck.getInstance();
@@ -187,7 +187,7 @@ public class InPatientListServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getOutPatientCancelCheck", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientCancelCheck", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getOutPatientCancelCheck", "ì¢…ë£Œ");
 		}
 	}
 }

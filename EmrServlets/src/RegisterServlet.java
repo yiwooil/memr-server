@@ -31,7 +31,7 @@ public class RegisterServlet extends HttpServlet {
 				resultString = registerDevice(request);
 			}
 			else if (check.equals("no")) {
-				resultString = "»ç¿ëÇÒ ¼ö ¾ø´Â ÀÎÁõÅ°°ªÀÔ´Ï´Ù.";
+				resultString = "ì‚¬ìš©í•  ìˆ˜ ì—†ëŠ” ì¸ì¦í‚¤ê°’ì…ë‹ˆë‹¤.";
 			}
 			else {
 				resultString = check;
@@ -56,7 +56,7 @@ public class RegisterServlet extends HttpServlet {
 		}
 
 	}
-	// µî·Ï
+	// ë“±ë¡
 	private String registerDevice(HttpServletRequest request) {
 		String paraKeys[] = new String[] {"wifimacaddress","licensekeyno"};
 		BCPut instance = BCPutRegisterDevice.getInstance();
@@ -69,7 +69,7 @@ public class RegisterServlet extends HttpServlet {
 		}
 
 	}
-	// »ç¿ë°¡´ÉÇÑ ÀÎÁõÅ°ÀÎÁö Á¡°Ë
+	// ì‚¬ìš©ê°€ëŠ¥í•œ ì¸ì¦í‚¤ì¸ì§€ ì ê²€
 	private String checkLicenseKeyNo(HttpServletRequest request) {
 		String paraKeys[] = new String[] {"licensekeyno"};
 		BCGet instance = BCCheckLicenseKeyNo.getInstance();

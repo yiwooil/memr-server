@@ -19,29 +19,29 @@ public class MFGetLisResult implements MFGet {
 		return mInstance;
 	}
 
-	final static String STS_0_Order = "0"; 		// Ã³¹æ
-	final static String STS_1_Collect = "1"; 	// Ã¤Ç÷/Ã¤Ãë
-	final static String STS_2_Accept = "2"; 	// Á¢¼ö
-	final static String STS_3_Inprocess = "3"; 	// °Ë»ç
-	final static String STS_4_Input = "4"; 		// ÀÔ·ÂÁß
-	final static String STS_5_Interim = "5"; 	// Áß°£°á°ú(¹Ì»ı¹°ÀÎ °æ¿ì¸¸ »ç¿ë)
-	final static String STS_6_PartVerify = "6";	// ºÎºĞ°á°ú
-	final static String STS_7_Verify = "7"; 	// °á°ú
-	final static String STS_8_Modify = "8"; 	// ¼öÁ¤
-	final static String STS_9_Print = "9";  	// Ãâ·Â
+	final static String STS_0_Order = "0"; 		// ì²˜ë°©
+	final static String STS_1_Collect = "1"; 	// ì±„í˜ˆ/ì±„ì·¨
+	final static String STS_2_Accept = "2"; 	// ì ‘ìˆ˜
+	final static String STS_3_Inprocess = "3"; 	// ê²€ì‚¬
+	final static String STS_4_Input = "4"; 		// ì…ë ¥ì¤‘
+	final static String STS_5_Interim = "5"; 	// ì¤‘ê°„ê²°ê³¼(ë¯¸ìƒë¬¼ì¸ ê²½ìš°ë§Œ ì‚¬ìš©)
+	final static String STS_6_PartVerify = "6";	// ë¶€ë¶„ê²°ê³¼
+	final static String STS_7_Verify = "7"; 	// ê²°ê³¼
+	final static String STS_8_Modify = "8"; 	// ìˆ˜ì •
+	final static String STS_9_Print = "9";  	// ì¶œë ¥
 	
-	final static String Div_0_General = "0";	// ÀÏ¹İ
-	final static String Div_1_Micro = "1";		// ¹Ì»ı¹°
-	final static String Div_2_Special = "2";	// Æ¯¼ö
+	final static String Div_0_General = "0";	// ì¼ë°˜
+	final static String Div_1_Micro = "1";		// ë¯¸ìƒë¬¼
+	final static String Div_2_Special = "2";	// íŠ¹ìˆ˜
 	
-	final static String CD2_Unit = "C207";		// °á°ú´ÜÀ§
-	final static String CD2_Microbe = "C222";	// ¹Ì»ı¹°
-	final static String CD2_AntiBiotic = "C223";// Ç×»ıÁ¦
+	final static String CD2_Unit = "C207";		// ê²°ê³¼ë‹¨ìœ„
+	final static String CD2_Microbe = "C222";	// ë¯¸ìƒë¬¼
+	final static String CD2_AntiBiotic = "C223";// í•­ìƒì œ
 
 	private SqlHelper sqlHelper=null;
 	private String hospitalid="";
 	private String pid = "";
-	private String pid2 = ""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+	private String pid2 = ""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 	private String bededt = "";
 	private String frdt = "";
 	private String todt = "";
@@ -62,7 +62,7 @@ public class MFGetLisResult implements MFGet {
 		
 		String returnString="";
 		try{
-			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult - ½ÃÀÛ (" + hospitalid + ")");
+			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult - ì‹œì‘ (" + hospitalid + ")");
 			this.sqlHelper = new SqlHelper(this.hospitalid);
 			boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 			boolean isJaincom = sqlHelper.isJaincom();
@@ -96,7 +96,7 @@ public class MFGetLisResult implements MFGet {
 			}else{
 				returnString=getDataStandard();
 			}
-			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult - Á¾·á (" + hospitalid + ")");
+			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult - ì¢…ë£Œ (" + hospitalid + ")");
 		}catch(Exception ex){
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getData", "Exception", ex.getLocalizedMessage());
 			returnString=ExceptionHelper.toJSONString(ex);
@@ -112,7 +112,7 @@ public class MFGetLisResult implements MFGet {
 			JSONObject columns = null;
 			int rowCount=0;
 			
-			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC201_PtID_OrdDt - ½ÃÀÛ (" + hospitalid + ")");
+			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC201_PtID_OrdDt - ì‹œì‘ (" + hospitalid + ")");
 			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : spcno=" + spcno);
 			String tc201 = "";
 			if("".equals(spcno)){
@@ -121,15 +121,15 @@ public class MFGetLisResult implements MFGet {
 				tc201 = getTC201_Spcno(spcno);
 				System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : tc201="+tc201);
 			}
-			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC201_PtID_OrdDt - Á¾·á (" + hospitalid + ")");
+			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC201_PtID_OrdDt - ì¢…ë£Œ (" + hospitalid + ")");
 			
 			ResultSetHelper rs201 = new ResultSetHelper(tc201);
 			int count=rs201.getRecordCount();
 			System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : count=" + count);
 			for (int i=0;i<count;i++) {
-				System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_001_TestCd - ½ÃÀÛ (" + hospitalid + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_001_TestCd - ì‹œì‘ (" + hospitalid + ")");
 				String tc301 = getTC301_001_TestCd(rs201.getString(i, "spcno"),0,"","",true);
-				System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_001_TestCd - Á¾·á (" + hospitalid + ")");
+				System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_001_TestCd - ì¢…ë£Œ (" + hospitalid + ")");
 				ResultSetHelper rs301 = new ResultSetHelper(tc301);
 				int cnt301=rs301.getRecordCount();
 				if (cnt301>0) {
@@ -160,25 +160,25 @@ public class MFGetLisResult implements MFGet {
 								dispRstval=rstval;
 							}
 							else if (stscd.compareTo(STS_5_Interim)==0) {
-								dispAbbrnm+="  (Áß°£°á°ú)";
+								dispAbbrnm+="  (ì¤‘ê°„ê²°ê³¼)";
 								dispRstval=rstval;
 							}
 							else if (stscd.compareTo(STS_2_Accept)>=0) {
-								dispRstval="°Ë»çÁß";
+								dispRstval="ê²€ì‚¬ì¤‘";
 							}
 							else {
-								dispRstval="Ã¤Ç÷/Ã¤Ãë";
+								dispRstval="ì±„í˜ˆ/ì±„ì·¨";
 							}
 						}
 						columns.put("abbrnm",dispAbbrnm);
 						columns.put("rstval",dispRstval);
-						// ÀÌÀü°á°ú °¡Á®¿À±â
-						/* -- 2013.07.20 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
+						// ì´ì „ê²°ê³¼ ê°€ì ¸ì˜¤ê¸°
+						/* -- 2013.07.20 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
 						//columns.put("beforerstval", "");
 						if (stscd.compareTo(STS_7_Verify)>=0) {
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_BeforeResult - ½ÃÀÛ (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_BeforeResult - ì‹œì‘ (" + hospitalid + ")");
 							String tc301bf=getTC301_BeforeResult(pid,rs301.getString(j, "testcd"),rs301.getString(j, "spccd"),rs201.getString(i, "spcno"));
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_BeforeResult - Á¾·á (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC301_BeforeResult - ì¢…ë£Œ (" + hospitalid + ")");
 							ResultSetHelper rs301bf=new ResultSetHelper(tc301bf);
 							if (rs301bf.getRecordCount()>0) {
 								columns.put("beforerstval", rs301bf.getString(0, "rstval"));
@@ -188,20 +188,20 @@ public class MFGetLisResult implements MFGet {
 						columns.put("referchk", rs301.getString(j, "referchk"));
 						columns.put("panicchk", rs301.getString(j, "panicchk"));
 						columns.put("deltachk", rs301.getString(j, "deltachk"));
-						// °á°ú´ÜÀ§°¡Á®¿È
-						/* -- 2012.09.25 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
-						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC002_Master - ½ÃÀÛ (" + hospitalid + ")");
+						// ê²°ê³¼ë‹¨ìœ„ê°€ì ¸ì˜´
+						/* -- 2012.09.25 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
+						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC002_Master - ì‹œì‘ (" + hospitalid + ")");
 						D_TC002 tc002=getTC002_Master(rs301.getString(j, "testcd"),rs301.getString(j, "appdt"),rs301.getString(j, "apptm"),rs301.getString(j, "equipcd"),rs301.getString(j, "spccd"));
-						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC002_Master - Á¾·á (" + hospitalid + ")");
+						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC002_Master - ì¢…ë£Œ (" + hospitalid + ")");
 						if(tc002!=null){
 							columns.put("unit", tc002.unitnm);
 						}
 						/**/
-						// Âü°íÄ¡°¡Áö°í¿È.
+						// ì°¸ê³ ì¹˜ê°€ì§€ê³ ì˜´.
 						/**/
-						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC004_Result - ½ÃÀÛ (" + hospitalid + ")");
+						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC004_Result - ì‹œì‘ (" + hospitalid + ")");
 						D_TC004 tc004=getTC004_Result(rs301.getString(j, "testcd"),rs301.getString(j, "equipcd"),rs301.getString(j, "spccd"),rs201.getString(i, "sex"),rs201.getString(i, "age"),rs301.getString(j, "appdt"),rs301.getString(j, "apptm"),rs201.getString(i, "spcno"));
-						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC004_Result - Á¾·á (" + hospitalid + ")");
+						System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC004_Result - ì¢…ë£Œ (" + hospitalid + ")");
 						if(tc004!=null){
 							String reference="";
 							if(!"".equals(tc004.referfr)&&!"".equals(tc004.referto)){
@@ -218,14 +218,14 @@ public class MFGetLisResult implements MFGet {
 							columns.put("reference", reference);
 						}
 						/**/
-						// °Ë»ç°á°ú°¡ ¹Ì»ı¹° stain °á°úÀÌ°í, ¹Ì»ı¹° stain °á°ú°¡ ÀÖ´Ù¸é
+						// ê²€ì‚¬ê²°ê³¼ê°€ ë¯¸ìƒë¬¼ stain ê²°ê³¼ì´ê³ , ë¯¸ìƒë¬¼ stain ê²°ê³¼ê°€ ìˆë‹¤ë©´
 						/**/
 						String testrsttype=rs301.getString(j, "testrsttype");
 						String stainseq=rs301.getString(j, "stainseq");
 						if (testrsttype.equals(Div_1_Micro) && stainseq.compareTo("")>0 && stscd.compareTo(STS_7_Verify)>=0) {
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC305_ResultQuery - ½ÃÀÛ (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC305_ResultQuery - ì‹œì‘ (" + hospitalid + ")");
 							String tc305=getTC305_ResultQuery(rs201.getString(i,"spcno"),rs301.getString(j, "testcd"),rs301.getString(j, "seq"),rs301.getString(j, "stainseq"));
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC305_ResultQuery - Á¾·á (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC305_ResultQuery - ì¢…ë£Œ (" + hospitalid + ")");
 							ResultSetHelper rs305=new ResultSetHelper(tc305);
 							if (rs305.getRecordCount()>0) {
 								for (int k=0;k<rs305.getRecordCount();k++) {
@@ -240,25 +240,25 @@ public class MFGetLisResult implements MFGet {
 							}
 						}
 						/**/
-						// °Ë»ç°á°ú°¡ ¹Ì»ı¹° culture °á°úÀÌ°í, ¹Ì»ı¹° culture °á°ú°¡ ÀÖ´Ù¸é
-						/* -- 2012.09.25 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
+						// ê²€ì‚¬ê²°ê³¼ê°€ ë¯¸ìƒë¬¼ culture ê²°ê³¼ì´ê³ , ë¯¸ìƒë¬¼ culture ê²°ê³¼ê°€ ìˆë‹¤ë©´
+						/* -- 2012.09.25 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
 						if (testrsttype.equals(Div_1_Micro) && stainseq.compareTo("")>0 && stscd.compareTo(STS_5_Interim)>=0) {
 							if (testdiv.equals("0")) {
 								dispAbbrnm="";
 								columns.put("abbrnm",dispAbbrnm);
 							}
 							else {
-								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC306_ResultQuery - ½ÃÀÛ (" + hospitalid + ")");
+								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC306_ResultQuery - ì‹œì‘ (" + hospitalid + ")");
 								String tc306=getTC306_ResultQuery(rs201.getString(i, "spcno"),rs301.getString(j, "testcd"),rs301.getString(j, "seq"),rs301.getString(j, "cultureseq"));
-								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC306_ResultQuery - Á¾·á (" + hospitalid + ")");
+								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC306_ResultQuery - ì¢…ë£Œ (" + hospitalid + ")");
 								ResultSetHelper rs306=new ResultSetHelper(tc306);
 								if (rs306.getRecordCount()>0) {
 									dispRstval=rs306.getString(0, "cultureval");
 									columns.put("rstval",dispRstval);
 								}
-								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC307_ResultQuery - ½ÃÀÛ (" + hospitalid + ")");
+								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC307_ResultQuery - ì‹œì‘ (" + hospitalid + ")");
 								String tc307=getTC307_ResultQuery(rs201.getString(i, "spcno"),rs301.getString(j, "testcd"),rs301.getString(j, "seq"),rs301.getString(j, "cultureseq"));
-								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC307_ResultQuery - Á¾·á (" + hospitalid + ")");
+								System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC307_ResultQuery - ì¢…ë£Œ (" + hospitalid + ")");
 								ResultSetHelper rs307=new ResultSetHelper(tc307);
 								if (rs307.getRecordCount()>0) {
 									for (int k=0;k<rs307.getRecordCount();k++) {
@@ -268,9 +268,9 @@ public class MFGetLisResult implements MFGet {
 										dispAbbrnm="     "+rs307.getString(k, "field2") + " : " + rs307.getString(k, "increaseval");
 										columns.put("abbrnm",dispAbbrnm);
 										
-										System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC308_ResultQuery - ½ÃÀÛ (" + hospitalid + ")");
+										System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC308_ResultQuery - ì‹œì‘ (" + hospitalid + ")");
 										String tcAnti=getTC308_ResultQuery(rs201.getString(i, "spcno"),rs301.getString(j, "testcd"),rs301.getString(j, "seq"),rs301.getString(j, "cultureseq"),rs307.getString(j, "microbeseq"));
-										System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC308_ResultQuery - Á¾·á (" + hospitalid + ")");
+										System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC308_ResultQuery - ì¢…ë£Œ (" + hospitalid + ")");
 										ResultSetHelper rsAnti=new ResultSetHelper(tcAnti);
 										if (rsAnti.getRecordCount()>0) {
 											for (int l=0;l<rsAnti.getRecordCount();l++) {
@@ -294,12 +294,12 @@ public class MFGetLisResult implements MFGet {
 						}
 						/**/
 						
-						// °á°ú°¡ ¼öÁ¤µÇ¾ú´Ù¸é
-						/* -- 2012.09.25 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
+						// ê²°ê³¼ê°€ ìˆ˜ì •ë˜ì—ˆë‹¤ë©´
+						/* -- 2012.09.25 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
 						if (modifyfg.compareTo("1")==0) {
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC304 - ½ÃÀÛ (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC304 - ì‹œì‘ (" + hospitalid + ")");
 							String tc304=getTC304(rs201.getString(i, "spcno"),rs301.getString(j, "testcd"),rs301.getString(j, "seq"));
-							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC304 - Á¾·á (" + hospitalid + ")");
+							System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC304 - ì¢…ë£Œ (" + hospitalid + ")");
 							ResultSetHelper rs304=new ResultSetHelper(tc304);
 							if (rs304.getRecordCount()>0) {
 								for (int k=0;k<rs304.getRecordCount();k++) {
@@ -307,7 +307,7 @@ public class MFGetLisResult implements MFGet {
 									columns=getNewColumns();
 									rowData.add(columns);
 									//
-									columns.put("abbrnm", "      ¼öÁ¤Àü°á°ú");
+									columns.put("abbrnm", "      ìˆ˜ì •ì „ê²°ê³¼");
 									columns.put("rstval", rs304.getString(k, "rstval"));
 									columns.put("referchk", rs304.getString(k, "referchk"));
 									columns.put("panicchk", rs304.getString(k, "panicchk"));
@@ -320,14 +320,14 @@ public class MFGetLisResult implements MFGet {
 						
 					}
 				}
-				// °Ë»çÇ×¸ñ foot note°¡ ÀÖ´Ù¸é
+				// ê²€ì‚¬í•­ëª© foot noteê°€ ìˆë‹¤ë©´
 				
-				// °ËÃ¼ foot note°¡ ÀÖ´ÂÁö
-				/* -- 2012.09.25 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
+				// ê²€ì²´ foot noteê°€ ìˆëŠ”ì§€
+				/* -- 2012.09.25 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
 				if (rs201.getString(i, "spcfootseq").compareTo("0")>0 && rs201.getString(i, "stscd").compareTo(STS_5_Interim)>=0) {
-					System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC303 - ½ÃÀÛ (" + hospitalid + ")");
+					System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC303 - ì‹œì‘ (" + hospitalid + ")");
 					String tc303=getTC303(rs201.getString(i, "spcno"),rs201.getString(i, "spcfootseq"));
-					System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC303 - Á¾·á (" + hospitalid + ")");
+					System.out.println(Utility.getCurrentDateTime() + " MFGetLisResult : getTC303 - ì¢…ë£Œ (" + hospitalid + ")");
 					ResultSetHelper rs303=new ResultSetHelper(tc303);
 					if (rs303.getRecordCount()>0) {
 						rowCount++;
@@ -338,7 +338,7 @@ public class MFGetLisResult implements MFGet {
 				}
 				/**/
 				//
-				/* -- 2012.09.25 WOOIL - Á¶È¸¼Óµµ °³¼±À» À§ÇØ ÀÏ´Ü ¸·¾ÒÀ½.*/
+				/* -- 2012.09.25 WOOIL - ì¡°íšŒì†ë„ ê°œì„ ì„ ìœ„í•´ ì¼ë‹¨ ë§‰ì•˜ìŒ.*/
 				if (rs201.getString(i, "stscd").compareTo(STS_7_Verify)>=0) {
 					if (rs201.getString(i, "pthrpt").compareTo("")!=0) {
 						rowCount++;
@@ -347,7 +347,7 @@ public class MFGetLisResult implements MFGet {
 						rowCount++;
 						columns=getNewColumns();
 						rowData.add(columns);
-						columns.put("abbrnm", "¡á Cli. Pathol. Report");
+						columns.put("abbrnm", "â–  Cli. Pathol. Report");
 						rowCount++;
 						columns=getNewColumns();
 						rowData.add(columns);
@@ -360,7 +360,7 @@ public class MFGetLisResult implements MFGet {
 						rowCount++;
 						columns=getNewColumns();
 						rowData.add(columns);
-						columns.put("abbrnm", "¡á Áø´Ü/IMPRESSION");
+						columns.put("abbrnm", "â–  ì§„ë‹¨/IMPRESSION");
 						rowCount++;
 						columns=getNewColumns();
 						rowData.add(columns);
@@ -371,7 +371,7 @@ public class MFGetLisResult implements MFGet {
 				
 			} // end for i
 			
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			JSONArray status = new JSONArray();
 			JSONArray result = new JSONArray();
 			//
@@ -379,7 +379,7 @@ public class MFGetLisResult implements MFGet {
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			//
@@ -432,14 +432,14 @@ public class MFGetLisResult implements MFGet {
 	}
 	
 	private String getTC301_001_TestCd(String spcno,int flag,String wscd,String testcd,boolean queryFg) {
-		// flag 0: ¸ğµç °Ë»çÇ×¸ñ
-		//      1: °á°úÈ®ÀÎµÈ °Ë»çÇ×¸ñ¸¸
-		// wscd : ÀÌ·± Çü½ÄÀ¸·Î data¸¦ ¹Ş¾Æ¾ß ÇÑ´Ù.
-		//        ¿¹) t0001 + tab + t0002 + tab + t0003
-		// testcd :  ÀÌ·± Çü½ÄÀ¸·Î data¸¦ ¹Ş¾Æ¾ß ÇÑ´Ù.
-		//           ¿¹) t0001 + tab + t0002 + tab + t0003
-		// queryFg false : ¸ğµç °Ë»çÇ×¸ñ
-		//         true  : Á¶È¸/Ãâ·ÂÀÌ Ã¼Å©µÈ °Ë»çÇ×¸ñ
+		// flag 0: ëª¨ë“  ê²€ì‚¬í•­ëª©
+		//      1: ê²°ê³¼í™•ì¸ëœ ê²€ì‚¬í•­ëª©ë§Œ
+		// wscd : ì´ëŸ° í˜•ì‹ìœ¼ë¡œ dataë¥¼ ë°›ì•„ì•¼ í•œë‹¤.
+		//        ì˜ˆ) t0001 + tab + t0002 + tab + t0003
+		// testcd :  ì´ëŸ° í˜•ì‹ìœ¼ë¡œ dataë¥¼ ë°›ì•„ì•¼ í•œë‹¤.
+		//           ì˜ˆ) t0001 + tab + t0002 + tab + t0003
+		// queryFg false : ëª¨ë“  ê²€ì‚¬í•­ëª©
+		//         true  : ì¡°íšŒ/ì¶œë ¥ì´ ì²´í¬ëœ ê²€ì‚¬í•­ëª©
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		String returnString;
 		try {
@@ -773,7 +773,7 @@ public class MFGetLisResult implements MFGet {
 	}
 	
 	/***
-	 * Interface Å×ÀÌºíÀ» »ç¿ëÇÏ´Â °æ¿ì È£ÃâµÊ.
+	 * Interface í…Œì´ë¸”ì„ ì‚¬ìš©í•˜ëŠ” ê²½ìš° í˜¸ì¶œë¨.
 	 * @return
 	 */
 	private String getDataInter(){
@@ -896,7 +896,7 @@ public class MFGetLisResult implements MFGet {
 					columns.put("reference", rs.getString(i, "reference_value"));
 				}
 			}
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			JSONArray status = new JSONArray();
 			JSONArray result = new JSONArray();
 			//
@@ -904,7 +904,7 @@ public class MFGetLisResult implements MFGet {
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			//
@@ -997,7 +997,7 @@ public class MFGetLisResult implements MFGet {
 //					columns.put("reference", rs.getString(i, "reference_value"));
 //				}
 //			}
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			JSONArray status = new JSONArray();
 //			JSONArray result = new JSONArray();
 //			//
@@ -1005,7 +1005,7 @@ public class MFGetLisResult implements MFGet {
 //			columns.put("return_code",rowCount);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			result.add(rowData);
 //			//
@@ -1098,7 +1098,7 @@ public class MFGetLisResult implements MFGet {
 //					columns.put("reference", rs.getString(i, "reference_value"));
 //				}
 //			}
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			JSONArray status = new JSONArray();
 //			JSONArray result = new JSONArray();
 //			//
@@ -1106,7 +1106,7 @@ public class MFGetLisResult implements MFGet {
 //			columns.put("return_code",rowCount);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			result.add(rowData);
 //			//

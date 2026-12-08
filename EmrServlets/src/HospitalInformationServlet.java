@@ -14,13 +14,13 @@ public class HospitalInformationServlet extends HttpServlet {
 		if (mode == null) mode = "0";
 		String resultString = "";
 		if("0".equalsIgnoreCase(mode)){
-			// basecamp¿¡ µî·ÏµÇ¾îÀÖ´Â º´¿øÁ¤º¸¸¦ ¹İÈ­ÇÑ´Ù.
+			// basecampì— ë“±ë¡ë˜ì–´ìˆëŠ” ë³‘ì›ì •ë³´ë¥¼ ë°˜í™”í•œë‹¤.
 			resultString = getBCHospitalInformation(request);
 		}else if("1".equalsIgnoreCase(mode)){
-			// °¢ º´¿ø ¼­¹ö¿¡ µî·ÏµÇ¾îÀÖ´Â º´¿øÁ¤º¸¿¡¼­ º´¿ø¸®½ºÆ®¸¦ ¹İÈ¯ÇÑ´Ù.
+			// ê° ë³‘ì› ì„œë²„ì— ë“±ë¡ë˜ì–´ìˆëŠ” ë³‘ì›ì •ë³´ì—ì„œ ë³‘ì›ë¦¬ìŠ¤íŠ¸ë¥¼ ë°˜í™˜í•œë‹¤.
 			resultString = getMFHospitalList(request);
 		}else if("2".equalsIgnoreCase(mode)){
-			// °¢ º´¿ø ¼­¹ö¿¡ µî·ÏµÇ¾îÀÖ´Â º´¿øÁ¤º¸¸¦ ¹İÈ¯ÇÑ´Ù.
+			// ê° ë³‘ì› ì„œë²„ì— ë“±ë¡ë˜ì–´ìˆëŠ” ë³‘ì›ì •ë³´ë¥¼ ë°˜í™˜í•œë‹¤.
 			resultString = getMFHospitalInformation(request);
 		}
 		
@@ -34,7 +34,7 @@ public class HospitalInformationServlet extends HttpServlet {
 	}
 	
 	private String getBCHospitalInformation(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getBCHospitalInformation", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getBCHospitalInformation", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid"};
 		BCGet instance = BCGetHospitalInformation.getInstance();
 		try {
@@ -44,13 +44,13 @@ public class HospitalInformationServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getBCHospitalInformation", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getBCHospitalInformation", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getBCHospitalInformation", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getMFHospitalList(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getHospitalList", "½ÃÀÛ");
-		String paraKeys[] = new String[] {"hospitalid"}; // ±×³É
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getHospitalList", "ì‹œì‘");
+		String paraKeys[] = new String[] {"hospitalid"}; // ê·¸ëƒ¥
 		MFGet instance = MFGetHospitalList.getInstance();
 		try {
 			return instance.getData(Utility.getParaMap(paraKeys, request));
@@ -59,12 +59,12 @@ public class HospitalInformationServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getHospitalList", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getHospitalList", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getHospitalList", "ì¢…ë£Œ");
 		}
 	}
 	
 	private String getMFHospitalInformation(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getMFHospitalInformation", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getMFHospitalInformation", "ì‹œì‘");
 		String paraKeys[] = new String[] {"hospitalid"};
 		MFGet instance = MFGetHospitalInformation.getInstance();
 		try {
@@ -74,7 +74,7 @@ public class HospitalInformationServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getMFHospitalInformation", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getMFHospitalInformation", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getMFHospitalInformation", "ì¢…ë£Œ");
 		}
 	}
 }

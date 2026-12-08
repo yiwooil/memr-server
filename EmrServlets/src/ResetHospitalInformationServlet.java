@@ -22,13 +22,13 @@ public class ResetHospitalInformationServlet extends HttpServlet {
 		out.close();
 	}
 	
-	// È¤½Ã º´¿øÁ¤º¸°¡ º¯°æµÇ¸é SqlHelper¿¡ ÀÖ´Â Á¤º¸¸¦ º¯°æ½ÃÅ°´Â ¼­ºí¸´ÀÓ.
+	// í˜¹ì‹œ ë³‘ì›ì •ë³´ê°€ ë³€ê²½ë˜ë©´ SqlHelperì— ìˆëŠ” ì •ë³´ë¥¼ ë³€ê²½ì‹œí‚¤ëŠ” ì„œë¸”ë¦¿ì„.
 	private String resetHospitalInformation(HttpServletRequest request) {
 		String paraKeys[] = new String[] {"hospitalid"};
 		BCGet instance = BCGetHospitalInformation.getInstance();
 		try {
 			HashMap<String,Object>param = Utility.getParaMap(paraKeys, request);
-			param.put("reset","Y"); // ÀçÁ¶È¸¸ğµå
+			param.put("reset","Y"); // ì¬ì¡°íšŒëª¨ë“œ
 			return instance.getData(param);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

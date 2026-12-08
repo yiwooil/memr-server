@@ -52,23 +52,23 @@ public class MFGetHospitalList implements MFGet {
 		Document doc = db.parse(file);
 		doc.getDocumentElement().normalize();
 		
-		//doc.getDocumentElement().getNodeName() <-- root ¿¤¸®¸ÕÆ®¸¦ ±¸ÇÒ ¼ö ÀÖÀ½.
+		//doc.getDocumentElement().getNodeName() <-- root ì—˜ë¦¬ë¨¼íŠ¸ë¥¼ êµ¬í•  ìˆ˜ ìžˆìŒ.
 		
-		// hospital ¿¤¸®¸ÕÆ® ¸®½ºÆ®
+		// hospital ì—˜ë¦¬ë¨¼íŠ¸ ë¦¬ìŠ¤íŠ¸
 		NodeList hosList = doc.getElementsByTagName("hospital");
 		
 		for(int i=0 ; i<hosList.getLength();i++){
 			Node hosNode = hosList.item(i);
 			
-			// hospital ¿¤¸®¸ÕÆ®
+			// hospital ì—˜ë¦¬ë¨¼íŠ¸
 			Element hosElement = (Element)hosNode;
 			
-			// id ÅÂ±×
+			// id íƒœê·¸
 			NodeList idList = hosElement.getElementsByTagName("id");
 			Element idElement = (Element)idList.item(0);
 			Node id = idElement.getFirstChild();
 			
-			// id °ª
+			// id ê°’
 			String idValue = id.getNodeValue();
 			
 		
@@ -183,12 +183,12 @@ public class MFGetHospitalList implements MFGet {
 			//
 			rowData.add(columns);
 		}
-		// ¸®ÅÏ°ª°ú ¸Þ½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		columns = new JSONObject();
 		columns.put("return_code",rowCount);
 		columns.put("return_desc","ok");
 		status.add(columns);
-		// ¹ÝÈ¯ÀÚ·á
+		// ë°˜í™˜ìžë£Œ
 		result.add(status);
 		result.add(rowData);
 					

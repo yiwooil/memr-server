@@ -6,7 +6,7 @@ public class MFGetNrChartList implements MFGet {
 	private MFGetNrChartList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetNrChartList getInstance(){
 		if(mInstance==null){
@@ -52,7 +52,7 @@ public class MFGetNrChartList implements MFGet {
 				sql += "  from te93 e93 left join ta13 a13 on a13.empid=e93.empid" + "\n";
 				sql += " where e93.pid=?" + "\n";
 				sql += "   and e93.wdate between ? and ?" + "\n";
-				sql += "   and isnull(e93.upddt,'')=''" + "\n"; // Ãë¼ÒµÈ ³»¿ª Á¦¿Ü
+				sql += "   and isnull(e93.upddt,'')=''" + "\n"; // ì·¨ì†Œëœ ë‚´ì—­ ì œì™¸
 				sql += " order by e93.wdate desc, e93.wtime desc, e93.seq desc" + "\n";
 				
 				para.put(1, pid);

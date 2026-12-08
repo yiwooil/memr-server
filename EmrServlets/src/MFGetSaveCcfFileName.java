@@ -23,8 +23,8 @@ public class MFGetSaveCcfFileName implements MFGet {
 		String bededt = (String)param.get("bededt");
 		String presave = (String)param.get("presave");
 		String bdiv = (String)param.get("bdiv");
-		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - »ç¿ëÀÚ°¡ exdt¸¦ ¼öÁ¤ÇÒ ¼ö ÀÖ°Ô ÇÔ.
-		String rptcd = (String)param.get("rptcd"); // 2026.10.15 WOOIL - Ä«¸Ş¶ó·Î ÃÔ¿µÇÑ ÀÌ¹ÌÁö¸¦ µ¿ÀÇ¼­·Î ¿Ã¸®±â À§ÇØ Ãß°¡.
+		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - ì‚¬ìš©ìê°€ exdtë¥¼ ìˆ˜ì •í•  ìˆ˜ ìˆê²Œ í•¨.
+		String rptcd = (String)param.get("rptcd"); // 2026.10.15 WOOIL - ì¹´ë©”ë¼ë¡œ ì´¬ì˜í•œ ì´ë¯¸ì§€ë¥¼ ë™ì˜ì„œë¡œ ì˜¬ë¦¬ê¸° ìœ„í•´ ì¶”ê°€.
 
 		if (pid == null) pid = "";
 		if (bededt == null) bededt = "";
@@ -43,20 +43,20 @@ public class MFGetSaveCcfFileName implements MFGet {
 			boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 			//
 			if (rptcd.trim().length() == 0) {
-			    rptcd = "ZZ01"; // android¿¡¼­ ¿Ã¸° »çÀÎÀÌ¹ÌÁö
+			    rptcd = "ZZ01"; // androidì—ì„œ ì˜¬ë¦° ì‚¬ì¸ì´ë¯¸ì§€
 			}
 
 			String sql = "";
 			StringBuilder sb = new StringBuilder();
 			if("Y".equalsIgnoreCase(presave)){
-				// 2021.10.14 WOOIL - ÀÓ½ÃÀúÀåÀÎ °æ¿ì ÀÔ¿ø,¿Ü·¡¿¡ °ü°è¾øÀÌ seq¸¦ ±¸ÇÑ´Ù.
+				// 2021.10.14 WOOIL - ì„ì‹œì €ì¥ì¸ ê²½ìš° ì…ì›,ì™¸ë˜ì— ê´€ê³„ì—†ì´ seqë¥¼ êµ¬í•œë‹¤.
 				if(interfaceTableYn){
 					sb.append("select isnull(max(convert(numeric,scan_seq)),0)+1 as seq,convert(varchar,getdate(),112) as sysdt,replace(convert(varchar,getdate(),8),':','') as systm");
 					sb.append("  from presaved_consent_form_hist");
 					sb.append(" where pat_id=?");
 					sb.append("   and scan_class=?");
 					if (!"".equalsIgnoreCase(applyExdt)) {
-						sb.append("   and scan_date=?"); // 2026.01.30 WOOIL - exdt°¡ ³Ñ¾î¿Â °æ¿ì ±×´ë·Î »ç¿ëÇÑ´Ù.
+						sb.append("   and scan_date=?"); // 2026.01.30 WOOIL - exdtê°€ ë„˜ì–´ì˜¨ ê²½ìš° ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 					}else{
 						sb.append("   and scan_date=convert(varchar,getdate(),112)");
 					}
@@ -66,7 +66,7 @@ public class MFGetSaveCcfFileName implements MFGet {
 					sb.append(" where pid=?");
 					sb.append("   and rptcd=?");
 					if (!"".equalsIgnoreCase(applyExdt)) {
-						sb.append("   and exdt=?"); // 2026.01.30 WOOIL - exdt°¡ ³Ñ¾î¿Â °æ¿ì ±×´ë·Î »ç¿ëÇÑ´Ù.
+						sb.append("   and exdt=?"); // 2026.01.30 WOOIL - exdtê°€ ë„˜ì–´ì˜¨ ê²½ìš° ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 					}else{
 						sb.append("   and exdt=convert(varchar,getdate(),112)");
 					}
@@ -82,7 +82,7 @@ public class MFGetSaveCcfFileName implements MFGet {
 					sb.append(" where pat_id=?");
 					sb.append("   and scan_class=?");				
 					if (!"".equalsIgnoreCase(applyExdt)) {
-						sb.append("   and scan_date=?"); // 2026.01.30 WOOIL - exdt°¡ ³Ñ¾î¿Â °æ¿ì ±×´ë·Î »ç¿ëÇÑ´Ù.
+						sb.append("   and scan_date=?"); // 2026.01.30 WOOIL - exdtê°€ ë„˜ì–´ì˜¨ ê²½ìš° ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 					}else{
 						sb.append("   and scan_date=convert(varchar,getdate(),112)");
 					}
@@ -92,7 +92,7 @@ public class MFGetSaveCcfFileName implements MFGet {
 					sb.append(" where pid=?");
 					sb.append("   and rptcd=?");
 					if (!"".equalsIgnoreCase(applyExdt)) {
-						sb.append("   and exdt=?"); // 2026.01.30 WOOIL - exdt°¡ ³Ñ¾î¿Â °æ¿ì ±×´ë·Î »ç¿ëÇÑ´Ù.
+						sb.append("   and exdt=?"); // 2026.01.30 WOOIL - exdtê°€ ë„˜ì–´ì˜¨ ê²½ìš° ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤.
 					}else{
 						sb.append("   and exdt=convert(varchar,getdate(),112)");
 					}

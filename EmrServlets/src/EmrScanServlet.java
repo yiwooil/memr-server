@@ -1,8 +1,8 @@
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
-//import java.awt.image.RenderedImage; // 2026.04.02 WOOIL - Ç¥ÁØÈ­.Á¦°Å
-import java.io.ByteArrayInputStream; // 2026.04.02 WOOIL - Ç¥ÁØÈ­.Ãß°¡
+//import java.awt.image.RenderedImage; // 2026.04.02 WOOIL - í‘œì¤€í™”.ì œê±°
+import java.io.ByteArrayInputStream; // 2026.04.02 WOOIL - í‘œì¤€í™”.ì¶”ê°€
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,8 +22,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-//import javax.media.jai.*; // 2026.04.02 WOOIL - Ç¥ÁØÈ­.Á¦°Å
-//import com.sun.media.jai.codec.*; // 2026.04.02 WOOIL - Ç¥ÁØÈ­.Á¦°Å
+//import javax.media.jai.*; // 2026.04.02 WOOIL - í‘œì¤€í™”.ì œê±°
+//import com.sun.media.jai.codec.*; // 2026.04.02 WOOIL - í‘œì¤€í™”.ì œê±°
 
 public class EmrScanServlet extends HttpServlet {
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -42,23 +42,23 @@ public class EmrScanServlet extends HttpServlet {
 		
 		byte[] returnByte = null;
 		if("9".equalsIgnoreCase(mode)){
-			// ÀÇ»ç »çÀÎ ÀÌ¹ÌÁö¸¦ ºÒ·¯¿Â´Ù.
+			// ì˜ì‚¬ ì‚¬ì¸ ì´ë¯¸ì§€ë¥¼ ë¶ˆëŸ¬ì˜¨ë‹¤.
 			returnByte = getSignImageFile(hospitalId, drid);
 		}else if("8".equalsIgnoreCase(mode)){
-			// µ¿ÀÇ¼­ ÀÌ¹ÌÁö¸¦ ºÒ·¯¿Â´Ù.
+			// ë™ì˜ì„œ ì´ë¯¸ì§€ë¥¼ ë¶ˆëŸ¬ì˜¨ë‹¤.
 			returnByte = getCcfImageFile(hospitalId, ccfId);
 		}else if("7".equalsIgnoreCase(mode)){
-			// º´¿ø¿¡¼­ »ı»óµÈ ÀÌ¹ÌÁö
+			// ë³‘ì›ì—ì„œ ìƒìƒëœ ì´ë¯¸ì§€
 			returnByte = getHosEmrScanFile(hospitalId, path);
 		}else if("6".equalsIgnoreCase(mode)){
-			// µ¿ÀÇ¼­¿¡ »ç¿ëµÉ ÀÌ¹ÌÁö
+			// ë™ì˜ì„œì— ì‚¬ìš©ë  ì´ë¯¸ì§€
 			//returnByte = getHosLogoImageFile(hospitalId);
 			returnByte = null;
 		}else if("5".equalsIgnoreCase(mode)){
-			// »çÁø ÆÄÀÏÀ» ºÒ·¯¿Â´Ù.
+			// ì‚¬ì§„ íŒŒì¼ì„ ë¶ˆëŸ¬ì˜¨ë‹¤.
 			returnByte = getPicFile(hospitalId, path);
 		}else if("4".equalsIgnoreCase(mode)){
-			// ³ìÀ½ÆÄÀÏÀ» ºÒ·¯¿Â´Ù.
+			// ë…¹ìŒíŒŒì¼ì„ ë¶ˆëŸ¬ì˜¨ë‹¤.
 			returnByte = getPreSavedCCFMP4File(hospitalId, path);
 			response.setContentType("video/mp4");
 			ServletOutputStream out = response.getOutputStream();
@@ -66,15 +66,15 @@ public class EmrScanServlet extends HttpServlet {
 			out.close();
 			return;
 		}else if("3".equalsIgnoreCase(mode)){
-			// µ¿ÀÇ¼­ ÀÓ½ÃÀúÀå ÀÌ¹ÌÁö¸¦ ºÒ·¯¿Â´Ù.
+			// ë™ì˜ì„œ ì„ì‹œì €ì¥ ì´ë¯¸ì§€ë¥¼ ë¶ˆëŸ¬ì˜¨ë‹¤.
 			returnByte = getPreSavedCCFFile(hospitalId, path);
 		}else{
 			returnByte = getEmrScanFile(hospitalId, path);
 		}
 
-		// 2013.09.10 WOOIL - ÆÄÀÏÀÌ ÀÖ´ÂÁö °Ë»çÇÑ´Ù.
+		// 2013.09.10 WOOIL - íŒŒì¼ì´ ìˆëŠ”ì§€ ê²€ì‚¬í•œë‹¤.
 		if("2".equals(mode)){
-			// ÀÚÀÎÄÄ¿ëµµÀÓ.
+			// ìì¸ì»´ìš©ë„ì„.
 			response.setContentType("text/html;charset=utf-8");
 			PrintWriter out = response.getWriter();		
 			if(returnByte==null){
@@ -101,13 +101,13 @@ public class EmrScanServlet extends HttpServlet {
 		    Graphics g = image.getGraphics();
 		    
 		    if("9".equalsIgnoreCase(mode)){
-		    	// 2026.04.24 WOOIL - »çÀÎ ÀÌ¹ÌÁö¸¦ ¹İÈ¯ÇÏ´Â ÁßÀÌ¸é...
-			    //                    ¹è°æÀ» Èò»öÀ¸·Î Ã¤¿ò
-		    	//                    »çÀÎÀÌ ¾ø´Â °æ¿ì ¾Èµå·ÎÀÌµå ´Ü¸»±â¿¡ °ËÀº»ö ¹Ú½º°¡ ±×·ÁÁö´Â Çö»óÀ» È¸ÇÇÇÏ±â À§ÇÔÀÓ.
+		    	// 2026.04.24 WOOIL - ì‚¬ì¸ ì´ë¯¸ì§€ë¥¼ ë°˜í™˜í•˜ëŠ” ì¤‘ì´ë©´...
+			    //                    ë°°ê²½ì„ í°ìƒ‰ìœ¼ë¡œ ì±„ì›€
+		    	//                    ì‚¬ì¸ì´ ì—†ëŠ” ê²½ìš° ì•ˆë“œë¡œì´ë“œ ë‹¨ë§ê¸°ì— ê²€ì€ìƒ‰ ë°•ìŠ¤ê°€ ê·¸ë ¤ì§€ëŠ” í˜„ìƒì„ íšŒí”¼í•˜ê¸° ìœ„í•¨ì„.
 			    g.setColor(java.awt.Color.WHITE);
 			    g.fillRect(0, 0, w, h);
 		    } else {
-		    	g.drawString("ÀÚ·á°¡ ¾ø½À´Ï´Ù.", 10, 50);
+		    	g.drawString("ìë£Œê°€ ì—†ìŠµë‹ˆë‹¤.", 10, 50);
 		    }
 		    ImageIO.write(image, "png", out);
 
@@ -117,7 +117,7 @@ public class EmrScanServlet extends HttpServlet {
 
 	    	new LogWrite().debugWrite(getClass().getSimpleName(), "doGet", "contentType=" + contentType);
 	    	
-		    // PDF´Â ImageIO Ã³¸®ÇÏÁö ¸»°í ¿øº» ±×´ë·Î ¹İÈ¯
+		    // PDFëŠ” ImageIO ì²˜ë¦¬í•˜ì§€ ë§ê³  ì›ë³¸ ê·¸ëŒ€ë¡œ ë°˜í™˜
 		    if ("application/pdf".equalsIgnoreCase(contentType)) {
 		        response.setContentType("application/pdf");
 		        response.setHeader("Content-Disposition", "inline; filename=\"consent.pdf\"");
@@ -128,17 +128,17 @@ public class EmrScanServlet extends HttpServlet {
 			        BufferedImage image = ImageIO.read(bais);
 	
 			        if (image != null) {
-			            // ÀĞÀ» ¼ö ÀÖ´Â Á¤»ó ÀÌ¹ÌÁö¸é PNG·Î º¯È¯ÇØ¼­ ÀÀ´ä
+			            // ì½ì„ ìˆ˜ ìˆëŠ” ì •ìƒ ì´ë¯¸ì§€ë©´ PNGë¡œ ë³€í™˜í•´ì„œ ì‘ë‹µ
 			            response.setContentType("image/png");
 			            ImageIO.write(image, "png", out);
 			        } else {
-			            // ImageIO°¡ ÀĞÁö ¸øÇÏ¸é ¿øº» ±×´ë·Î ÀÀ´ä
+			            // ImageIOê°€ ì½ì§€ ëª»í•˜ë©´ ì›ë³¸ ê·¸ëŒ€ë¡œ ì‘ë‹µ
 			            response.setContentType(contentType);
 			            out.write(returnByte, 0, returnByte.length);
 			        }
 	
 			    } catch (Exception ex) {
-			        // CMYK JPEG µî ImageIO Ã³¸® ½ÇÆĞ ½Ã ¿øº» ±×´ë·Î ÀÀ´ä
+			        // CMYK JPEG ë“± ImageIO ì²˜ë¦¬ ì‹¤íŒ¨ ì‹œ ì›ë³¸ ê·¸ëŒ€ë¡œ ì‘ë‹µ
 			        new LogWrite().errorWrite(getClass().getSimpleName(), "doGet", "ImageIO ExceptionClass", ex.getClass().getName());
 			        new LogWrite().errorWrite(getClass().getSimpleName(), "doGet", "ImageIO ExceptionMessage", ex.getMessage());
 	

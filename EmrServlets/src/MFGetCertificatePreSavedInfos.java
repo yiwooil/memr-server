@@ -28,7 +28,7 @@ public class MFGetCertificatePreSavedInfos implements MFGet {
 
 		if (reSaveYn == null) reSaveYn = "";
 		
-		// 2026.02.04 WOOIL - ÀÓ½Ã ÀúÀåµ¿ÀÇ¼­¸¸ bdiv¸¦ º¯°æÇÑ´Ù.
+		// 2026.02.04 WOOIL - ì„ì‹œ ì €ì¥ë™ì˜ì„œë§Œ bdivë¥¼ ë³€ê²½í•œë‹¤.
 		if (!"Y".equalsIgnoreCase(reSaveYn)) bdiv = preSavedBdiv;
 		
 		new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "pid=" + pid + ", bdiv=" + bdiv + ", exdt=" + exdt + ", seq=" + seq + ", preSavedBdiv=" + preSavedBdiv + ", reSaveYn=" + reSaveYn);

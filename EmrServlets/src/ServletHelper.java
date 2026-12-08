@@ -22,7 +22,7 @@ import javax.net.ssl.X509TrustManager;
 
 
 public class ServletHelper {
-	private String ipAddress = "http://180.70.20.24:8080"; // º»»ç °³¹ß ¼­¹ö(°øÀÎip)
+	private String ipAddress = "http://180.70.20.24:8080"; // ë³¸ì‚¬ ê°œë°œ ì„œë²„(ê³µì¸ip)
 
 	public void setServletIp(String servletIp) {
 		/*
@@ -85,7 +85,7 @@ public class ServletHelper {
 			dos.writeBytes(twoHyphens + boundary + lineEnd);
 			
 			//Log.d("EmrDroid","Content-Disposition:form-data;name=\"uploadedfile\";filename=" + uploadFileName + "" + lineEnd);
-			// type=image/pnm °¡ ²À ÀÖ¾î¾ßÇÔ.
+			// type=image/pnm ê°€ ê¼­ ìˆì–´ì•¼í•¨.
 			dos.writeBytes("Content-Disposition:form-data;name=\"uploadedfile\";filename=" + uploadFileName + ";type=image/png" + lineEnd);
 			dos.writeBytes(lineEnd);
 			// create a buffer of maximum size
@@ -108,7 +108,7 @@ public class ServletHelper {
 			dos.flush();
 			dos.close();
 			
-			// À¥¼­¹ö¿¡¼­ °á°ú¸¦ ¹Ş´Â´Ù.
+			// ì›¹ì„œë²„ì—ì„œ ê²°ê³¼ë¥¼ ë°›ëŠ”ë‹¤.
 			StringBuffer sb = new StringBuffer();
 			if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
 				BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "utf-8"));
@@ -160,10 +160,10 @@ public class ServletHelper {
 		DataOutputStream out;
 		if (conn != null) {
 			conn.setConnectTimeout(10000);
-			conn.setDoInput(true); //±âº» true
+			conn.setDoInput(true); //ê¸°ë³¸ true
 			conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
 			conn.setRequestMethod("POST");
-			conn.setDoOutput(true); // trueÀÌ¸é RequestMethos°¡ ÀÚµ¿À¸·Î POSTÀÓ.
+			conn.setDoOutput(true); // trueì´ë©´ RequestMethosê°€ ìë™ìœ¼ë¡œ POSTì„.
 			conn.setUseCaches(false);
 			conn.setRequestProperty("Connection", "close");
 			out=null;
@@ -208,8 +208,8 @@ public class ServletHelper {
 	}
 	
 	@SuppressWarnings("finally")
-	// NetworkOnMainThreadExceptionÀÌ ¹ß»ıÇÏ¸é,
-	// °á·ĞºÎÅÍ ¸»ÇÏÀÚ¸é honeycomb¿¡¼­´Â main thread(UI)¿¡¼­ ³×Æ®¿öÅ© È£ÃâÀ» ÇÏ¸é ¹«Á¶°Ç error·Î °£ÁÖÇÑ´Ù
+	// NetworkOnMainThreadExceptionì´ ë°œìƒí•˜ë©´,
+	// ê²°ë¡ ë¶€í„° ë§í•˜ìë©´ honeycombì—ì„œëŠ” main thread(UI)ì—ì„œ ë„¤íŠ¸ì›Œí¬ í˜¸ì¶œì„ í•˜ë©´ ë¬´ì¡°ê±´ errorë¡œ ê°„ì£¼í•œë‹¤
 	private String downloadXml(String addr) throws MalformedURLException, KeyManagementException, NoSuchAlgorithmException, IOException {
 		StringBuilder xml = new StringBuilder();
 		URL url = new URL(addr);

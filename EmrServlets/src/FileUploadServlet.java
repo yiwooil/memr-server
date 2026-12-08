@@ -17,8 +17,8 @@ import org.apache.commons.fileupload.disk.DiskFileItemFactory;
 
 public class FileUploadServlet extends HttpServlet {
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "½ÃÀÛ");
-		request.setCharacterEncoding("UTF-8"); // ÆÄÀÏÇÑ±Û¸í Ã³¸®
+		new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "ì‹œì‘");
+		request.setCharacterEncoding("UTF-8"); // íŒŒì¼í•œê¸€ëª… ì²˜ë¦¬
 		
 		String hospitalId = request.getParameter("hospital_id");
 		String fileType = request.getParameter("file_type");
@@ -27,11 +27,11 @@ public class FileUploadServlet extends HttpServlet {
 		
 		try{
 			SqlHelper sqlHelper = new SqlHelper(hospitalId);
-			String scanUrl = sqlHelper.getScanUrl(); // µ¿ÀÇ¼­ÀÌ¹ÌÁö Æú´õ
-			String preSaveUrl = sqlHelper.getPreSaveUrl(); // ÀÓ½ÃÀúÀå µ¿ÀÇ¼­ ÀÌ¹ÌÁö Æú´õ
-			String mp4Url = sqlHelper.getMP4Url(); // ³ìÀ½ÆÄÀÏ Æú´õ
-			String picUrl = sqlHelper.getPicUrl(); // »çÁøÆÄÀÏ Æú´õ
-			String homeUrl = sqlHelper.getHomeUrl(); // È¨... 
+			String scanUrl = sqlHelper.getScanUrl(); // ë™ì˜ì„œì´ë¯¸ì§€ í´ë”
+			String preSaveUrl = sqlHelper.getPreSaveUrl(); // ì„ì‹œì €ì¥ ë™ì˜ì„œ ì´ë¯¸ì§€ í´ë”
+			String mp4Url = sqlHelper.getMP4Url(); // ë…¹ìŒíŒŒì¼ í´ë”
+			String picUrl = sqlHelper.getPicUrl(); // ì‚¬ì§„íŒŒì¼ í´ë”
+			String homeUrl = sqlHelper.getHomeUrl(); // í™ˆ... 
 			String folder = scanUrl;
 			if("ccf".equalsIgnoreCase(fileType)){
 				folder = homeUrl + "/Form";
@@ -76,10 +76,10 @@ public class FileUploadServlet extends HttpServlet {
 							boolean status = dir.mkdirs();
 						}
 						item.write(f); 
-						new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "ÆÄÀÏ¾²±âÁ¾·á");
+						new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "íŒŒì¼ì“°ê¸°ì¢…ë£Œ");
 					}
 				}
-				new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "Á¾·á");
+				new LogWrite().debugWrite(getClass().getSimpleName(), "doPost", "ì¢…ë£Œ");
 				resultString = "success";
 			}else{
 				resultString = "isMultipart is false";

@@ -27,7 +27,7 @@ public class MFGetInPatientList2 implements MFGet {
 		String dept = (String)param.get("dept");
 		String pdrid = (String)param.get("pdrid");
 		
-		if(pdrid==null) pdrid=""; // ¿À·ù¹æÁö¿ë
+		if(pdrid==null) pdrid=""; // ì˜¤ë¥˜ë°©ì§€ìš©
 
 		JSONArray result = new JSONArray();
 		JSONArray status = new JSONArray();
@@ -46,7 +46,7 @@ public class MFGetInPatientList2 implements MFGet {
 		if(map==null){
 			columns = new JSONObject();
 			columns.put("return_code",-1);
-			columns.put("return_desc","½Ã½ºÅÛ ÃÊ±âÈ­ ÁßÀÔ´Ï´Ù. Àá½Ã ÈÄ ´Ù½Ã ½ÃµµÇÏ½Ê½Ã¿À.");
+			columns.put("return_desc","ì‹œìŠ¤í…œ ì´ˆê¸°í™” ì¤‘ì…ë‹ˆë‹¤. ì ì‹œ í›„ ë‹¤ì‹œ ì‹œë„í•˜ì‹­ì‹œì˜¤.");
 			status.add(columns);
 			
 		}else{
@@ -80,13 +80,13 @@ public class MFGetInPatientList2 implements MFGet {
 				rowData.add(columns);
 				
 			}
-			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 			columns = new JSONObject();
 			columns.put("return_code",rowCount);
 			columns.put("return_desc","ok");
 			status.add(columns);
 		}
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		result.add(rowData);
 		

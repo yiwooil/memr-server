@@ -58,7 +58,7 @@ public class BCGetApkVersionName implements BCGet {
 			columns.put("return_code", cnt);
 			columns.put("return_desc", "ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			return result.toJSONString();

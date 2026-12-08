@@ -25,7 +25,7 @@ public class LoginServlet extends HttpServlet {
 	}
 	
 	private String getUserYN(HttpServletRequest request) {
-		new LogWrite().debugWrite(getClass().getSimpleName(), "getUserYN", "½ÃÀÛ");
+		new LogWrite().debugWrite(getClass().getSimpleName(), "getUserYN", "ì‹œìž‘");
 		String paraKeys[] = new String[] {"hospitalid","userid","password","ver"};
 		MFGet instance = MFGetUserYN.getInstance();
 		try {
@@ -35,7 +35,7 @@ public class LoginServlet extends HttpServlet {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "getUserYN", "Exception", e.getLocalizedMessage());
 			return ExceptionHelper.toJSONString(e);
 		} finally {
-			new LogWrite().debugWrite(getClass().getSimpleName(), "getUserYN", "Á¾·á");
+			new LogWrite().debugWrite(getClass().getSimpleName(), "getUserYN", "ì¢…ë£Œ");
 		}
 		
 	}

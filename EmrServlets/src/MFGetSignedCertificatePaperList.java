@@ -7,7 +7,7 @@ public class MFGetSignedCertificatePaperList implements MFGet {
 	private MFGetSignedCertificatePaperList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetSignedCertificatePaperList getInstance(){
 		if(mInstance==null){
@@ -34,9 +34,9 @@ public class MFGetSignedCertificatePaperList implements MFGet {
 			sqlHelper = new SqlHelper(hospitalId);
 			//boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 			//String sql="";
-			//sql = getSqlInXml(hospitalId); // xml¿¡ ÀúÀåµÇ¾îÀÖ´Â sql¹®À» Ã£¾Æº»´Ù.
+			//sql = getSqlInXml(hospitalId); // xmlì— ì €ì¥ë˜ì–´ìˆëŠ” sqlë¬¸ì„ ì°¾ì•„ë³¸ë‹¤.
 			////new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "sql=" + sql);
-			//if("".equalsIgnoreCase(sql)) sql = getSql(interfaceTableYn); // xml¿¡ sqlÀÌ ¾øÀ½.
+			//if("".equalsIgnoreCase(sql)) sql = getSql(interfaceTableYn); // xmlì— sqlì´ ì—†ìŒ.
 			
 			String sql = "";
 			sql += "select g02.pid" + "\r\n";
@@ -49,21 +49,21 @@ public class MFGetSignedCertificatePaperList implements MFGet {
 			sql += "     , null path2" + "\r\n";
 			sql += "     , isnull(g02.sub_page_list,'') as sub_page_list" + "\r\n";
 			sql += "     , isnull(g02.sub_page_no,'') as sub_page_no " + "\r\n";
-			sql += "     , g02.ccf_id" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , g02.rptnm2 as ccf_name" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , g02.path as ccf_filename" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , g02.rptcd2 as emr_scan_class" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , isnull(g02.dptcd,'') as dptcd" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , isnull(g02.drid,'') as drid" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , isnull(g02.qfycd,'') as qfycd" + "\r\n"; // 2026.02.04 WOOIL - Ãß°¡.
-			sql += "     , isnull(g02.tsa_status,'') as tsa_status" + "\r\n"; // 2026.04.10 WOOIL - Ãß°¡
-			sql += "     , isnull(g02.tsa_date,'') as tsa_date" + "\r\n"; // 2026.04.10 WOOIL - Ãß°¡
+			sql += "     , g02.ccf_id" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , g02.rptnm2 as ccf_name" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , g02.path as ccf_filename" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , g02.rptcd2 as emr_scan_class" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , isnull(g02.dptcd,'') as dptcd" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , isnull(g02.drid,'') as drid" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , isnull(g02.qfycd,'') as qfycd" + "\r\n"; // 2026.02.04 WOOIL - ì¶”ê°€.
+			sql += "     , isnull(g02.tsa_status,'') as tsa_status" + "\r\n"; // 2026.04.10 WOOIL - ì¶”ê°€
+			sql += "     , isnull(g02.tsa_date,'') as tsa_date" + "\r\n"; // 2026.04.10 WOOIL - ì¶”ê°€
 			sql += "  from tg02 g02 " + "\r\n";
 			sql += " where g02.pid=?" + "\r\n";
 			sql += "   and g02.exdt between ? and ?" + "\r\n";
 			sql += "   and g02.rptcd='ZZ01'" + "\r\n";
-			sql += "   and isnull(g02.deldt,'')=''" + "\r\n"; // 2022.03.02 WOOIL - »èÁ¦µÈ ³»¿ª Á¦¿Ü
-			sql += "   and isnull(g02.afexdt,'')=''" + "\r\n"; // 2026.02.04 WOOIL - µ¿ÀÇ¼­¸¦ ´Ù½Ã ¹Ş¾Æ¼­ Á¦¿Ü 
+			sql += "   and isnull(g02.deldt,'')=''" + "\r\n"; // 2022.03.02 WOOIL - ì‚­ì œëœ ë‚´ì—­ ì œì™¸
+			sql += "   and isnull(g02.afexdt,'')=''" + "\r\n"; // 2026.02.04 WOOIL - ë™ì˜ì„œë¥¼ ë‹¤ì‹œ ë°›ì•„ì„œ ì œì™¸ 
 			sql += " order by g02.exdt desc,convert(numeric,g02.seq) desc " + "\r\n";
 			
 			para.put(++idx, pid);
@@ -100,7 +100,7 @@ public class MFGetSignedCertificatePaperList implements MFGet {
 					" where g02.pid=?" +
 					"   and g02.exdt between ? and ?" +
 					"   and g02.rptcd='ZZ01'" +
-					"   and isnull(g02.deldt,'')=''" + // 2022.03.02 WOOIL - »èÁ¦µÈ ³»¿ª Á¦¿Ü
+					"   and isnull(g02.deldt,'')=''" + // 2022.03.02 WOOIL - ì‚­ì œëœ ë‚´ì—­ ì œì™¸
 					" order by g02.exdt desc,convert(numeric,g02.seq) desc ";
 			}
 			sqlMap.put(key, sql);

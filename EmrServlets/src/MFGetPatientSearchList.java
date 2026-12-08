@@ -7,7 +7,7 @@ public class MFGetPatientSearchList implements MFGet {
 	private MFGetPatientSearchList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetPatientSearchList getInstance(){
 		if(mInstance==null){
@@ -54,7 +54,7 @@ public class MFGetPatientSearchList implements MFGet {
 			//para.put(++idx, searchText + "%");
 			//para.put(++idx, searchText + "%");
 			//if(interfaceTableYn){
-			//	// ÀÀ±Ş½Ç º°µµÁ¶È¸
+			//	// ì‘ê¸‰ì‹¤ ë³„ë„ì¡°íšŒ
 			//	para.put(++idx, searchText + "%");
 			//}
 
@@ -103,7 +103,7 @@ public class MFGetPatientSearchList implements MFGet {
 			sql += "     , s21.pid" + "\r\n";
 			sql += "     , '' as bedodt" + "\r\n";
 			sql += "     , convert(varchar,dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112))) as age" + "\r\n";
-			sql += "     , case when s21.dptcd='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" + "\r\n";
+			sql += "     , case when s21.dptcd='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" + "\r\n";
 			sql += "     , (select a07.drnm from ta07 a07 where a07.drid=s21.drid) as pdrnm" + "\r\n";
 			sql += "     , s21.qfycd as qfycd" + "\r\n";
 			sql += "     , (select a88.cdnm from ta88 a88 where a88.mst1cd='a' and a88.mst2cd='26' and a88.mst3cd=s21.qfycd) as qfycdnm" + "\r\n";
@@ -151,7 +151,7 @@ public class MFGetPatientSearchList implements MFGet {
 	//				"     , s21.pat_id pid" +
 	//				"     , '' as bedodt" +
 	//				"     , 0 as age" +
-	//				"     , case when s21.dept_code='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" +
+	//				"     , case when s21.dept_code='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" +
 	//				"     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=s21.doctor_id) as pdrnm" +
 	//				"     , s21.insu_class as qfycd" +
 	//				"     , (select a88.insu_class_name from insu_class_mast a88 where a88.insu_class=s21.insu_class) as qfycdnm" +
@@ -169,7 +169,7 @@ public class MFGetPatientSearchList implements MFGet {
 	//				"     , s21.pat_id pid" +
 	//				"     , '' as bedodt" +
 	//				"     , 0 as age" +
-	//				"     , case when s21.dept_code='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward" +
+	//				"     , case when s21.dept_code='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward" +
 	//				"     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=s21.doctor_id) as pdrnm" +
 	//				"     , s21.insu_class as qfycd" +
 	//				"     , (select a88.insu_class_name from insu_class_mast a88 where a88.insu_class=s21.insu_class) as qfycdnm" +

@@ -5,7 +5,7 @@ public class MFGetIoList implements MFGet {
 	private MFGetIoList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetIoList getInstance(){
 		if(mInstance==null){
@@ -38,7 +38,7 @@ public class MFGetIoList implements MFGet {
 			paraString = "pid,bededt";
 			paraTypeString = "C,D";
 			
-			// ÀÏ´Ü °ªÀ» º¸°üÇÑ´Ù.
+			// ì¼ë‹¨ ê°’ì„ ë³´ê´€í•œë‹¤.
 			HashMap<String, Object> paraValue = new HashMap<String, Object>();
 			paraValue.put("pid", pid);
 			paraValue.put("bededt", bededt);

@@ -6,7 +6,7 @@ public class MFGetOutPatientList implements MFGet {
 	private MFGetOutPatientList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetOutPatientList getInstance(){
 		if(mInstance==null){
@@ -29,7 +29,7 @@ public class MFGetOutPatientList implements MFGet {
 		if(sortOrder==null) sortOrder="1";
 		if(rsvInOnly==null) rsvInOnly="";
 		
-		//String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		//String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 
@@ -73,7 +73,7 @@ public class MFGetOutPatientList implements MFGet {
 			sql += "     , s21.pid";
 			sql += "     , s21.hms as bedodt";
 			sql += "     , convert(varchar,dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112))) as age";
-			sql += "     , case when s21.dptcd='ER' then 'ÀÀ±Ş' else '¿Ü·¡' end as ward";
+			sql += "     , case when s21.dptcd='ER' then 'ì‘ê¸‰' else 'ì™¸ë˜' end as ward";
 			sql += "     , (select a07.drnm from ta07 a07 where a07.drid=s21.drid) as pdrnm";
 			sql += "     , s21.qfycd as qfycd";
 			sql += "     , (select a88.cdnm from ta88 a88 where a88.mst1cd='a' and a88.mst2cd='26' and a88.mst3cd=s21.qfycd) as qfycdnm";
@@ -97,23 +97,23 @@ public class MFGetOutPatientList implements MFGet {
 					"   and exists (select * from tt02 t02 where t02.pid=s21.pid and t02.odt=s21.exdt and t02.dptcd=s21.dptcd and t02.pdrid=s21.drid)";
 			}
 			if("1".equals(sortOrder)){
-				// Á¢¼öÀÏ½Ã
+				// ì ‘ìˆ˜ì¼ì‹œ
 				sql +=
 					" order by s21.exdt,s21.hms desc,s21.dptcd,s21.drid,s21.pid";
 			}else if("2".equals(sortOrder)){
-				// È¯ÀÚ¸í
+				// í™˜ìëª…
 				sql +=
 					    " order by a01.pnm,s21.exdt,s21.hms desc,s21.dptcd,s21.drid,s21.pid";
 			}else if("3".equals(sortOrder)){
-				// Áø·á°ú+Á¢¼öÀÏ½Ã
+				// ì§„ë£Œê³¼+ì ‘ìˆ˜ì¼ì‹œ
 				sql +=
 					    " order by s21.dptcd,s21.exdt,s21.hms desc,s21.drid,s21.pid";
 			}else if("4".equals(sortOrder)){
-				// Áø·á°ú+È¯ÀÚ¸í
+				// ì§„ë£Œê³¼+í™˜ìëª…
 				sql +=
 					    " order by a01.pnm,s21.dptcd,s21.exdt,s21.hms desc,s21.drid,s21.pid";
 			}else{
-				// ±âº» = Á¢¼öÀÏ½Ã
+				// ê¸°ë³¸ = ì ‘ìˆ˜ì¼ì‹œ
 				sql +=
 				    " order by s21.exdt,s21.hms desc,s21.dptcd,s21.drid,s21.pid";
 			}

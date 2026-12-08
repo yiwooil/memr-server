@@ -5,7 +5,7 @@ import java.util.HashMap;
  * 
  * @author WILEE
  *
- * 2013.09.09 WOOIL - ÀÚÀÎÄÄÀÎ °æ¿ì file_path2°¡ ÀÖÀ½.
+ * 2013.09.09 WOOIL - ìì¸ì»´ì¸ ê²½ìš° file_path2ê°€ ìˆìŒ.
  * 
  */
 public class MFGetEmrScanList implements MFGet {
@@ -13,7 +13,7 @@ public class MFGetEmrScanList implements MFGet {
 	private MFGetEmrScanList(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetEmrScanList getInstance(){
 		if(mInstance==null){
@@ -31,7 +31,7 @@ public class MFGetEmrScanList implements MFGet {
 		String frdt = (String)param.get("frdt");
 		String todt = (String)param.get("todt");
 
-		String pid2=""; // ÀÚÀÎÄÄÀº id2°¡ ÀÖÀ½.
+		String pid2=""; // ìì¸ì»´ì€ id2ê°€ ìˆìŒ.
 		
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		HashMap<Integer, String>paraType=new HashMap<Integer,String>();
@@ -89,7 +89,7 @@ public class MFGetEmrScanList implements MFGet {
 			String sql = ""; 
 			sql += "select g02.pid,g02.bdiv,g02.exdt,g02.seq,g02.rptcd" + "\r\n";
 			sql += "     , case when g02.rptcd='ZZ01'" + "\r\n";
-			sql += "		     then isnull(g02.rptnm2,'') + ' ' + '(¸ğ¹ÙÀÏ)'" + "\r\n"; 
+			sql += "		     then isnull(g02.rptnm2,'') + ' ' + '(ëª¨ë°”ì¼)'" + "\r\n"; 
 			sql += "            else (case when isnull(g01.rptnm,'')='' then isnull(g02.rptnm2,'') else isnull(g01.rptnm,'') end)" + "\r\n";
 			sql += "       end as rptnm" + "\r\n";
 			sql += " 	 , g02.path,null path2" + "\r\n";
@@ -98,8 +98,8 @@ public class MFGetEmrScanList implements MFGet {
 			sql += "  from tg02 g02 left join tg01 g01 on g01.rptcd=g02.rptcd" + "\r\n";
 			sql += " where g02.pid=?" + "\r\n";
 			sql += "   and g02.exdt between ? and ?" + "\r\n";
-			sql += "   and isnull(g02.deldt,'')=''" + "\r\n"; // 2022.02.22 WOOIL - »èÁ¦µÈ ³»¿ª Á¦¿Ü
-			sql += "   and isnull(g02.rptcd,'') not in ('TK92')" + "\r\n"; // 2024.12.11 WOOIL - ¼­½Ä»ı¼º±â »çÀÎ ÀÌ¹ÌÁö.
+			sql += "   and isnull(g02.deldt,'')=''" + "\r\n"; // 2022.02.22 WOOIL - ì‚­ì œëœ ë‚´ì—­ ì œì™¸
+			sql += "   and isnull(g02.rptcd,'') not in ('TK92')" + "\r\n"; // 2024.12.11 WOOIL - ì„œì‹ìƒì„±ê¸° ì‚¬ì¸ ì´ë¯¸ì§€.
 			sql += " order by g02.exdt desc,convert(numeric,g02.seq) desc" + "\r\n";
 			sqlMap.put(key, sql);
 		}

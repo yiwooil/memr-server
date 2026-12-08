@@ -51,7 +51,7 @@ public class MFGetStructedText implements MFGet {
 			
 			//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "apiKey=" + apiKey);
 			
-			/* ÀÌÀü³»¿ªÀÌ ÀÖÀ¸³ª ¾øÀ¸³ª °á°ú´Â µ¿ÀÏÇÏ¿© ¸·À½.
+			/* ì´ì „ë‚´ì—­ì´ ìˆìœ¼ë‚˜ ì—†ìœ¼ë‚˜ ê²°ê³¼ëŠ” ë™ì¼í•˜ì—¬ ë§‰ìŒ.
 			if ("2".equalsIgnoreCase(bdiv)) {
 				sql = "";
 				sql += "select top 5 *" + "\n";
@@ -81,7 +81,7 @@ public class MFGetStructedText implements MFGet {
 			long cnt = rs.getRecordCount();
 			String previousText = "";
 			if (cnt < 1) {
-				previousText = "¾øÀ½";
+				previousText = "ì—†ìŒ";
 			} else {
 			    StringBuilder prev = new StringBuilder();
 			    for (int i = 0; i < cnt; i++) {
@@ -93,28 +93,28 @@ public class MFGetStructedText implements MFGet {
 			}
 			*/
 	
-			String previousText = "¾øÀ½";
+			String previousText = "ì—†ìŒ";
 			
-		    // OpenAI¿¡ Àü´ŞÇÒ ÇÁ·ÒÇÁÆ®
+		    // OpenAIì— ì „ë‹¬í•  í”„ë¡¬í”„íŠ¸
 		    String prompt = "";
-		    prompt += "¿ªÇÒ:\n";
-		    prompt += "´ç½ÅÀº ÇÑ±¹¾î ÀÇ·á±â·Ï Á¤¸® º¸Á¶ ½Ã½ºÅÜÀÔ´Ï´Ù.\n";
-		    prompt += "±ÔÄ¢:\n";
-		    prompt += "1.¿ø¹®¿¡ ¾ø´Â »ç½ÇÀ» Ãß°¡ÇÏ±â ¸¶¼¼¿ä.\n";
-		    prompt += "2.´ÙÀ½ °£È£±â·Ï ¿ø¹®À» S,O,A,P Çü½ÄÀÇ JSONÀ¸·Î ±¸Á¶È­ÇÏ¼¼¿ä.\n";
-		    prompt += "3.¹İµå½Ã JSONÀ¸·Î Ãâ·ÂÇÏ¼¼¿ä\n";
-		    prompt += "4.Å° ÀÌ¸§Àº Á¤È®È÷ S, O, A, P ¸¸ »ç¿ëÇÏ¼¼¿ä.\n";
-		    prompt += "5.Ç×¸ñ¿¡ ÇØ´çÇÏ´Â ³»¿ëÀÌ ¾øÀ¸¸é ºó ¹®ÀÚ¿­·Î ¸¸µå¼¼¿ä.\n";
-		    prompt += "6.Ãâ·ÂÀº ÀÚ¿¬½º·¯¿î ÇÑ±¹¾î·Î ÇÏ°í, ¿ø¹® ÀÇ¹Ì¸¦ º¸Á¸ÇÏ¼¼¿ä.\n";
-		    prompt += "7.ÀÌÀü¿¡ ÀÛ¼ºµÈ ±â·ÏÁö°¡ ÀÖÀ¸¸é Âü°íÇÏ¼¼¿ä.\n";
+		    prompt += "ì—­í• :\n";
+		    prompt += "ë‹¹ì‹ ì€ í•œêµ­ì–´ ì˜ë£Œê¸°ë¡ ì •ë¦¬ ë³´ì¡° ì‹œìŠ¤í…ì…ë‹ˆë‹¤.\n";
+		    prompt += "ê·œì¹™:\n";
+		    prompt += "1.ì›ë¬¸ì— ì—†ëŠ” ì‚¬ì‹¤ì„ ì¶”ê°€í•˜ê¸° ë§ˆì„¸ìš”.\n";
+		    prompt += "2.ë‹¤ìŒ ê°„í˜¸ê¸°ë¡ ì›ë¬¸ì„ S,O,A,P í˜•ì‹ì˜ JSONìœ¼ë¡œ êµ¬ì¡°í™”í•˜ì„¸ìš”.\n";
+		    prompt += "3.ë°˜ë“œì‹œ JSONìœ¼ë¡œ ì¶œë ¥í•˜ì„¸ìš”\n";
+		    prompt += "4.í‚¤ ì´ë¦„ì€ ì •í™•íˆ S, O, A, P ë§Œ ì‚¬ìš©í•˜ì„¸ìš”.\n";
+		    prompt += "5.í•­ëª©ì— í•´ë‹¹í•˜ëŠ” ë‚´ìš©ì´ ì—†ìœ¼ë©´ ë¹ˆ ë¬¸ìì—´ë¡œ ë§Œë“œì„¸ìš”.\n";
+		    prompt += "6.ì¶œë ¥ì€ ìì—°ìŠ¤ëŸ¬ìš´ í•œêµ­ì–´ë¡œ í•˜ê³ , ì›ë¬¸ ì˜ë¯¸ë¥¼ ë³´ì¡´í•˜ì„¸ìš”.\n";
+		    prompt += "7.ì´ì „ì— ì‘ì„±ëœ ê¸°ë¡ì§€ê°€ ìˆìœ¼ë©´ ì°¸ê³ í•˜ì„¸ìš”.\n";
 		    prompt += "\n";
-		    prompt += "[ÀÌÀü³»¿ë]\n";
+		    prompt += "[ì´ì „ë‚´ìš©]\n";
 		    prompt += previousText;
 		    prompt += "\n";
-		    prompt += "[¿ø¹®]\n";
+		    prompt += "[ì›ë¬¸]\n";
 		    prompt += originalText;
 		    prompt += "\n";
-		    prompt += "[Ãâ·Â¿¹½Ã]\n";
+		    prompt += "[ì¶œë ¥ì˜ˆì‹œ]\n";
 		    prompt += "{\"S\":\"...\",\"O\":\"...\",\"A\":\"...\",\"P\":\"...\"}";
 		    
 		    //new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "prompt=" + prompt);
@@ -128,11 +128,11 @@ public class MFGetStructedText implements MFGet {
 		    conn.setRequestProperty("Content-Type", "application/json");
 	
 		    JSONObject openAiReq = new JSONObject();
-		    openAiReq.put("model", "gpt-5-mini"); // ¸ğµ¨ : gpt-5-nano < gpt-5-mini < gpt-5 
+		    openAiReq.put("model", "gpt-5-mini"); // ëª¨ë¸ : gpt-5-nano < gpt-5-mini < gpt-5 
 		    openAiReq.put("input", prompt);
 	
 		    JSONObject reasoning = new JSONObject();
-		    reasoning.put("effort", "minimal");     // ¾ó¸¶³ª ±í°Ô »ı°¢ÇÒÁö : minimal < low < medium < high
+		    reasoning.put("effort", "minimal");     // ì–¼ë§ˆë‚˜ ê¹Šê²Œ ìƒê°í• ì§€ : minimal < low < medium < high
 		    openAiReq.put("reasoning", reasoning);
 		    
 		    OutputStream os = conn.getOutputStream();
@@ -229,7 +229,7 @@ public class MFGetStructedText implements MFGet {
 				status.put(columns);
 				
 		    } catch (Exception e) {
-		    	// ¿À·ù¸¦ ¹İÈ¯ÇÑ´Ù.
+		    	// ì˜¤ë¥˜ë¥¼ ë°˜í™˜í•œë‹¤.
 				columns = new JSONObject();	
 				columns.put("result", "");
 				rowData.put(columns);
@@ -240,7 +240,7 @@ public class MFGetStructedText implements MFGet {
 				status.put(columns);
 		    }
 		    
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.put(status);
 			result.put(rowData);
 			

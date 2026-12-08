@@ -7,11 +7,11 @@ public class MFGetInPatientListBatch implements MFGet {
 	private MFGetInPatientListBatch(){
 		
 	}
-	private static HashMap<String, String> sqlMap=null; // sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
+	private static HashMap<String, String> sqlMap=null; // sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
 	
 	public static MFGetInPatientListBatch getInstance(){
 		if(mInstance==null){
-			//System.out.println(Utility.getCurrentDateTime() + " : MFGetInPatientList »õ ÀÎ½ºÅÏ½º »ı¼º");
+			//System.out.println(Utility.getCurrentDateTime() + " : MFGetInPatientList ìƒˆ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±");
 			mInstance = new MFGetInPatientListBatch();
 			sqlMap = new HashMap<String, String>();
 		}
@@ -57,8 +57,8 @@ public class MFGetInPatientListBatch implements MFGet {
 		return returnString;
 	}
 	
-	// sql¹®ÀåÀ» ¸Ş¸ğ¸®¿¡ ÇÑ¹ø¸¸ ¿Ã·Á³õ°í ´ÙÀ½ºÎÅÍ´Â °è¼Ó »ç¿ëÇÑ´Ù.
-	// ¼º´É¿¡ ¿µÇâÀÌ ÀÖÀ»±î???
+	// sqlë¬¸ì¥ì„ ë©”ëª¨ë¦¬ì— í•œë²ˆë§Œ ì˜¬ë ¤ë†“ê³  ë‹¤ìŒë¶€í„°ëŠ” ê³„ì† ì‚¬ìš©í•œë‹¤.
+	// ì„±ëŠ¥ì— ì˜í–¥ì´ ìˆì„ê¹Œ???
 	public String getSql() {
 		String key="sql";
 		if(sqlMap.containsKey(key)==false){

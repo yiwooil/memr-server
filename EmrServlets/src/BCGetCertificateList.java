@@ -23,10 +23,10 @@ public class BCGetCertificateList implements BCGet {
 
 	@Override
 	public String getData(HashMap<String, Object> param) throws Exception {
-		// basecamp ¿¡¼­ ÀĞ´Â °ÍÀ¸·Î ¼öÁ¤ÇÔ.
-		// ¼Óµµ¸¦ ºü¸£°Ô ÇÏ°í
-		// µ¿ÀÇ¼­¸¦ ¼±ÅÃÀûÀ¸·Î ¿ÀÇÂÇÏ¸ç
-		// ÅÇ¿¡ ¸Â°Ô ÀÚÀ¯·Ó°Ô ¼öÁ¤ÇÏ±â À§ÇÔÀÎ.
+		// basecamp ì—ì„œ ì½ëŠ” ê²ƒìœ¼ë¡œ ìˆ˜ì •í•¨.
+		// ì†ë„ë¥¼ ë¹ ë¥´ê²Œ í•˜ê³ 
+		// ë™ì˜ì„œë¥¼ ì„ íƒì ìœ¼ë¡œ ì˜¤í”ˆí•˜ë©°
+		// íƒ­ì— ë§ê²Œ ììœ ë¡­ê²Œ ìˆ˜ì •í•˜ê¸° ìœ„í•¨ì¸.
 		String hospitalId = (String)param.get("hospitalid");
 		String userId = (String)param.get("userid");
 
@@ -64,7 +64,7 @@ public class BCGetCertificateList implements BCGet {
 			columns.put("return_code", cnt);
 			columns.put("return_desc", "ok");
 			status.add(columns);
-			// ¹İÈ¯ÀÚ·á
+			// ë°˜í™˜ìë£Œ
 			result.add(status);
 			result.add(rowData);
 			return result.toJSONString();

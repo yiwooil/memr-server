@@ -45,13 +45,13 @@ public class SqlHelper_backup {
 //		public String scanUrl;
 //		public String interfaceTableYn;
 //	}
-//	static Map<String, Hospital> hospitals = null; // º´¿øÁ¤º¸¸¦ µ¥ÀÌÅÍº£ÀÌ½º¿¡¼­ ÇÑ¹ø¸¸ ÀĞ±â À§ÇÑ Ã³¸®.
+//	static Map<String, Hospital> hospitals = null; // ë³‘ì›ì •ë³´ë¥¼ ë°ì´í„°ë² ì´ìŠ¤ì—ì„œ í•œë²ˆë§Œ ì½ê¸° ìœ„í•œ ì²˜ë¦¬.
 //	Hospital hos = null;
 //	private boolean reuse=false;
 //	
 //	/***
-//	 * º´¿ø¿¡ ´ëÇÑ Á¤º¸¸¦ ÀĞ¾î³õ´Â´Ù.
-//	 * ÃÖÃÊ ÇÑ¹ø¸¸ ÀĞ±â À§ÇÏ¿© MapÀ» »ç¿ëÇÏ¿© ¸Ş¸ğ¸®¿¡ Á¤º¸¸¦ ´ã¾Æ³õ´Â´Ù.
+//	 * ë³‘ì›ì— ëŒ€í•œ ì •ë³´ë¥¼ ì½ì–´ë†“ëŠ”ë‹¤.
+//	 * ìµœì´ˆ í•œë²ˆë§Œ ì½ê¸° ìœ„í•˜ì—¬ Mapì„ ì‚¬ìš©í•˜ì—¬ ë©”ëª¨ë¦¬ì— ì •ë³´ë¥¼ ë‹´ì•„ë†“ëŠ”ë‹¤.
 //	 * 
 //	 * @param hospitalId
 //	 * @throws SQLException
@@ -138,8 +138,8 @@ public class SqlHelper_backup {
 //	
 //
 //	/***
-//	 * º´¿øÁ¤º¸¸¦ ¸Ş¸ğ¸®¿¡ ¿Ã·Á³õ°í »ç¿ëÇÏ¹Ç·Î º´¿øÁ¤º¸°¡ º¯°æµÇ¸é ¸Ş¸ğ¸®¿¡ ´Ù½Ã ¿Ã·ÁÇÑ´Ù.
-//	 * ÀÌ¸¦ À§ÇÑ ¸Ş¼ÒµåÀÓ
+//	 * ë³‘ì›ì •ë³´ë¥¼ ë©”ëª¨ë¦¬ì— ì˜¬ë ¤ë†“ê³  ì‚¬ìš©í•˜ë¯€ë¡œ ë³‘ì›ì •ë³´ê°€ ë³€ê²½ë˜ë©´ ë©”ëª¨ë¦¬ì— ë‹¤ì‹œ ì˜¬ë ¤í•œë‹¤.
+//	 * ì´ë¥¼ ìœ„í•œ ë©”ì†Œë“œì„
 //	 * 
 //	 * @param hospitalId
 //	 */
@@ -176,9 +176,9 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * SELECT¹®À» ¼öÇàÇÏ´Â ¸Ş¼Òµå
-//	 * º´¿øÀÇ Á¤º¸¸¦ ÀĞ¾îº¸¾Æ¼­ Á÷Á¢ SELECTÇÒ ¼öµµ ÀÖ°í Chocolate ¼­¹ö¿¡ Á¢¼ÓÇÏ¿© »ç¿ëÇÒ ¼ö ÀÖ´Ù.
-//	 * ÀÌ°÷¿¡¼­ ºĞ±âÇÏ¿© È£ÃâÇÑ´Ù.
+//	 * SELECTë¬¸ì„ ìˆ˜í–‰í•˜ëŠ” ë©”ì†Œë“œ
+//	 * ë³‘ì›ì˜ ì •ë³´ë¥¼ ì½ì–´ë³´ì•„ì„œ ì§ì ‘ SELECTí•  ìˆ˜ë„ ìˆê³  Chocolate ì„œë²„ì— ì ‘ì†í•˜ì—¬ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.
+//	 * ì´ê³³ì—ì„œ ë¶„ê¸°í•˜ì—¬ í˜¸ì¶œí•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -193,11 +193,11 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * SELECT¹®À» ¼öÇàÇÏ´Â ¸Ş¼Òµå
-//	 * º´¿øÀÇ Á¤º¸¸¦ ÀĞ¾îº¸¾Æ¼­ Á÷Á¢ SELECTÇÒ ¼öµµ ÀÖ°í Chocolate ¼­¹ö¿¡ Á¢¼ÓÇÏ¿© »ç¿ëÇÒ ¼ö ÀÖ´Ù.
-//	 * ÀÌ°÷¿¡¼­ ºĞ±âÇÏ¿© È£ÃâÇÑ´Ù.
+//	 * SELECTë¬¸ì„ ìˆ˜í–‰í•˜ëŠ” ë©”ì†Œë“œ
+//	 * ë³‘ì›ì˜ ì •ë³´ë¥¼ ì½ì–´ë³´ì•„ì„œ ì§ì ‘ SELECTí•  ìˆ˜ë„ ìˆê³  Chocolate ì„œë²„ì— ì ‘ì†í•˜ì—¬ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.
+//	 * ì´ê³³ì—ì„œ ë¶„ê¸°í•˜ì—¬ í˜¸ì¶œí•œë‹¤.
 //	 * 
-//	 * PrepareStatement¸¦ »ç¿ëÇÏ±â À§ÇÏ¿© ÆÄ¶ó¸ŞÅÍ¸¦ ³Ñ±ä´Ù.
+//	 * PrepareStatementë¥¼ ì‚¬ìš©í•˜ê¸° ìœ„í•˜ì—¬ íŒŒë¼ë©”í„°ë¥¼ ë„˜ê¸´ë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @param para
@@ -213,9 +213,9 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * UPDATE¹®À» ¼öÇàÇÏ´Â ¸Ş¼ÒÆ®
-//	 * º´¿øÀÇ Á¤º¸¸¦ ÀĞ¾îº¸¾Æ¼­ Á÷Á¢ UPDATE ÇÒ ¼öµµ ÀÖ°í Chocolate ¼­¹ö¿¡ Á¢¼ÓÇÏ¿© »ç¿ëÇÒ ¼ö ÀÖ´Ù.
-//	 * ÀÌ°÷¿¡¼­ ºĞ±âÇÏ¿© È£ÃâÇÑ´Ù.
+//	 * UPDATEë¬¸ì„ ìˆ˜í–‰í•˜ëŠ” ë©”ì†ŒíŠ¸
+//	 * ë³‘ì›ì˜ ì •ë³´ë¥¼ ì½ì–´ë³´ì•„ì„œ ì§ì ‘ UPDATE í•  ìˆ˜ë„ ìˆê³  Chocolate ì„œë²„ì— ì ‘ì†í•˜ì—¬ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.
+//	 * ì´ê³³ì—ì„œ ë¶„ê¸°í•˜ì—¬ í˜¸ì¶œí•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -230,11 +230,11 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * UPDATE¹®À» ¼öÇàÇÏ´Â ¸Ş¼ÒÆ®
-//	 * º´¿øÀÇ Á¤º¸¸¦ ÀĞ¾îº¸¾Æ¼­ Á÷Á¢ UPDATE ÇÒ ¼öµµ ÀÖ°í Chocolate ¼­¹ö¿¡ Á¢¼ÓÇÏ¿© »ç¿ëÇÒ ¼ö ÀÖ´Ù.
-//	 * ÀÌ°÷¿¡¼­ ºĞ±âÇÏ¿© È£ÃâÇÑ´Ù.
+//	 * UPDATEë¬¸ì„ ìˆ˜í–‰í•˜ëŠ” ë©”ì†ŒíŠ¸
+//	 * ë³‘ì›ì˜ ì •ë³´ë¥¼ ì½ì–´ë³´ì•„ì„œ ì§ì ‘ UPDATE í•  ìˆ˜ë„ ìˆê³  Chocolate ì„œë²„ì— ì ‘ì†í•˜ì—¬ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.
+//	 * ì´ê³³ì—ì„œ ë¶„ê¸°í•˜ì—¬ í˜¸ì¶œí•œë‹¤.
 //	 * 
-//	 * PrepareStatement¸¦ »ç¿ëÇÏ±â À§ÇÏ¿© ÆÄ¶ó¸ŞÅÍ¸¦ ³Ñ±ä´Ù.
+//	 * PrepareStatementë¥¼ ì‚¬ìš©í•˜ê¸° ìœ„í•˜ì—¬ íŒŒë¼ë©”í„°ë¥¼ ë„˜ê¸´ë‹¤.
 //
 //	 * @param sql
 //	 * @param para
@@ -250,7 +250,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ¼­¹ö¿¡ ÀÖ´Â ÆÄÀÏÀ» ÀÏ°Å¿À´Â ¸Ş¼Òµå
+//	 * ì„œë²„ì— ìˆëŠ” íŒŒì¼ì„ ì¼ê±°ì˜¤ëŠ” ë©”ì†Œë“œ
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -266,7 +266,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ¼­¹ö¿¡ ÀÖ´Â ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀĞ¾î¿À´Â ¸Ş¼Òµå
+//	 * ì„œë²„ì— ìˆëŠ” ì´ë¯¸ì§€ íŒŒì¼ì„ ì½ì–´ì˜¤ëŠ” ë©”ì†Œë“œ
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -288,18 +288,18 @@ public class SqlHelper_backup {
 //	 */
 //	public byte[] getEmrScanFile_test(String fileName) {
 //		if (this.hos.useChocolate) {
-//			// º£ÀÌ½ºÄÍÇÁÀÇ ÇØ´çÆú´õ¿¡ ÀÚ·á°¡ ÀÖ´ÂÁö ¸ÕÀú Ã£¾Æº»´Ù.
+//			// ë² ì´ìŠ¤ì¼í”„ì˜ í•´ë‹¹í´ë”ì— ìë£Œê°€ ìˆëŠ”ì§€ ë¨¼ì € ì°¾ì•„ë³¸ë‹¤.
 //			byte[] ret=getEmrScanFileBasecamp(fileName);
-//			// ¾øÀ¸¸é º´¿ø¼­¹ö¿¡¼­ ÀĞ¾î¿Í¼­ º£ÀÌ½ºÄÍÇÁ¿¡ ÀúÀåÇÑ´Ù.
+//			// ì—†ìœ¼ë©´ ë³‘ì›ì„œë²„ì—ì„œ ì½ì–´ì™€ì„œ ë² ì´ìŠ¤ì¼í”„ì— ì €ì¥í•œë‹¤.
 //			if(ret==null){
-//				// º´¿ø¼­¹ö¿¡ Á¢¼ÓÇÏ¿© ÀĞ´Â´Ù.
+//				// ë³‘ì›ì„œë²„ì— ì ‘ì†í•˜ì—¬ ì½ëŠ”ë‹¤.
 //				ret=getEmrScanFileRemote(fileName);
-//				// º£ÀÌ½ºÄ·ÇÁ¿¡ ÀúÀåÇÑ´Ù.
+//				// ë² ì´ìŠ¤ìº í”„ì— ì €ì¥í•œë‹¤.
 //				if(ret!=null){
 //					this.saveScanFileBasecamp(fileName, ret);
 //				}
 //			}
-//			// ÀÚ·á¸¦ ¹İÈ¯ÇÑ´Ù.
+//			// ìë£Œë¥¼ ë°˜í™˜í•œë‹¤.
 //			return ret;
 //		}
 //		else {
@@ -309,7 +309,7 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * ¼­¹ö¿¡ ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * ì„œë²„ì— íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -325,7 +325,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ¼­¹ö¿¡ ÀÌ¹ÌÁöÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * ì„œë²„ì— ì´ë¯¸ì§€íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -341,8 +341,8 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate¼­¹ö°¡ Á¤»óµ¿ÀÛÇÏ´ÂÁö ¾Ë¾Æº¸±â À§ÇÑ ¸Ş¼Òµå
-//	 * ÆÄ¶ó¸ŞÅÍ·Î ³Ñ±ä ½ºÆ®¸µÀ» ±×´ë·Î ¹İÈ¯ÇÑ´Ù.
+//	 * Chocolateì„œë²„ê°€ ì •ìƒë™ì‘í•˜ëŠ”ì§€ ì•Œì•„ë³´ê¸° ìœ„í•œ ë©”ì†Œë“œ
+//	 * íŒŒë¼ë©”í„°ë¡œ ë„˜ê¸´ ìŠ¤íŠ¸ë§ì„ ê·¸ëŒ€ë¡œ ë°˜í™˜í•œë‹¤.
 //	 * 
 //	 * @param echo
 //	 * @return
@@ -366,7 +366,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ °ÅÃÄ¼­ selectÇÏ´Â ¸Ş¼Òµå
+//	 * Chocolate ì„œë²„ë¥¼ ê±°ì³ì„œ selectí•˜ëŠ” ë©”ì†Œë“œ
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -385,9 +385,9 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ °ÅÃÄ¼­ selectÇÏ´Â ¸Ş¼Òµå
+//	 * Chocolate ì„œë²„ë¥¼ ê±°ì³ì„œ selectí•˜ëŠ” ë©”ì†Œë“œ
 //	 *
-//	 * PreparedStatement ¸¦ »ç¿ëÇÏ±â À§ÇÑ ¸Ş¼Òµå
+//	 * PreparedStatement ë¥¼ ì‚¬ìš©í•˜ê¸° ìœ„í•œ ë©”ì†Œë“œ
 //	 * 
 //	 * @param sql
 //	 * @param para
@@ -407,7 +407,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ °ÅÃÄ¼­ updateÇÏ´Â ¸Ş¼Òµå
+//	 * Chocolate ì„œë²„ë¥¼ ê±°ì³ì„œ updateí•˜ëŠ” ë©”ì†Œë“œ
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -428,9 +428,9 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ °ÅÃÄ¼­ updateÇÏ´Â ¸Ş¼Òµå
+//	 * Chocolate ì„œë²„ë¥¼ ê±°ì³ì„œ updateí•˜ëŠ” ë©”ì†Œë“œ
 //	 * 
-//	 * PreparedStatement ¸¦ »ç¿ëÇÏ±â À§ÇÑ ¸Ş¼Òµå
+//	 * PreparedStatement ë¥¼ ì‚¬ìš©í•˜ê¸° ìœ„í•œ ë©”ì†Œë“œ
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -451,7 +451,7 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * Select ¹®ÀåÀ» ¼öÇàÇÑ´Ù.
+//	 * Select ë¬¸ì¥ì„ ìˆ˜í–‰í•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -482,23 +482,23 @@ public class SqlHelper_backup {
 //			rs.close();
 //			pstmt.close();
 //			con.close();
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",rowCount);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			result.add(rowData);
 //			
 //			return result.toJSONString();
 //		} catch(Exception ex) {
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",-1);
 //			columns.put("return_desc",ex.getMessage());
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
@@ -532,9 +532,9 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Select ¹®ÀåÀ» ¼öÇàÇÑ´Ù.
+//	 * Select ë¬¸ì¥ì„ ìˆ˜í–‰í•œë‹¤.
 //	 * 
-//	 * PreparedStatement ¹®À» »ç¿ëÇÑ´Ù.
+//	 * PreparedStatement ë¬¸ì„ ì‚¬ìš©í•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @param para
@@ -570,23 +570,23 @@ public class SqlHelper_backup {
 //			rs.close();
 //			pstmt.close();
 //			con.close();
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",rowCount);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			result.add(rowData);
 //			
 //			return result.toJSONString();
 //		}catch(Exception ex) {
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",-1);
 //			columns.put("return_desc",ex.getMessage());
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
@@ -619,7 +619,7 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * Updagte¹®À» ¼öÇàÇÑ´Ù.
+//	 * Updagteë¬¸ì„ ìˆ˜í–‰í•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @return
@@ -638,23 +638,23 @@ public class SqlHelper_backup {
 //			int count = pstmt.executeUpdate();
 //			pstmt.close();
 //			con.close();
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",count);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
 //		}
 //		catch(Exception ex) {
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",-1);
 //			columns.put("return_desc",ex.getMessage());
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
@@ -679,9 +679,9 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * Update ¹®ÀåÀ» ¼öÇàÇÑ´Ù.
+//	 * Update ë¬¸ì¥ì„ ìˆ˜í–‰í•œë‹¤.
 //	 * 
-//	 * PreparedStatement ¸¦ »ç¿ëÇÑ´Ù.
+//	 * PreparedStatement ë¥¼ ì‚¬ìš©í•œë‹¤.
 //	 * 
 //	 * @param sql
 //	 * @param para
@@ -705,23 +705,23 @@ public class SqlHelper_backup {
 //			int count = pstmt.executeUpdate();
 //			pstmt.close();
 //			con.close();
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",count);
 //			columns.put("return_desc","ok");
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
 //		}
 //		catch(Exception ex) {
-//			// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+//			// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 //			columns = new JSONObject();
 //			columns.put("return_code",-1);
 //			columns.put("return_desc",ex.getMessage());
 //			status.add(columns);
-//			// ¹İÈ¯ÀÚ·á
+//			// ë°˜í™˜ìë£Œ
 //			result.add(status);
 //			
 //			return result.toJSONString();
@@ -746,7 +746,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ ÅëÇÏ¿© ¼­¹ö¿¡¼­ ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * Chocolate ì„œë²„ë¥¼ í†µí•˜ì—¬ ì„œë²„ì—ì„œ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -769,7 +769,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ¼­¹ö¿¡¼­ ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * ì„œë²„ì—ì„œ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -796,7 +796,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Basecamp ¼­¹ö¿¡¼­ ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * Basecamp ì„œë²„ì—ì„œ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -820,7 +820,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ ÀÌ¿ëÇÏ¿© ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * Chocolate ì„œë²„ë¥¼ ì´ìš©í•˜ì—¬ ì´ë¯¸ì§€ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -839,7 +839,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ¼­¹ö¿¡¼­ ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * ì„œë²„ì—ì„œ ì´ë¯¸ì§€ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -860,7 +860,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Basecamp¿¡ ÀÖ´Â ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀĞ¾î¿Â´Ù.
+//	 * Basecampì— ìˆëŠ” ì´ë¯¸ì§€ íŒŒì¼ì„ ì½ì–´ì˜¨ë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @return
@@ -881,7 +881,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -899,7 +899,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ ÀÌ¿ëÇÏ¿© ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * Chocolate ì„œë²„ë¥¼ ì´ìš©í•˜ì—¬ íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -918,7 +918,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * ì´ë¯¸ì§€ íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -936,7 +936,7 @@ public class SqlHelper_backup {
 //	}
 //
 //	/***
-//	 * Basecamp¼­¹ö¿¡ ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * Basecampì„œë²„ì— ì´ë¯¸ì§€ íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -960,7 +960,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Chocolate ¼­¹ö¸¦ ÀÌ¿ëÇÏ¿© ÀÌ¹ÌÁö ÆÄÀÏÀ» ÀúÀåÇÑ´Ù.
+//	 * Chocolate ì„œë²„ë¥¼ ì´ìš©í•˜ì—¬ ì´ë¯¸ì§€ íŒŒì¼ì„ ì €ì¥í•œë‹¤.
 //	 * 
 //	 * @param fileName
 //	 * @param data
@@ -979,7 +979,7 @@ public class SqlHelper_backup {
 //	}
 //	
 //	/***
-//	 * Basecamp¿¡ ´ëÇÑ connectionÀ» DataSource¸¦ »ç¿ëÇØ¼­ °¡Á®¿Â´Ù.
+//	 * Basecampì— ëŒ€í•œ connectionì„ DataSourceë¥¼ ì‚¬ìš©í•´ì„œ ê°€ì ¸ì˜¨ë‹¤.
 //	 * 
 //	 * @return
 //	 */
@@ -998,7 +998,7 @@ public class SqlHelper_backup {
 //				dataSource.setUrl(connectionUrl);
 //				conUrl = connectionUrl;
 //			}
-//			// È¤½Ã connectionUrlÀÌ º¯°æµÇ¾úÀ¸¸é...
+//			// í˜¹ì‹œ connectionUrlì´ ë³€ê²½ë˜ì—ˆìœ¼ë©´...
 //			if(conUrl.equals(connectionUrl)==false){
 //				dataSource.setUrl(connectionUrl);
 //				conUrl = connectionUrl;
@@ -1008,7 +1008,7 @@ public class SqlHelper_backup {
 //	}	
 //	
 //	/***
-//	 * DataSource¸¦ °¡Á®¿Â´Ù.
+//	 * DataSourceë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 //	 * 
 //	 * @param connectionUrl
 //	 * @return
@@ -1022,14 +1022,14 @@ public class SqlHelper_backup {
 //		private static String conUrl = null;
 //		private static DataSource getDataSource(String connectionUrl) {
 //			if (dataSource==null){
-//				System.out.println(Utility.getCurrentDateTime() + " DataSource»ı¼º½ÃÀÛ");
+//				System.out.println(Utility.getCurrentDateTime() + " DataSourceìƒì„±ì‹œì‘");
 //				dataSource = new BasicDataSource();
 //				dataSource.setDriverClassName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
 //				dataSource.setUrl(connectionUrl);
 //				conUrl = connectionUrl;
-//				System.out.println(Utility.getCurrentDateTime() + " DataSource»ı¼º¿Ï·á");
+//				System.out.println(Utility.getCurrentDateTime() + " DataSourceìƒì„±ì™„ë£Œ");
 //			}
-//			// È¤½Ã connectionUrlÀÌ º¯°æµÇ¾úÀ¸¸é...
+//			// í˜¹ì‹œ connectionUrlì´ ë³€ê²½ë˜ì—ˆìœ¼ë©´...
 //			if(conUrl.equals(connectionUrl)==false){
 //				dataSource.setUrl(connectionUrl);
 //				conUrl = connectionUrl;

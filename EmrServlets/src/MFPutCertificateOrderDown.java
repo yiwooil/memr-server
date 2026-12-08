@@ -29,16 +29,16 @@ public class MFPutCertificateOrderDown implements MFPut {
 		try{
 			sqlHelper = new SqlHelper(hospitalId);
 			boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
-			// ÀÌ µ¿ÀÇ¼­ÀÇ Ãâ·Â¼ø¼­¸¦ ±¸ÇÑ´Ù.
+			// ì´ ë™ì˜ì„œì˜ ì¶œë ¥ìˆœì„œë¥¼ êµ¬í•œë‹¤.
 			String sql = "";
 			if(interfaceTableYn){
 				sql =
-					"select disp_order as fld1cd,case when isnull(ccf_group,'')='' then '±âÅ¸' else ccf_group end ccf_group" +
+					"select disp_order as fld1cd,case when isnull(ccf_group,'')='' then 'ê¸°íƒ€' else ccf_group end ccf_group" +
 				    "  from consent_form_mast" +
 					" where ccf_id=?";
 			}else{
 				sql =
-					"select fld1cd,case when isnull(fld2cd,'')='' then '±âÅ¸' else fld2cd end ccf_group" +
+					"select fld1cd,case when isnull(fld2cd,'')='' then 'ê¸°íƒ€' else fld2cd end ccf_group" +
 				    "  from ta88" +
 					" where mst1cd='EMR' and mst2cd='FORM'" +
 				    "   and mst3cd=?";
@@ -48,7 +48,7 @@ public class MFPutCertificateOrderDown implements MFPut {
 			rs = new ResultSetHelper(rsString);
 			int orderIdx = rs.getInt(0, "fld1cd");
 			String ccfGroup = rs.getString(0, "ccf_group");
-			// ÀÌ µ¿ÀÇ¼­ ¾Æ·¡¿¡ ÀÖ´Â µ¿ÀÇ¼­¸¦ ±¸ÇÑ´Ù.
+			// ì´ ë™ì˜ì„œ ì•„ë˜ì— ìˆëŠ” ë™ì˜ì„œë¥¼ êµ¬í•œë‹¤.
 			String dnCcfId = "";
 			int dnOrderIdx = 0;
 			if(interfaceTableYn){
@@ -56,7 +56,7 @@ public class MFPutCertificateOrderDown implements MFPut {
 					"select ccf_id as mst3cd,disp_order as fld1cd" +
 					"  from consent_form_mast" +
 					" where convert(numeric,disp_order)>=?" +
-					"   and case when isnull(ccf_group,'')='' then '±âÅ¸' else ccf_group end=?" +
+					"   and case when isnull(ccf_group,'')='' then 'ê¸°íƒ€' else ccf_group end=?" +
 					" order by convert(numeric,disp_order)";
 			}else{
 				sql =
@@ -64,7 +64,7 @@ public class MFPutCertificateOrderDown implements MFPut {
 					"  from ta88" +
 					" where mst1cd='EMR' and mst2cd='FORM'" +
 					"   and convert(numeric,fld1cd)>=?" +
-					"   and case when isnull(fld2cd,'')='' then '±âÅ¸' else fld2cd end=?" +
+					"   and case when isnull(fld2cd,'')='' then 'ê¸°íƒ€' else fld2cd end=?" +
 					" order by convert(numeric,fld1cd)";
 			}
 			para.clear();
@@ -77,10 +77,10 @@ public class MFPutCertificateOrderDown implements MFPut {
 				dnOrderIdx = rs.getInt(0, "fld1cd");
 			}
 			if("".equalsIgnoreCase(dnCcfId)){
-				return ExceptionHelper.toJSONString(-1, "¸Ç ¾Æ·¡¿¡ ÀÖ½À´Ï´Ù. Ã³¸®ÇÒ ¼ö ¾ø½À´Ï´Ù.");
+				return ExceptionHelper.toJSONString(-1, "ë§¨ ì•„ë˜ì— ìˆìŠµë‹ˆë‹¤. ì²˜ë¦¬í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
 			}
 			
-			// Ãâ·Â¼ø¼­¸¦ º¯°æÇÑ´Ù.
+			// ì¶œë ¥ìˆœì„œë¥¼ ë³€ê²½í•œë‹¤.
 			String sql1 = "";
 			if(interfaceTableYn){
 				sql1 = "update consent_form_mast set disp_order=? where ccf_id=?";

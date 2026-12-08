@@ -17,7 +17,7 @@ public class D_TA04 {
 	public String qfycdnm;
 	public String dxd;
 	public String bthdt;
-	public String age; // »ç¿ë¾ÈÇÔ. È£È¯¼ºÀ¯Áö¸¦ À§ÇÏ¿© ±×³É µÒ.
+	public String age; // ì‚¬ìš©ì•ˆí•¨. í˜¸í™˜ì„±ìœ ì§€ë¥¼ ìœ„í•˜ì—¬ ê·¸ëƒ¥ ë‘ .
 	
 	public D_TA04(){
 		turnno=0;

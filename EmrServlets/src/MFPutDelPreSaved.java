@@ -39,7 +39,7 @@ public class MFPutDelPreSaved implements MFPut {
 			             "   and exdt=?" +
 			             "   and (seq=?";
 			if(!"".equals(subPageList)){
-				// ¿©·¯ ÆäÀÌÁö·Î ÀÌ·ç¾îÁø µ¿ÀÇ¼­ÀÌ¸é
+				// ì—¬ëŸ¬ í˜ì´ì§€ë¡œ ì´ë£¨ì–´ì§„ ë™ì˜ì„œì´ë©´
 				String pageList[] = subPageList.split(";");
 				for(int i=0;i<pageList.length;i++){
 					sql += "        or seq=?";
@@ -53,7 +53,7 @@ public class MFPutDelPreSaved implements MFPut {
 			para.put(4, exdt);
 			para.put(5, seq);
 			if(!"".equals(subPageList)){
-				// ¿©·¯ ÆäÀÌÁö·Î ÀÌ·ç¾îÁø µ¿ÀÇ¼­ÀÌ¸é
+				// ì—¬ëŸ¬ í˜ì´ì§€ë¡œ ì´ë£¨ì–´ì§„ ë™ì˜ì„œì´ë©´
 				String pageList[] = subPageList.split(";");
 				for(int i=0;i<pageList.length;i++){
 					para.put(6+i, pageList[i]);
@@ -64,7 +64,7 @@ public class MFPutDelPreSaved implements MFPut {
 
 			new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "retString="+retString);
 			
-			returnString = "y"; // ¼º°ø
+			returnString = "y"; // ì„±ê³µ
 			
 		} catch (Exception ex) {
 			new LogWrite().errorWrite(getClass().getSimpleName(), "putData", "Exception", ex.getLocalizedMessage());

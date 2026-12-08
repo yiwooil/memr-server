@@ -25,7 +25,7 @@ public class MFPutCertificateCamera implements MFPut {
 		String bededt = (String)param.get("bededt");
 		String bdiv = (String)param.get("bdiv");
 		String fileNameList = (String)param.get("filename"); // 2024.07.15 WOOIL - fileName -> fileNameList
-		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - sysdt¿Í ºĞ¸®ÇÑ´Ù. »ç¿ëÀÚ°¡ exdt¸¦ ¼öÁ¤ÇÒ ¼ö ÀÖ°Ô ÇÔ.
+		String applyExdt = (String)param.get("apply_exdt"); // 2026.01.30 WOOIL - sysdtì™€ ë¶„ë¦¬í•œë‹¤. ì‚¬ìš©ìê°€ exdtë¥¼ ìˆ˜ì •í•  ìˆ˜ ìˆê²Œ í•¨.
 		String seqList = (String)param.get("seq"); // 2024.07.15 WOOIL - seq -> seqList
 		String sysdt = (String)param.get("sysdt");
 		String systm = (String)param.get("systm");
@@ -39,7 +39,7 @@ public class MFPutCertificateCamera implements MFPut {
 		if (dptcd == null) dptcd = ""; // 2024.06.21 WOOIL -
 		if (drid == null) drid = ""; // 2024.06.21 WOOIL -
 		if (qfycd == null) qfycd = ""; // 2024.06.24 WOOIL -
-		if (applyExdt == null) applyExdt = sysdt; // 2026.01.30 WOOIL - ¾ÛÀÌ ³ªÁß¿¡ ¾÷µ¥ÀÌÆ®µÇ´Â °æ¿ì¸¦ ´ëºñÇÔ.
+		if (applyExdt == null) applyExdt = sysdt; // 2026.01.30 WOOIL - ì•±ì´ ë‚˜ì¤‘ì— ì—…ë°ì´íŠ¸ë˜ëŠ” ê²½ìš°ë¥¼ ëŒ€ë¹„í•¨.
 		
 		new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "pid="+pid+"");
 		new LogWrite().debugWrite(getClass().getSimpleName(), "putData", "  sysdt="+sysdt+"");
@@ -59,7 +59,7 @@ public class MFPutCertificateCamera implements MFPut {
 		String returnString;
 		try {
 			String inoutdiv = "I"; // 
-			if(bdiv.equals("1")) inoutdiv = "O"; // ¿Ü·¡
+			if(bdiv.equals("1")) inoutdiv = "O"; // ì™¸ë˜
 			
 			
 			sqlHelper = new SqlHelper(hospitalId);
@@ -69,7 +69,7 @@ public class MFPutCertificateCamera implements MFPut {
 
 			String insString="";
 			
-			// 2024.07.02 WOOIL - ¿©·¯ ÆäÀÌÁö¸¦ ÇÑ Æ®·£Á§¼ÇÀ¸·Î ÀúÀåÇÏµµ·Ï ¼öÁ¤
+			// 2024.07.02 WOOIL - ì—¬ëŸ¬ í˜ì´ì§€ë¥¼ í•œ íŠ¸ëœì ì…˜ìœ¼ë¡œ ì €ì¥í•˜ë„ë¡ ìˆ˜ì •
 			String[] arySeq = seqList.split(",", -1); // 2024.07.15 WOOIL
 			String[] aryFileName = fileNameList.split(",", -1); // 2024.07.15 WOOIL
 			
@@ -79,7 +79,7 @@ public class MFPutCertificateCamera implements MFPut {
 				String seq = arySeq[ccfidx];
 				String fileName = aryFileName[ccfidx];
 			
-				// Å×ÀÌºí TG02¿¡ ÀúÀåÇÑ´Ù.
+				// í…Œì´ë¸” TG02ì— ì €ì¥í•œë‹¤.
 				StringBuilder sb;
 				sb = new StringBuilder();
 				
@@ -106,10 +106,10 @@ public class MFPutCertificateCamera implements MFPut {
 				para.put(15, ""); 
 				para.put(16, "");
 				para.put(17, "");
-				para.put(18, dptcd); // 2024.06.21 WOOIL - Áø·á°ú Á¤º¸¸¦ ÀúÀåÇÑ´Ù.
-				para.put(19, drid); // 2024.06.21 WOOIL - ÀÇ»ç Á¤º¸¸¦ ÀúÀåÇÑ´Ù.
-				para.put(20, qfycd); // 2024.06.24 WOOIL - ÀÚ°İÀ» ÀúÀåÇÑ´Ù.
-				para.put(21, ""); // tsa¿©ºÎ¸¦ ÀúÀåÇÑ´Ù.
+				para.put(18, dptcd); // 2024.06.21 WOOIL - ì§„ë£Œê³¼ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤.
+				para.put(19, drid); // 2024.06.21 WOOIL - ì˜ì‚¬ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤.
+				para.put(20, qfycd); // 2024.06.24 WOOIL - ìê²©ì„ ì €ì¥í•œë‹¤.
+				para.put(21, ""); // tsaì—¬ë¶€ë¥¼ ì €ì¥í•œë‹¤.
 				para.put(22, ""); // orgexdt
 				para.put(23, ""); // orgseq
 	
