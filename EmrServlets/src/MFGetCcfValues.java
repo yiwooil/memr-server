@@ -31,13 +31,13 @@ public class MFGetCcfValues implements MFGet {
 		String bededt = (String)param.get("bededt");
 		String bdiv = (String)param.get("bdiv");
 		String dptcd = (String)param.get("dptcd");
-		String bedodt = (String)param.get("bedodt"); // 2021.08.10 WOOIL - Åğ¿øÀÏ(¿Ü·¡ Áø·áÀÏ½Ã)
-		String u01_pk_yn = (String)param.get("u01_pk_yn"); // 2023.03.07 WOOIL - ¼ö¼ú½ÅÃ»Å×ÀÌºíÀ» PK·Î ÀĞÀ»Áö ¿©ºÎ
-		String u01_opdt = (String)param.get("u01_opdt"); // 2023.03.07 WOOIL - ¼ö¼ú½ÅÃ»Å×ÀÌºí PK
-		String u01_dptcd = (String)param.get("u01_dptcd"); // 2023.03.07 WOOIL - ¼ö¼ú½ÅÃ»Å×ÀÌºí PK
-		String u01_opseq = (String)param.get("u01_opseq"); // 2023.03.07 WOOIL - ¼ö¼ú½ÅÃ»Å×ÀÌºí PK
-		String u01_seq = (String)param.get("u01_seq"); // 2023.03.07 WOOIL - ¼ö¼ú½ÅÃ»Å×ÀÌºí PK
-		String dong_exdt = (String)param.get("dong_exdt"); // 2024.08.29 WOOIL - ºñ±Ş¿© µ¿ÀÇ¼­. Æ¯Á¤ Áø·áÀÏÀÚÀÇ ºñ±Ş¿©¸¸ ºÒ·¯¿Àµµ·Ï
+		String bedodt = (String)param.get("bedodt"); // 2021.08.10 WOOIL - í‡´ì›ì¼(ì™¸ë˜ ì§„ë£Œì¼ì‹œ)
+		String u01_pk_yn = (String)param.get("u01_pk_yn"); // 2023.03.07 WOOIL - ìˆ˜ìˆ ì‹ ì²­í…Œì´ë¸”ì„ PKë¡œ ì½ì„ì§€ ì—¬ë¶€
+		String u01_opdt = (String)param.get("u01_opdt"); // 2023.03.07 WOOIL - ìˆ˜ìˆ ì‹ ì²­í…Œì´ë¸” PK
+		String u01_dptcd = (String)param.get("u01_dptcd"); // 2023.03.07 WOOIL - ìˆ˜ìˆ ì‹ ì²­í…Œì´ë¸” PK
+		String u01_opseq = (String)param.get("u01_opseq"); // 2023.03.07 WOOIL - ìˆ˜ìˆ ì‹ ì²­í…Œì´ë¸” PK
+		String u01_seq = (String)param.get("u01_seq"); // 2023.03.07 WOOIL - ìˆ˜ìˆ ì‹ ì²­í…Œì´ë¸” PK
+		String dong_exdt = (String)param.get("dong_exdt"); // 2024.08.29 WOOIL - ë¹„ê¸‰ì—¬ ë™ì˜ì„œ. íŠ¹ì • ì§„ë£Œì¼ìì˜ ë¹„ê¸‰ì—¬ë§Œ ë¶ˆëŸ¬ì˜¤ë„ë¡
 		
 		new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "1) pid=" + pid + ", ccfId=" + ccfId + ", bdiv=" + bdiv + ", dptcd=" + dptcd + ", bededt=" + bededt + ", bedodt=" + bedodt + ", u01_pk_yn=" + u01_pk_yn + ",  userId=" + userId);
 		
@@ -52,11 +52,11 @@ public class MFGetCcfValues implements MFGet {
 			new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "1-1) u01_opdt=" + u01_opdt + ", u01_dptcd=" + u01_dptcd + ", u01_opseq=" + u01_opseq + ", u01_seq=" + u01_seq);
 		}
 		
-		// 2024.11.05 WOOIL - ÀÀ±Ş½Ç ³»¿ªÀÎ °æ¿ì TS21¿¡¼­ ÀÚ·á¸¦ ÀÏ±â À§ÇÔ.
-		//                    ÀÀ±Ş½Ç °æÀ¯ ÀÔ¿øÈ¯ÀÚÀÇ ÀÀ±Ş½Ç ¶§ÀÇ µ¿ÀÇ¼­¸¦ ÀÛ¼ºÇÏ±â¸¦ ¿øÇÏ´Â º´¿øÀÌ ÀÖ¾î¼­ ÀÌ·¸°Ô ÇßÀ½(ÁöÀÎ¸ŞÀÌ).
-		//                    ÀÀ±Ş½Ç Á¢¼ö ³»¿ªÀÎ °æ¿ì bedodt¿¡ Áø·áÀÏ½Ã°¡ µé¾î¿Â´Ù. hhmmddÀÓ.
-		//                *** È¯ÀÚ°Ë»ö È­¸é¿¡¼­ °Ë»öÇÑ È¯ÀÚ¸¸ bedodt¿¡ Áø·áÀÏ½Ã°¡ µé¾î¿Â´Ù(ÀÀ±Ş½Ç È¯ÀÚÀÎ °æ¿ì). ***
-		//                *** ÀÔ¿øÈ¯ÀÚ¸®½ºÆ®¿¡´Â bedodt°¡ °ø¹éÀ¸·Î µé¾î¿Â´Ù(ÀÀ±Ş½Ç È¯ÀÚÀÎ °æ¿ì). ***
+		// 2024.11.05 WOOIL - ì‘ê¸‰ì‹¤ ë‚´ì—­ì¸ ê²½ìš° TS21ì—ì„œ ìë£Œë¥¼ ì¼ê¸° ìœ„í•¨.
+		//                    ì‘ê¸‰ì‹¤ ê²½ìœ  ì…ì›í™˜ìì˜ ì‘ê¸‰ì‹¤ ë•Œì˜ ë™ì˜ì„œë¥¼ ì‘ì„±í•˜ê¸°ë¥¼ ì›í•˜ëŠ” ë³‘ì›ì´ ìˆì–´ì„œ ì´ë ‡ê²Œ í–ˆìŒ(ì§€ì¸ë©”ì´).
+		//                    ì‘ê¸‰ì‹¤ ì ‘ìˆ˜ ë‚´ì—­ì¸ ê²½ìš° bedodtì— ì§„ë£Œì¼ì‹œê°€ ë“¤ì–´ì˜¨ë‹¤. hhmmddì„.
+		//                *** í™˜ìê²€ìƒ‰ í™”ë©´ì—ì„œ ê²€ìƒ‰í•œ í™˜ìë§Œ bedodtì— ì§„ë£Œì¼ì‹œê°€ ë“¤ì–´ì˜¨ë‹¤(ì‘ê¸‰ì‹¤ í™˜ìì¸ ê²½ìš°). ***
+		//                *** ì…ì›í™˜ìë¦¬ìŠ¤íŠ¸ì—ëŠ” bedodtê°€ ê³µë°±ìœ¼ë¡œ ë“¤ì–´ì˜¨ë‹¤(ì‘ê¸‰ì‹¤ í™˜ìì¸ ê²½ìš°). ***
 		boolean isEr = false;
 		if("2".equalsIgnoreCase(bdiv)&&"ER".equalsIgnoreCase(dptcd)&&bedodt.length()==6) isEr=true; 
 		
@@ -73,15 +73,15 @@ public class MFGetCcfValues implements MFGet {
 		String ccfValueMast = getCcfValueMast(hospitalId, ccfId);
 		//new LogWrite().debugWrite(getClass().getSimpleName(), "getData", "ccfValueMast=" + ccfValueMast);
 		
-		String ta01String = ""; // È¯ÀÚ±âº»ÀÎÀû»çÇ×
-		String ta04String = ""; // È¯ÁöÀÔ¿ø³»¿ª
-		String ts21String = ""; // ¿Ü·¡Á¢¼ö³»¿ª
-		String tu01String = ""; // È¯ÀÚ¼ö¼ú³»¿ª
-		String tk71ivString = ""; // ³ª¹«º´¿ø ¹®Áø³»¿ª
-		String tq03NamuString = ""; // ³ª¹«º´¿ø ³»½Ã°æ¿¹¾àÀÏ
-		String tk91Value1591String = ""; // ¹éµÎº´¿ø ¸¶Ãë°ú special permission
-		String emr082_2String = ""; // 2023.01.02 WOOIL - ¹éµÎº´¿ø ¸¶ÃëÀüÈ¯ÀÚÆò°¡¼­
-		String biDongString = ""; // 2023.12.11 WOOIL ºñ±Ş¿©µ¿ÀÇ¼­
+		String ta01String = ""; // í™˜ìê¸°ë³¸ì¸ì ì‚¬í•­
+		String ta04String = ""; // í™˜ì§€ì…ì›ë‚´ì—­
+		String ts21String = ""; // ì™¸ë˜ì ‘ìˆ˜ë‚´ì—­
+		String tu01String = ""; // í™˜ììˆ˜ìˆ ë‚´ì—­
+		String tk71ivString = ""; // ë‚˜ë¬´ë³‘ì› ë¬¸ì§„ë‚´ì—­
+		String tq03NamuString = ""; // ë‚˜ë¬´ë³‘ì› ë‚´ì‹œê²½ì˜ˆì•½ì¼
+		String tk91Value1591String = ""; // ë°±ë‘ë³‘ì› ë§ˆì·¨ê³¼ special permission
+		String emr082_2String = ""; // 2023.01.02 WOOIL - ë°±ë‘ë³‘ì› ë§ˆì·¨ì „í™˜ìí‰ê°€ì„œ
+		String biDongString = ""; // 2023.12.11 WOOIL ë¹„ê¸‰ì—¬ë™ì˜ì„œ
 		
 		ResultSetHelper rsTA01 = null;
 		ResultSetHelper rsTA04 = null;
@@ -115,10 +115,10 @@ public class MFGetCcfValues implements MFGet {
 				}
 				if(rsTA01.getRecordCount()>0){
 					if(sqlHelper.getInterfaceTableYn() && "age".equalsIgnoreCase(ccfField)){
-						// ÀÌ·± °æ¿ì ³ªÀÌ¸¦ µû·Î °è»êÇÏ¿©¾ßÇÑ´Ù.
+						// ì´ëŸ° ê²½ìš° ë‚˜ì´ë¥¼ ë”°ë¡œ ê³„ì‚°í•˜ì—¬ì•¼í•œë‹¤.
 						int age = Utility.getAgeYear(rsTA01.getString(0, "bthdt"),-1);
 						if(age<0){
-							ccfValue = ""; // ³ªÀÌº¯È¯Áß ¿À·ù°¡ ¹ß»ıÇÑ °æ¿ìÀÓ.
+							ccfValue = ""; // ë‚˜ì´ë³€í™˜ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí•œ ê²½ìš°ì„.
 						}else{
 							ccfValue = Integer.toString(age);
 						}
@@ -126,13 +126,20 @@ public class MFGetCcfValues implements MFGet {
 						if("bthdt".equalsIgnoreCase(ccfField)){
 							ccfValue = Utility.getFormattedDate(rsTA01.getString(0, ccfField.toLowerCase()));
 						}else if("bthdt_mdy".equalsIgnoreCase(ccfField)){
-							// 2024.12.16 WOOIL - »ı³â¿ùÀÏÀ» MM.DD.YYYYÇü½ÄÀ¸·Î ¹İÈ¯(¿Ü±¹ÀÎ¿ë)
+							// 2024.12.16 WOOIL - ìƒë…„ì›”ì¼ì„ MM.DD.YYYYí˜•ì‹ìœ¼ë¡œ ë°˜í™˜(ì™¸êµ­ì¸ìš©)
 							ccfValue = Utility.getFormattedDate_mdy(rsTA01.getString(0, "bthdt"));
 						}else if("bthdt_dmy".equalsIgnoreCase(ccfField)){
-							// 2026.02.26 WOOIL - »ı³â¿ùÀÏÀ» DD.MM.YYYYÇü½ÄÀ¸·Î ¹İÈ¯(¿Ü±¹ÀÎ¿ë)
+							// 2026.02.26 WOOIL - ìƒë…„ì›”ì¼ì„ DD.MM.YYYYí˜•ì‹ìœ¼ë¡œ ë°˜í™˜(ì™¸êµ­ì¸ìš©)
 							ccfValue = Utility.getFormattedDate_dmy(rsTA01.getString(0, "bthdt"));
 						}else if("resid".equalsIgnoreCase(ccfField)){
 							ccfValue = Utility.getFormattedResidWithMark(rsTA01.getString(0, ccfField.toLowerCase()));
+						}else if("resid_nomasking".equalsIgnoreCase(ccfField)){
+							String resid = rsTA01.getString(0, "resid");
+							if(resid.length() > 6) {
+								ccfValue = resid.substring(0, 6) + "-" + resid.substring(6);
+							}else{
+								ccfValue = resid;
+							}
 						}else if("mm_eng".equalsIgnoreCase(ccfField)){
 							ccfValue = Utility.getMmEng(rsTA01.getString(0, "mm"));
 						}else{
@@ -144,7 +151,7 @@ public class MFGetCcfValues implements MFGet {
 				}
 			}else if(!"".equals(pid)&&"ta04".equalsIgnoreCase(ccfFieldType)){
 				if(bdiv.equals("2")&&isEr==false){
-					// ÀÔ¿øÀÎ °æ¿ì(ÀÀ±Ş½Ç Á¦¿Ü)
+					// ì…ì›ì¸ ê²½ìš°(ì‘ê¸‰ì‹¤ ì œì™¸)
 					if(rsTA04==null){
 						ta04String = getTA04Value(hospitalId, userId, pid, bededt);
 						rsTA04 = new ResultSetHelper(ta04String, false);
@@ -167,7 +174,7 @@ public class MFGetCcfValues implements MFGet {
 						ccfValue = "";
 					}
 				}else{
-					// ¿Ü·¡ÀÎ °æ¿ì(ÀÀ±Ş½Ç Æ÷ÇÔ)
+					// ì™¸ë˜ì¸ ê²½ìš°(ì‘ê¸‰ì‹¤ í¬í•¨)
 					if(rsTS21==null){
 						ts21String = getTS21Value(hospitalId, userId, pid, bededt, dptcd, bedodt);
 						rsTS21 = new ResultSetHelper(ts21String, false);
@@ -219,7 +226,7 @@ public class MFGetCcfValues implements MFGet {
 					ccfValue = "";
 				}
 			}else if(!"".equals(pid)&&"tk71iv".equalsIgnoreCase(ccfFieldType)){
-				// ³ª¹«º´¿ø¿ë
+				// ë‚˜ë¬´ë³‘ì›ìš©
 				if(rsTK71IV==null){
 					tk71ivString = getTK71IVValue(hospitalId, pid);
 					rsTK71IV = new ResultSetHelper(tk71ivString, false);
@@ -230,7 +237,7 @@ public class MFGetCcfValues implements MFGet {
 					ccfValue = "";
 				}
 			}else if(!"".equals(pid)&&"tq03_namu".equalsIgnoreCase(ccfFieldType)){
-				// ³ª¹«º´¿ø¿ë
+				// ë‚˜ë¬´ë³‘ì›ìš©
 				if(rsTQ03Namu==null){
 					tq03NamuString = getTQ03NamuValue(hospitalId, pid);
 					rsTQ03Namu = new ResultSetHelper(tq03NamuString, false);
@@ -241,7 +248,7 @@ public class MFGetCcfValues implements MFGet {
 					ccfValue = "";
 				}
 			}else if(!"".equals(pid)&&"tk91_value_1591".equalsIgnoreCase(ccfFieldType)){
-				// ¹éµÎº´¿ø ¸¶Ãë°ú special permission ¿ë
+				// ë°±ë‘ë³‘ì› ë§ˆì·¨ê³¼ special permission ìš©
 				if(rsTK91Value1591==null){
 					tk91Value1591String = getTK91Value1591(hospitalId, pid);
 					rsTK91Value1591 = new ResultSetHelper(tk91Value1591String, false);
@@ -252,7 +259,7 @@ public class MFGetCcfValues implements MFGet {
 					ccfValue = "";
 				}
 			}else if(!"".equals(pid)&&"emr082_2".equalsIgnoreCase(ccfFieldType)){
-				// 2023.01.02 WOOIL - ¹éµÎº´¿ø ¸¶ÃëÀüÈ¯ÀÚÆò°¡¼­ ¿ë
+				// 2023.01.02 WOOIL - ë°±ë‘ë³‘ì› ë§ˆì·¨ì „í™˜ìí‰ê°€ì„œ ìš©
 				if(rsEmr082_2==null){
 					emr082_2String = getEmr082_2Value(hospitalId, pid);
 					rsEmr082_2 = new ResultSetHelper(emr082_2String, false);
@@ -263,8 +270,8 @@ public class MFGetCcfValues implements MFGet {
 					ccfValue = "";
 				}
 			}else if(!"".equals(pid)&&"bi_dong".equalsIgnoreCase(ccfFieldType)){
-				// ºñ±Ş¿© µ¿ÀÇ¼­
-				// Ã³¹æÀ» ÀĞ¾î ºñ±Ş¿© ÄÚµå¸¸ Ã£¾Æ³» Ç×¸ñ°ú ±İ¾×À» °¡Á®¿Â´Ù.
+				// ë¹„ê¸‰ì—¬ ë™ì˜ì„œ
+				// ì²˜ë°©ì„ ì½ì–´ ë¹„ê¸‰ì—¬ ì½”ë“œë§Œ ì°¾ì•„ë‚´ í•­ëª©ê³¼ ê¸ˆì•¡ì„ ê°€ì ¸ì˜¨ë‹¤.
 				if(rsBiDong==null){
 					biDongString = getBiDongValue(hospitalId, pid, bededt, bdiv, dptcd, dong_exdt);
 					rsBiDong = new ResultSetHelper(biDongString, false);
@@ -277,7 +284,7 @@ public class MFGetCcfValues implements MFGet {
 			}else if("hosnm".equalsIgnoreCase(ccfField)){
 				ccfValue = sqlHelper.getHospitalName();
 			}else if("esigned".equalsIgnoreCase(ccfField)){
-				ccfValue = "(ÀüÀÚ¼­¸íµÊ)";
+				ccfValue = "(ì „ìì„œëª…ë¨)";
 			}else{
 				ccfValue = "";
 			}
@@ -297,12 +304,12 @@ public class MFGetCcfValues implements MFGet {
 			rowData.add(columns);
 		}
 		
-		// ¸®ÅÏ°ª°ú ¸Ş½ÃÁö
+		// ë¦¬í„´ê°’ê³¼ ë©”ì‹œì§€
 		columns = new JSONObject();
 		columns.put("return_code",rowCount);
 		columns.put("return_desc","ok");
 		status.add(columns);
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		result.add(rowData);
 		
@@ -324,6 +331,7 @@ public class MFGetCcfValues implements MFGet {
 		else if("bthdt_mdy".equalsIgnoreCase(ccfField)) retString="ta01"; // 2024.12.16 WOOIL
 		else if("bthdt_dmy".equalsIgnoreCase(ccfField)) retString="ta01"; // 2026.06.26 WOOIL
 		else if("resid".equalsIgnoreCase(ccfField)) retString="ta01";
+		else if("resid_nomasking".equalsIgnoreCase(ccfField)) retString="ta01";
 		else if("addr".equalsIgnoreCase(ccfField)) retString="ta01";
 		else if("htelno".equalsIgnoreCase(ccfField)) retString="ta01";
 		else if("otelno".equalsIgnoreCase(ccfField)) retString="ta01";
@@ -336,7 +344,7 @@ public class MFGetCcfValues implements MFGet {
 		else if("mmmm".equalsIgnoreCase(ccfField)) retString="ta01";
 		else if("ssss".equalsIgnoreCase(ccfField)) retString="ta01";
 		else if("yyyymmdd".equalsIgnoreCase(ccfField)) retString="ta01"; // 2025.12.01 WOOIL
-		else if("yyyymmdd_2".equalsIgnoreCase(ccfField)) retString="ta01"; // 2026.02.10 WOOIL - "2026³â 02¿ù 10ÀÏ"·Î ³ª¿À°Ô
+		else if("yyyymmdd_2".equalsIgnoreCase(ccfField)) retString="ta01"; // 2026.02.10 WOOIL - "2026ë…„ 02ì›” 10ì¼"ë¡œ ë‚˜ì˜¤ê²Œ
 		
 		else if("bededt".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("bedodt".equalsIgnoreCase(ccfField)) retString="ta04";
@@ -344,40 +352,40 @@ public class MFGetCcfValues implements MFGet {
 		else if("insnm".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("famrelcd".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("p_resid".equalsIgnoreCase(ccfField)) retString="ta04";
-		else if("dptcd".equalsIgnoreCase(ccfField)) retString="ta04"; // 2026.01.27 WOOIL - Áø·á°úÄÚµå
+		else if("dptcd".equalsIgnoreCase(ccfField)) retString="ta04"; // 2026.01.27 WOOIL - ì§„ë£Œê³¼ì½”ë“œ
 		else if("dptnm".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("drnm".equalsIgnoreCase(ccfField)) retString="ta04";
-		else if("drnm_eng".equalsIgnoreCase(ccfField)) retString="ta04"; // 2026.02.10 WOOIL - ÁÖÄ¡ÀÇ ¿µ¹®¸í
+		else if("drnm_eng".equalsIgnoreCase(ccfField)) retString="ta04"; // 2026.02.10 WOOIL - ì£¼ì¹˜ì˜ ì˜ë¬¸ëª…
 		else if("ward".equalsIgnoreCase(ccfField)) retString="ta04";
-		else if("wardnm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.07.18 WOOIL - º´µ¿¸í
-		else if("rmid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.07.18 WOOIL - º´½ÇID
+		else if("wardnm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.07.18 WOOIL - ë³‘ë™ëª…
+		else if("rmid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.07.18 WOOIL - ë³‘ì‹¤ID
 		else if("maddr".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("dxd".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("ibdyy".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("ibdmm".equalsIgnoreCase(ccfField)) retString="ta04";
 		else if("ibddd".equalsIgnoreCase(ccfField)) retString="ta04";
-		else if("drsign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2022.04.27 WOOIL - ÀÇ»ç »çÀÎ
-		else if("logindrnm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.03.04 WOOIL - ·Î±×ÀÎÀÇ»ç ¸í(½ÇÁ¦Ã³¸®´Â È­¸é¿¡¼­ ÇÑ´Ù.) 
-		else if("logindrsign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.05.30 WOOIL - ·Î±×ÀÎÀÇ»ç »çÀÎ(½ÇÁ¦Ã³¸®´Â È­¸é¿¡¼­ ÇÑ´Ù.)
-		else if("login_nm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.06.24 WOOIL - ·Î±×ÀÎ»ç¿ëÀÚ ¸í
-		else if("login_sign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.06.24 WOOIL - ·Î±×ÀÎ»ç¿ëÀÚ »çÀÎ(½ÇÁ¦Ã³¸®´Â È­¸é¿¡¼­ ÇÑ´Ù.)
-		else if("gdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ÁÖÄ¡ÀÇ ¸éÇã¹øÈ£
-		else if("sdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ÁÖÄ¡ÀÇ Àü¹®ÀÇ ¹øÈ£
-		else if("logingdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç ¸éÇã¹øÈ£
-		else if("loginsdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç Àü¹®ÀÇ ¹øÈ£
+		else if("drsign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2022.04.27 WOOIL - ì˜ì‚¬ ì‚¬ì¸
+		else if("logindrnm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.03.04 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ëª…(ì‹¤ì œì²˜ë¦¬ëŠ” í™”ë©´ì—ì„œ í•œë‹¤.) 
+		else if("logindrsign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.05.30 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ì‚¬ì¸(ì‹¤ì œì²˜ë¦¬ëŠ” í™”ë©´ì—ì„œ í•œë‹¤.)
+		else if("login_nm".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.06.24 WOOIL - ë¡œê·¸ì¸ì‚¬ìš©ì ëª…
+		else if("login_sign".equalsIgnoreCase(ccfField)) retString="ta04"; // 2024.06.24 WOOIL - ë¡œê·¸ì¸ì‚¬ìš©ì ì‚¬ì¸(ì‹¤ì œì²˜ë¦¬ëŠ” í™”ë©´ì—ì„œ í•œë‹¤.)
+		else if("gdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ì£¼ì¹˜ì˜ ë©´í—ˆë²ˆí˜¸
+		else if("sdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ì£¼ì¹˜ì˜ ì „ë¬¸ì˜ ë²ˆí˜¸
+		else if("logingdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ë©´í—ˆë²ˆí˜¸
+		else if("loginsdrlcid".equalsIgnoreCase(ccfField)) retString="ta04"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ì „ë¬¸ì˜ ë²ˆí˜¸
 		
 		
 		else if("rsvop".equalsIgnoreCase(ccfField)) retString="tu01";
 		else if("rsvdacd".equalsIgnoreCase(ccfField)) retString="tu01";
-		else if("rsvopdt".equalsIgnoreCase(ccfField)) retString="tu01"; // 2021.07.29 WOOIL - ¼ö¼ú(¿¹Á¤)ÀÏÀÚ
-		else if("rsvopdptnm".equalsIgnoreCase(ccfField)) retString="tu01"; // 2022.06.03 WOOIL - ¼ö¼ú°ú¸í
-		else if("rsvopdrnm".equalsIgnoreCase(ccfField)) retString="tu01"; // 2024.01.30 WOOIL - ¼ö¼úÀÇ¸í
-		else if("rsvopdt_ymd".equalsIgnoreCase(ccfField)) retString="tu01"; // 2021.07.29 WOOIL - ¼ö¼ú(¿¹Á¤)ÀÏÀÚ(yyyy³âmm¿ùddÀÏ)
+		else if("rsvopdt".equalsIgnoreCase(ccfField)) retString="tu01"; // 2021.07.29 WOOIL - ìˆ˜ìˆ (ì˜ˆì •)ì¼ì
+		else if("rsvopdptnm".equalsIgnoreCase(ccfField)) retString="tu01"; // 2022.06.03 WOOIL - ìˆ˜ìˆ ê³¼ëª…
+		else if("rsvopdrnm".equalsIgnoreCase(ccfField)) retString="tu01"; // 2024.01.30 WOOIL - ìˆ˜ìˆ ì˜ëª…
+		else if("rsvopdt_ymd".equalsIgnoreCase(ccfField)) retString="tu01"; // 2021.07.29 WOOIL - ìˆ˜ìˆ (ì˜ˆì •)ì¼ì(yyyyë…„mmì›”ddì¼)
 		
-		else if("rsvop_2nd".equalsIgnoreCase(ccfField)) retString="tu01_2nd"; // 2023.10.19 WOOIL - ´çÀÏ µÎ ¹øÂ° ¼ö¼ú¸í(ÁøÁÖ¹Ù¸¥)
-		else if("rsvdacd_2nd".equalsIgnoreCase(ccfField)) retString="tu01_2nd"; // 2024.09.24 WOOIL - ´çÀÏ µÎ ¹øÂ° ¼ö¼ú Áø´Ü¸í(ÁøÁÖ¹Ù¸¥)
+		else if("rsvop_2nd".equalsIgnoreCase(ccfField)) retString="tu01_2nd"; // 2023.10.19 WOOIL - ë‹¹ì¼ ë‘ ë²ˆì§¸ ìˆ˜ìˆ ëª…(ì§„ì£¼ë°”ë¥¸)
+		else if("rsvdacd_2nd".equalsIgnoreCase(ccfField)) retString="tu01_2nd"; // 2024.09.24 WOOIL - ë‹¹ì¼ ë‘ ë²ˆì§¸ ìˆ˜ìˆ  ì§„ë‹¨ëª…(ì§„ì£¼ë°”ë¥¸)
 		
-		// ÀÌÇÏ ³ª¹«º´¿ø ¿ë
+		// ì´í•˜ ë‚˜ë¬´ë³‘ì› ìš©
 		else if("disetc1".equalsIgnoreCase(ccfField)) retString="tk71iv";
 		else if("disetc2".equalsIgnoreCase(ccfField)) retString="tk71iv";
 		else if("disetc3".equalsIgnoreCase(ccfField)) retString="tk71iv";
@@ -420,21 +428,21 @@ public class MFGetCcfValues implements MFGet {
 		else if("stopdt".equalsIgnoreCase(ccfField)) retString="tk71iv"; // 2021.01.21 WOOIL
 		else if("namu_rsvdt".equalsIgnoreCase(ccfField)) retString="tq03_namu"; // 2021.02.15 WOOIL
 		
-		// 2021.07.27 WOOIL - ÀÌÇÏ ¹éµÎº´¿ø ¿ë
-		else if("bd_1591_5".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // È¯ÀÚ¼º¸í DKPNM,5
-		else if("bd_1591_8".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ÀÇ»ç¸í DKDRNM,8
-		else if("bd_1591_22".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ¼ºº° DKPSEX,22
-		else if("bd_1591_23".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ³ªÀÌ DKPAGE,23
-		else if("bd_1591_11".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ¼ö¼úÀÏ DF_OPDT,11
-		else if("bd_1591_14".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ¼ö¼ú¸í DF_OPNM,14
-		else if("bd_1591_15".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ³»¿ë ___,15
-		else if("bd_1591_24".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ÁÖÄ¡ÀÇ DKDRNM,24
+		// 2021.07.27 WOOIL - ì´í•˜ ë°±ë‘ë³‘ì› ìš©
+		else if("bd_1591_5".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // í™˜ìì„±ëª… DKPNM,5
+		else if("bd_1591_8".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ì˜ì‚¬ëª… DKDRNM,8
+		else if("bd_1591_22".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ì„±ë³„ DKPSEX,22
+		else if("bd_1591_23".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ë‚˜ì´ DKPAGE,23
+		else if("bd_1591_11".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ìˆ˜ìˆ ì¼ DF_OPDT,11
+		else if("bd_1591_14".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ìˆ˜ìˆ ëª… DF_OPNM,14
+		else if("bd_1591_15".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ë‚´ìš© ___,15
+		else if("bd_1591_24".equalsIgnoreCase(ccfField)) retString="tk91_value_1591"; // ì£¼ì¹˜ì˜ DKDRNM,24
 		
-		// 2022.01.02 WOOIL - ¹éµÎº´¿ø ¸¶ÃëÀü È¯ÀÚ Æò°¡¼­ ¿ë
+		// 2022.01.02 WOOIL - ë°±ë‘ë³‘ì› ë§ˆì·¨ì „ í™˜ì í‰ê°€ì„œ ìš©
 		else if("bd2_".equalsIgnoreCase(ccfField4)) retString="emr082_2";
 		
-		// 2023.12.11 WOOIL - ºñ±Ş¿© µ¿ÀÇ¼­¿¡ Ãâ·ÂµÉ ºñ±Ş¿©³»¿ª
-		else if("bi_no_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ¼ø¹ø 
+		// 2023.12.11 WOOIL - ë¹„ê¸‰ì—¬ ë™ì˜ì„œì— ì¶œë ¥ë  ë¹„ê¸‰ì—¬ë‚´ì—­
+		else if("bi_no_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ìˆœë²ˆ 
 		else if("bi_no_2".equalsIgnoreCase(ccfField)) retString="bi_dong"; 
 		else if("bi_no_3".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_no_4".equalsIgnoreCase(ccfField)) retString="bi_dong";
@@ -449,7 +457,7 @@ public class MFGetCcfValues implements MFGet {
 		else if("bi_no_13".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_no_14".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_no_15".equalsIgnoreCase(ccfField)) retString="bi_dong";
-		else if("bi_onm_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ºñ±Ş¿© ¸íÄª(Ã³¹æ¸í)
+		else if("bi_onm_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ë¹„ê¸‰ì—¬ ëª…ì¹­(ì²˜ë°©ëª…)
 		else if("bi_onm_2".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_onm_3".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_onm_4".equalsIgnoreCase(ccfField)) retString="bi_dong";
@@ -464,7 +472,7 @@ public class MFGetCcfValues implements MFGet {
 		else if("bi_onm_13".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_onm_14".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_onm_15".equalsIgnoreCase(ccfField)) retString="bi_dong";
-		else if("bi_gumak_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ºñ±Ş¿© ±Ş¾×
+		else if("bi_gumak_1".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ë¹„ê¸‰ì—¬ ê¸‰ì•¡
 		else if("bi_gumak_2".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_gumak_3".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_gumak_4".equalsIgnoreCase(ccfField)) retString="bi_dong";
@@ -479,7 +487,7 @@ public class MFGetCcfValues implements MFGet {
 		else if("bi_gumak_13".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_gumak_14".equalsIgnoreCase(ccfField)) retString="bi_dong";
 		else if("bi_gumak_15".equalsIgnoreCase(ccfField)) retString="bi_dong";
-		else if("bi_gumak_tot".equalsIgnoreCase(ccfField)) retString="bi_dong"; // ÇÕ°è
+		else if("bi_gumak_tot".equalsIgnoreCase(ccfField)) retString="bi_dong"; // í•©ê³„
 		
 		return retString;
 	}
@@ -503,9 +511,9 @@ public class MFGetCcfValues implements MFGet {
 		sql += "     , fld2qty as ccf_y" + "\n";
 		sql += "     , fld3qty as ccf_w" + "\n";
 		sql += "     , fld4qty as ccf_h" + "\n";
-		sql += "     , isnull(fld1cd,'') as ccf_auto_fit" + "\n"; // 2024.04.26 WOOIL - ccf_auto_fit Ãß°¡
-		sql += "     , isnull(fld2cd,'') as ccf_type_name" + "\n"; // 2026.04.20 WOOIL - type_name Ãß°¡
-		sql += "     , isnull(fld3cd,'') as ccf_group_name" + "\n"; // 2026.05.06 WOOIL - group_name Ãß°¡
+		sql += "     , isnull(fld1cd,'') as ccf_auto_fit" + "\n"; // 2024.04.26 WOOIL - ccf_auto_fit ì¶”ê°€
+		sql += "     , isnull(fld2cd,'') as ccf_type_name" + "\n"; // 2026.04.20 WOOIL - type_name ì¶”ê°€
+		sql += "     , isnull(fld3cd,'') as ccf_group_name" + "\n"; // 2026.05.06 WOOIL - group_name ì¶”ê°€
 		sql += "  from ta88a" + "\n";
 		sql += " where mst1cd='EMR' and mst2cd='FORM' and mst3cd=?";
 		para.put(1, ccfId);
@@ -514,7 +522,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTA01Value(String hospitalId, String pid) throws Exception{
-		// È¯ÀÚ¸¶½ºÅÍ
+		// í™˜ìë§ˆìŠ¤í„°
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -525,7 +533,7 @@ public class MFGetCcfValues implements MFGet {
 		//	sql =
 		//		"select a01.pat_id as pid" + 
 		//	    "     , a01.pat_name as pnm" +
-		//		"     , case isnull(a01.pat_sex,'') when 'M' then '³²' when 'F' then '¿©' end as psex " +
+		//		"     , case isnull(a01.pat_sex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex " +
 		//		"     , a01.birth_date as bthdt" +
 		//	    "     , '' as age" +
 		//	    "     , a01.jumin_no as resid" +
@@ -545,7 +553,7 @@ public class MFGetCcfValues implements MFGet {
 			sql = "";
 			sql += "select a01.pid" + "\n"; 
 			sql += "     , a01.pnm" + "\n";
-			sql += "     , case isnull(a01.psex,'') when 'M' then '³²' when 'F' then '¿©' end as psex " + "\n";
+			sql += "     , case isnull(a01.psex,'') when 'M' then 'ë‚¨' when 'F' then 'ì—¬' end as psex " + "\n";
 			sql += "     , a01.bthdt as bthdt" + "\n";
 			sql += "     , dbo.mfi_get_age_y(a01.bthdt,convert(varchar,getdate(),112)) as age" + "\n";
 			sql += "     , a01.resid as resid" + "\n";
@@ -560,7 +568,7 @@ public class MFGetCcfValues implements MFGet {
 			sql += "     , substring(convert(varchar,getdate(),24),4,2) as mmmm" + "\n";
 			sql += "     , substring(convert(varchar,getdate(),24),7,2) as ssss" + "\n";
 			sql += "     , substring(convert(varchar,getdate(),112),1,4)+'.'+substring(convert(varchar,getdate(),112),5,2)+'.'+substring(convert(varchar,getdate(),112),7,2) as yyyymmdd" + "\n";
-			sql += "     , substring(convert(varchar,getdate(),112),1,4)+'³â '+substring(convert(varchar,getdate(),112),5,2)+'¿ù '+substring(convert(varchar,getdate(),112),7,2)+'ÀÏ' as yyyymmdd_2" + "\n";
+			sql += "     , substring(convert(varchar,getdate(),112),1,4)+'ë…„ '+substring(convert(varchar,getdate(),112),5,2)+'ì›” '+substring(convert(varchar,getdate(),112),7,2)+'ì¼' as yyyymmdd_2" + "\n";
 			sql += "  from ta01 a01" + "\n";
 			sql += " where a01.pid=?" + "\n";
 		//}
@@ -573,7 +581,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTA04Value(String hospitalId, String userId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.ÀÔ¿ø¾àÁ¤¼­
+		// ìŠ¤ë§ˆíŠ¸.ì…ì›ì•½ì •ì„œ
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -581,8 +589,8 @@ public class MFGetCcfValues implements MFGet {
 		sqlHelper = new SqlHelper(hospitalId);
 		//boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 		String sql = "";
-		// 2024.05.30 WOOIL - 6ÀÚ¸® ÀÇ»çID¸¦ 7ÀÚ¸®·Î º¯°æÇÏ±â À§ÇÑ ÀÛ¾÷
-		//                    7ÀÚ¸®¿©¾ß »çÀÎÀ» °¡Á®¿Ã ¼ö ÀÖ´Ù.
+		// 2024.05.30 WOOIL - 6ìë¦¬ ì˜ì‚¬IDë¥¼ 7ìë¦¬ë¡œ ë³€ê²½í•˜ê¸° ìœ„í•œ ì‘ì—…
+		//                    7ìë¦¬ì—¬ì•¼ ì‚¬ì¸ì„ ê°€ì ¸ì˜¬ ìˆ˜ ìˆë‹¤.
 		String userDrId = "";
 		if(userId.toUpperCase().startsWith("AA")){
 			userDrId = userId;
@@ -600,7 +608,7 @@ public class MFGetCcfValues implements MFGet {
 		//	    "     , isnull(a04.bed_out_date,'') as bedodt" +
 		//	    "     , (select a09.dept_name from dept_mast a09 where a09.dept_code=a04.dept_code) as dptnm" +
 		//	    "     , (select a07.doctor_name from doctor_mast a07 where a07.doctor_id=a04.doctor_id) as drnm" +
-		//	    "     , a04.ward_id+'-'+a04.room_id as ward" + // bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
+		//	    "     , a04.ward_id+'-'+a04.room_id as ward" + // bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
 		//	    "     , (select top 1 t05.dise_name from in_pat_dise_hist t05 where t05.pat_id=a04.pat_id and t05.bed_in_date=a04.bed_in_date and t05.dise_no='1') as dxd" +
 		//	    "     , isnull(a56.insu_address,'') as maddr" +
 		//	    "     , isnull(a56.insu_name,'') as insnm" +
@@ -615,7 +623,7 @@ public class MFGetCcfValues implements MFGet {
 			sql = "";
 			sql += "select a04.bededt as bededt" + "\n";
 			sql += "     , isnull(a04.bedodt,'') as bedodt" + "\n";
-			sql += "     , a04.dptcd as dptcd" + "\n"; // 2026.01.27 WOOIL - Áø·á°úÄÚµå
+			sql += "     , a04.dptcd as dptcd" + "\n"; // 2026.01.27 WOOIL - ì§„ë£Œê³¼ì½”ë“œ
 			sql += "     , (select a09.dptnm from ta09 a09 where a09.dptcd=a04.dptcd) as dptnm" + "\n";
 			sql += "     , (select a07.drnm from ta07 a07 where a07.drid=a04.pdrid) as drnm" + "\n";
 			sql += "     , (select a07.drengnm from ta07 a07 where a07.drid=a04.pdrid) as drnm_eng" + "\n";
@@ -623,20 +631,20 @@ public class MFGetCcfValues implements MFGet {
 			sql += "            then (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "')" + "\n";
 			sql += "            else (select a07.drnm from ta07 a07 where a07.drid=a04.pdrid)" + "\n";
 			sql += "       end as logindrnm" + "\n";
-			sql += "     , (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "') as login_nm" + "\n"; // 2026.04.24 WOOIL - ·Î±×ÀÎ»ç¿ëÀÚ¸í
-			sql += "     , (select a07.gdrlcid from ta07 a07 where a07.drid=a04.pdrid) as gdrlcid" + "\n"; // 2025.08.06 WOOIL - ¸éÇã¹øÈ£
-			sql += "     , (select a07.sdrlcid from ta07 a07 where a07.drid=a04.pdrid) as sdrlcid" + "\n"; // 2025.08.06 WOOIL - Àü¹®ÀÇ ¹øÈ£
-			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç ¸éÇã¹øÈ£
+			sql += "     , (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "') as login_nm" + "\n"; // 2026.04.24 WOOIL - ë¡œê·¸ì¸ì‚¬ìš©ìëª…
+			sql += "     , (select a07.gdrlcid from ta07 a07 where a07.drid=a04.pdrid) as gdrlcid" + "\n"; // 2025.08.06 WOOIL - ë©´í—ˆë²ˆí˜¸
+			sql += "     , (select a07.sdrlcid from ta07 a07 where a07.drid=a04.pdrid) as sdrlcid" + "\n"; // 2025.08.06 WOOIL - ì „ë¬¸ì˜ ë²ˆí˜¸
+			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ë©´í—ˆë²ˆí˜¸
 			sql += "            then (select a07.gdrlcid from ta07 a07 where a07.drid='" + userDrId + "')" + "\n";
 			sql += "            else (select a07.gdrlcid from ta07 a07 where a07.drid=a04.pdrid)" + "\n";
 			sql += "       end as logingdrlcid" + "\n";
-			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç Àü¹®ÀÇ ¹øÈ£
+			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ì „ë¬¸ì˜ ë²ˆí˜¸
 			sql += "            then (select a07.sdrlcid from ta07 a07 where a07.drid='" + userDrId + "')" + "\n";
 			sql += "            else (select a07.sdrlcid from ta07 a07 where a07.drid=a04.pdrid)" + "\n";
 			sql += "       end as loginsdrlcid" + "\n";
-			sql += "     , a04.wardid+'-'+a04.rmid as ward" + "\n";// bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
-			sql += "     , (select a09.dptnm from ta09 a09 (nolock) where a09.dptcd=a04.wardid) as wardnm" + "\n"; // 2024.07.18 WOOIL - º´µ¿¸í
-			sql += "     , a04.rmid" + "\n"; // 2024.07.18 WOOIL - º´½ÇID 
+			sql += "     , a04.wardid+'-'+a04.rmid as ward" + "\n";// bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
+			sql += "     , (select a09.dptnm from ta09 a09 (nolock) where a09.dptcd=a04.wardid) as wardnm" + "\n"; // 2024.07.18 WOOIL - ë³‘ë™ëª…
+			sql += "     , a04.rmid" + "\n"; // 2024.07.18 WOOIL - ë³‘ì‹¤ID 
 			sql += "     , (select top 1 t05.dxd from tt05 t05 where t05.pid=a04.pid and t05.bdedt=a04.bededt order by convert(numeric,case when t05.ptysq='' then '99' else t05.ptysq end),t05.seq) as dxd" + "\n";
 			sql += "     , isnull(a56.maddr,'') as maddr" + "\n";
 			sql += "     , isnull(a56.insnm,'') as insnm" + "\n";
@@ -666,7 +674,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTS21Value(String hospitalId, String userId, String pid, String exdt, String dptcd, String hms) throws Exception {
-		// ½º¸¶Æ®.ÀÔ¿ø¾àÁ¤¼­
+		// ìŠ¤ë§ˆíŠ¸.ì…ì›ì•½ì •ì„œ
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -674,8 +682,8 @@ public class MFGetCcfValues implements MFGet {
 		sqlHelper = new SqlHelper(hospitalId);
 		boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 		String sql = "";
-		// 2024.05.30 WOOIL - 6ÀÚ¸® ÀÇ»çID¸¦ 7ÀÚ¸®·Î º¯°æÇÏ±â À§ÇÑ ÀÛ¾÷
-		//                    7ÀÚ¸®¿©¾ß »çÀÎÀ» °¡Á®¿Ã ¼ö ÀÖ´Ù.
+		// 2024.05.30 WOOIL - 6ìë¦¬ ì˜ì‚¬IDë¥¼ 7ìë¦¬ë¡œ ë³€ê²½í•˜ê¸° ìœ„í•œ ì‘ì—…
+		//                    7ìë¦¬ì—¬ì•¼ ì‚¬ì¸ì„ ê°€ì ¸ì˜¬ ìˆ˜ ìˆë‹¤.
 		String userDrId = "";
 		if(userId.toUpperCase().startsWith("AA")){
 			userDrId = userId;
@@ -695,25 +703,25 @@ public class MFGetCcfValues implements MFGet {
 			sql += "     , s21.dptcd as dptcd" + "\n";
 			sql += "     , (select a09.dptnm from ta09 a09 where a09.dptcd=s21.dptcd) as dptnm" + "\n";
 			sql += "     , (select a07.drnm from ta07 a07 where a07.drid=s21.drid) as drnm" + "\n";
-			sql += "     , (select a07.drengnm from ta07 a07 where a07.drid=s21.drid) as drnm_eng" + "\n"; // 2026.02.10 WOOIL - ÀÇ»ç¿µ¹®¸í
+			sql += "     , (select a07.drengnm from ta07 a07 where a07.drid=s21.drid) as drnm_eng" + "\n"; // 2026.02.10 WOOIL - ì˜ì‚¬ì˜ë¬¸ëª…
 			sql += "     , case when '" + userId + "' like 'AA%'" + "\n";
 			sql += "            then (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "')" + "\n";
 			sql += "            else (select a07.drnm from ta07 a07 where a07.drid=s21.drid)" + "\n";
 			sql += "       end as logindrnm" + "\n";
-			sql += "     , (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "') as login_nm" + "\n"; // 2026.04.24 WOOIL - ·Î±×ÀÎ»ç¿ëÀÚ¸í
+			sql += "     , (select top 1 a94.usrnm from ta94 a94 where a94.usrid='" + userId + "') as login_nm" + "\n"; // 2026.04.24 WOOIL - ë¡œê·¸ì¸ì‚¬ìš©ìëª…
 			
-			sql += "     , (select a07.gdrlcid from ta07 a07 where a07.drid=s21.drid) as gdrlcid" + "\n"; // 2025.08.06 WOOIL - ¸éÇã¹øÈ£
-			sql += "     , (select a07.sdrlcid from ta07 a07 where a07.drid=s21.drid) as sdrlcid" + "\n"; // 2025.08.06 WOOIL - Àü¹®ÀÇ ¹øÈ£
-			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç ¸éÇã¹øÈ£
+			sql += "     , (select a07.gdrlcid from ta07 a07 where a07.drid=s21.drid) as gdrlcid" + "\n"; // 2025.08.06 WOOIL - ë©´í—ˆë²ˆí˜¸
+			sql += "     , (select a07.sdrlcid from ta07 a07 where a07.drid=s21.drid) as sdrlcid" + "\n"; // 2025.08.06 WOOIL - ì „ë¬¸ì˜ ë²ˆí˜¸
+			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ë©´í—ˆë²ˆí˜¸
 			sql += "            then (select a07.gdrlcid from ta07 a07 where a07.drid='" + userDrId + "')" + "\n";
 			sql += "            else (select a07.gdrlcid from ta07 a07 where a07.drid=s21.drid)" + "\n";
 			sql += "       end as logingdrlcid" + "\n";
-			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ·Î±×ÀÎÀÇ»ç Àü¹®ÀÇ ¹øÈ£
+			sql += "     , case when '" + userId + "' like 'AA%'" + "\n"; // 2025.08.06 WOOIL - ë¡œê·¸ì¸ì˜ì‚¬ ì „ë¬¸ì˜ ë²ˆí˜¸
 			sql += "            then (select a07.sdrlcid from ta07 a07 where a07.drid='" + userDrId + "')" + "\n";
 			sql += "            else (select a07.sdrlcid from ta07 a07 where a07.drid=s21.drid)" + "\n";
 			sql += "       end as loginsdrlcid" + "\n";
 			
-			sql += "     , '' as ward" + "\n"; // bed´Â ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù. ½º¸¶Æ®º´¿øÀÌ ÀÌ·¸°Ô µÇ¾îÀÖÀ½.
+			sql += "     , '' as ward" + "\n"; // bedëŠ” ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤. ìŠ¤ë§ˆíŠ¸ë³‘ì›ì´ ì´ë ‡ê²Œ ë˜ì–´ìˆìŒ.
 			sql += "     , '' as wardnm" + "\n";
 			sql += "     , '' as rmid" + "\n";
 			sql += "     , (select top 1 s06.dxd from ts06 s06 where s06.pid=s21.pid and s06.exdt=s21.exdt and s06.dptcd=s21.dptcd order by convert(numeric,case when s06.ptysq='' then '99' else s06.ptysq end),s06.seq) as dxd" + "\n";
@@ -753,8 +761,8 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTU01Value(String hospitalId, String pid, String bededt) throws Exception {
-		// ½º¸¶Æ®.¼ö¼úµ¿ÀÇ¼­
-		// ¼ö¼ú¸íÀ» °¡Á®¿Â´Ù.
+		// ìŠ¤ë§ˆíŠ¸.ìˆ˜ìˆ ë™ì˜ì„œ
+		// ìˆ˜ìˆ ëª…ì„ ê°€ì ¸ì˜¨ë‹¤.
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -774,12 +782,12 @@ public class MFGetCcfValues implements MFGet {
 		//	    "   and isnull(u01.cancel_flag,'')='0'" +
 		//	    " order by op_date desc";
 		//}else{
-		    // 2023.10.19 WOOIL - ÁøÁÖ¹Ù¸¥¿¡¼­ ´çÀÏ ¼ö¼ú µÎ °ÇÀ» ÇÏ´Â °æ¿ì µÎ ¹øÂ° ¼ö¼ú¸íµµ º¸¿©´Ş¾Æ´Â ¿äÃ»»çÇ× Ã³¸®.
+		    // 2023.10.19 WOOIL - ì§„ì£¼ë°”ë¥¸ì—ì„œ ë‹¹ì¼ ìˆ˜ìˆ  ë‘ ê±´ì„ í•˜ëŠ” ê²½ìš° ë‘ ë²ˆì§¸ ìˆ˜ìˆ ëª…ë„ ë³´ì—¬ë‹¬ì•„ëŠ” ìš”ì²­ì‚¬í•­ ì²˜ë¦¬.
 			sql = "";
 			sql += "select top 2 u01.opdt rsvopdt,u01.rsvop,u01.dacd rsvdacd" + "\n";
 			sql += "     , (select a09.dptnm from ta09 a09 where a09.dptcd=u01.dptcd) as rsvopdptnm" + "\n";
 			sql += "     , (select a07.drnm from ta07 a07 where a07.drid=u01.drid) as rsvopdrnm" + "\n";
-			sql += "     , substring(opdt,1,4)+'³â'+substring(opdt,5,2)+'¿ù'+substring(opdt,7,2)+'ÀÏ' as rsvopdt_ymd" + "\n";
+			sql += "     , substring(opdt,1,4)+'ë…„'+substring(opdt,5,2)+'ì›”'+substring(opdt,7,2)+'ì¼' as rsvopdt_ymd" + "\n";
 			sql += "     , u01.rsvop as rsvop_2nd" + "\n";
 			sql += "     , u01.dacd as rsvdacd_2nd" + "\n";
 			sql += "  from tu01 u01" + "\n";
@@ -806,7 +814,7 @@ public class MFGetCcfValues implements MFGet {
 			"select top 1 u01.opdt rsvopdt,u01.rsvop,u01.dacd rsvdacd" +
 			"     , (select a09.dptnm from ta09 a09 where a09.dptcd=u01.dptcd) as rsvopdptnm" +
 		    "     , (select a07.drnm from ta07 a07 where a07.drid=u01.drid) as rsvopdrnm" +
-			"     , substring(opdt,1,4)+'³â'+substring(opdt,5,2)+'¿ù'+substring(opdt,7,2)+'ÀÏ' as rsvopdt_ymd" +
+			"     , substring(opdt,1,4)+'ë…„'+substring(opdt,5,2)+'ì›”'+substring(opdt,7,2)+'ì¼' as rsvopdt_ymd" +
 			"  from tu01 u01" +
 			" where u01.pid=?" +
 			"   and u01.opdt=?" +
@@ -825,7 +833,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTK71IVValue(String hospitalId, String pid) throws Exception {
-		// ³ª¹«º´¿ø ¹®Áø
+		// ë‚˜ë¬´ë³‘ì› ë¬¸ì§„
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -888,14 +896,14 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTQ03NamuValue(String hospitalId, String pid) throws Exception {
-		// ³»½Ã°æ ¿¹¾àÀÏÀÚ¸¦ °¡Á®¿Â´Ù.
+		// ë‚´ì‹œê²½ ì˜ˆì•½ì¼ìë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
 		sqlHelper = new SqlHelper(hospitalId);
 		boolean interfaceTableYn = sqlHelper.getInterfaceTableYn();
 		String sql = 
-		    "select max(substring(rsvdt,1,4)+'³â' + substring(rsvdt,5,2) + '¿ù' + substring(rsvdt,7,2) + 'ÀÏ') namu_rsvdt" +
+		    "select max(substring(rsvdt,1,4)+'ë…„' + substring(rsvdt,5,2) + 'ì›”' + substring(rsvdt,7,2) + 'ì¼') namu_rsvdt" +
 		    "  from tq03 q03" +
 		    " where q03.pid=?" +
 		    "   and q03.bdiv in ('1','2','3')" +
@@ -910,7 +918,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getTK91Value1591(String hospitalId, String pid) throws Exception {
-		// ¹éµÎº´¿ø ¸¶Ãë°ú special permission
+		// ë°±ë‘ë³‘ì› ë§ˆì·¨ê³¼ special permission
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -949,14 +957,14 @@ public class MFGetCcfValues implements MFGet {
 				if("5".equalsIgnoreCase(key) ||"8".equalsIgnoreCase(key) ||"22".equalsIgnoreCase(key)||"23".equalsIgnoreCase(key)||
 				   "11".equalsIgnoreCase(key)||"14".equalsIgnoreCase(key)||"15".equalsIgnoreCase(key)||"24".equalsIgnoreCase(key))
 				{
-					// È¯ÀÚ¼º¸í DKPNM,5
-					// ÀÇ»ç¸í DKDRNM,8
-					// ¼ºº° DKPSEX,22
-					// ³ªÀÌ DKPAGE,23
-					// ¼ö¼úÀÏ DF_OPDT,11
-					// ¼ö¼ú¸í DF_OPNM,14
-					// ³»¿ë ___,15
-					// ÁÖÄ¡ÀÇ DKDRNM,24
+					// í™˜ìì„±ëª… DKPNM,5
+					// ì˜ì‚¬ëª… DKDRNM,8
+					// ì„±ë³„ DKPSEX,22
+					// ë‚˜ì´ DKPAGE,23
+					// ìˆ˜ìˆ ì¼ DF_OPDT,11
+					// ìˆ˜ìˆ ëª… DF_OPNM,14
+					// ë‚´ìš© ___,15
+					// ì£¼ì¹˜ì˜ DKDRNM,24
 					columns.put("bd_1591_" + key, val);
 				}
 			}
@@ -967,7 +975,7 @@ public class MFGetCcfValues implements MFGet {
 			columns.put("return_desc","ok");
 			status.add(columns);
 		}
-		// ¹İÈ¯ÀÚ·á
+		// ë°˜í™˜ìë£Œ
 		result.add(status);
 		result.add(rowData);
 		
@@ -975,7 +983,7 @@ public class MFGetCcfValues implements MFGet {
 	}
 	
 	private String getEmr082_2Value(String hospitalId, String pid) throws Exception {
-		// 2023.01.02 WOOIL - ¹éµÎº´¿ø ¸¶ÃëÀü È¯ÀÚ Æò°¡¼­
+		// 2023.01.02 WOOIL - ë°±ë‘ë³‘ì› ë§ˆì·¨ì „ í™˜ì í‰ê°€ì„œ
 		SqlHelper sqlHelper;
 		String returnString;
 		HashMap<Integer, Object>para=new HashMap<Integer,Object>();
@@ -1113,7 +1121,7 @@ public class MFGetCcfValues implements MFGet {
 			sql += "   and isnull(e01.odivcd,'')<>''" + "\n";
 			sql += "   and isnull(e01.dcfg,'')<>'1'" + "\n";
 			sql += "   and e01.odivcd not like 'H%'" + "\n";
-			sql += "   and a18.pricd in (select a88.fld1qty from ta88 a88 where a88.mst1cd='A' and a88.mst2cd='NBFCHK')" + "\n"; // ´ë»óÀÌ µÇ´Â ÄÚµå¸¸
+			sql += "   and a18.pricd in (select a88.fld1qty from ta88 a88 where a88.mst1cd='A' and a88.mst2cd='NBFCHK')" + "\n"; // ëŒ€ìƒì´ ë˜ëŠ” ì½”ë“œë§Œ
 			sql += " order by e01.odt desc, e01.ono" + "\n";
 			
 			para.clear();
@@ -1139,7 +1147,7 @@ public class MFGetCcfValues implements MFGet {
 			sql += "   and e01.dptcd=? " + "\n";
 			sql += "   and isnull(e01.dcfg,'')<>'1'" + "\n";
 			sql += "   and e01.odivcd not like 'H%'" + "\n";
-			sql += "   and a18.pricd in (select a88.fld1qty from ta88 a88 where a88.mst1cd='A' and a88.mst2cd='NBFCHK')" + "\n"; // ´ë»óÀÌ µÇ´Â ÄÚµå¸¸
+			sql += "   and a18.pricd in (select a88.fld1qty from ta88 a88 where a88.mst1cd='A' and a88.mst2cd='NBFCHK')" + "\n"; // ëŒ€ìƒì´ ë˜ëŠ” ì½”ë“œë§Œ
 			sql += " order by e01.odt, e01.ono" + "\n";
 			
 			para.clear();
@@ -1187,22 +1195,22 @@ public class MFGetCcfValues implements MFGet {
 				
 				double tot_qty = 0;
 				if("1".equalsIgnoreCase(bdiv)){
-					// ¿Ü·¡
+					// ì™¸ë˜
 					if(e01_oqty==0) e01_oqty=1;
 					if(e01_ordcnt==0) e01_ordcnt=1;
 					if(e01_odaycnt==0) e01_odaycnt=1;
 					
 					if(e01_odivcd.startsWith("L")){
-						// Áø´Ü°Ë»ç
+						// ì§„ë‹¨ê²€ì‚¬
 						tot_qty = e01_ordcnt * e01_odaycnt;
 					}else if(e01_odivcd.startsWith("O")){
-						// ¹°¸®Ä¡·á
+						// ë¬¼ë¦¬ì¹˜ë£Œ
 						tot_qty = e01_ordcnt * e01_odaycnt;
 					}else if(e01_odivcd.startsWith("T")){
-						// Ã³Ä¡ - Æ¯Á¤Ã³Ä¡ÄÚµå´Â oqty¸¦ °öÇØÁÖ´Âµ¥ Áö±İÀº ¹«½ÃÇÑ´Ù.
+						// ì²˜ì¹˜ - íŠ¹ì •ì²˜ì¹˜ì½”ë“œëŠ” oqtyë¥¼ ê³±í•´ì£¼ëŠ”ë° ì§€ê¸ˆì€ ë¬´ì‹œí•œë‹¤.
 						tot_qty = e01_ordcnt * e01_odaycnt;
 					}else if(e01_odivcd.startsWith("R")){
-						// ¹æ»ç¼±
+						// ë°©ì‚¬ì„ 
 						if("NEA".equalsIgnoreCase(e01_fldcd12)){
 							tot_qty = 0.5 * e01_ordcnt * e01_odaycnt;
 						}else{
@@ -1211,13 +1219,13 @@ public class MFGetCcfValues implements MFGet {
 					}else if(e01_odivcd.startsWith("M")){
 						String calUnit = getCalUnit(hospitalId, e01_ocd, e01_odt);
 						double dMul = 0;
-						if("".equalsIgnoreCase(calUnit)) dMul = 1.0; // ÃÑ·®°è»ê
-						if("Y".equalsIgnoreCase(calUnit)) dMul = 1.0; // ÃÑ·®°è»ê
-						if("N".equalsIgnoreCase(calUnit)) dMul = 10.0; // °¢·®°è»ê
-						if("X".equalsIgnoreCase(calUnit)) dMul = 100.0; // °¢·®°è»ê
-						if("T".equalsIgnoreCase(calUnit)) dMul = 1000.0; // °¢·®°è»ê
-						if("U".equalsIgnoreCase(calUnit)) dMul = 10000.0; // °¢·®°è»ê
-						if("Z".equalsIgnoreCase(calUnit)) dMul = 2.0; // 0.5 ´ÜÀ§
+						if("".equalsIgnoreCase(calUnit)) dMul = 1.0; // ì´ëŸ‰ê³„ì‚°
+						if("Y".equalsIgnoreCase(calUnit)) dMul = 1.0; // ì´ëŸ‰ê³„ì‚°
+						if("N".equalsIgnoreCase(calUnit)) dMul = 10.0; // ê°ëŸ‰ê³„ì‚°
+						if("X".equalsIgnoreCase(calUnit)) dMul = 100.0; // ê°ëŸ‰ê³„ì‚°
+						if("T".equalsIgnoreCase(calUnit)) dMul = 1000.0; // ê°ëŸ‰ê³„ì‚°
+						if("U".equalsIgnoreCase(calUnit)) dMul = 10000.0; // ê°ëŸ‰ê³„ì‚°
+						if("Z".equalsIgnoreCase(calUnit)) dMul = 2.0; // 0.5 ë‹¨ìœ„
 						if(dMul!=0){
 							int iSign = e01_oqty < 0 ? -1 : 1;
 							e01_oqty = iSign * e01_oqty;
@@ -1226,25 +1234,25 @@ public class MFGetCcfValues implements MFGet {
 							tot_qty = e01_oqty * e01_odaycnt;
 						}
 					}else{
-						// ±âº»
+						// ê¸°ë³¸
 						tot_qty = e01_oqty * e01_odaycnt;
 					}
 				}else{
-					// ÀÔ¿ø
-					if(e01_odivcd.startsWith("M")&&e01_odaycnt==0) continue; // µ¥ÀÏ¸®ÄÁÆß Á¦¿Ü
+					// ì…ì›
+					if(e01_odivcd.startsWith("M")&&e01_odaycnt==0) continue; // ë°ì¼ë¦¬ì»¨íŒ ì œì™¸
 					
 					if(e01_oqty==0) e01_oqty=1;
 					if(e01_ordcnt==0) e01_ordcnt=1;
 					if(e01_odaycnt==0) e01_odaycnt=1;
 					
 					if(e01_odivcd.startsWith("L")){
-						// Áø´Ü°Ë»ç
+						// ì§„ë‹¨ê²€ì‚¬
 						tot_qty = e01_ordcnt * e01_odaycnt;
 					}else if(e01_odivcd.startsWith("O")){
-						// ¹°¸®Ä¡·á
+						// ë¬¼ë¦¬ì¹˜ë£Œ
 						tot_qty = e01_ordcnt * e01_odaycnt;
 					}else if(e01_odivcd.startsWith("T")){
-						// Ã³Ä¡
+						// ì²˜ì¹˜
 						if("SUB".equalsIgnoreCase(e01_fldcd12)){
 							tot_qty = 0.5 * e01_ordcnt * e01_odaycnt;
 						}else if("SAM".equalsIgnoreCase(e01_fldcd12)){
@@ -1253,7 +1261,7 @@ public class MFGetCcfValues implements MFGet {
 							tot_qty = e01_ordcnt * e01_odaycnt;
 						}
 					}else if(e01_odivcd.startsWith("R")){
-						// ¹æ»ç¼±
+						// ë°©ì‚¬ì„ 
 						if("NEA".equalsIgnoreCase(e01_fldcd12)){
 							tot_qty = 0.5 * e01_ordcnt * e01_odaycnt;
 						}else{
@@ -1264,13 +1272,13 @@ public class MFGetCcfValues implements MFGet {
 						String calUnit = getCalUnit(hospitalId, e01_ocd, e01_odt);
 						//new LogWrite().debugWrite(getClass().getSimpleName(), "getBiDongValue", "calUnit=" + calUnit);
 						double dMul = 0;
-						if("".equalsIgnoreCase(calUnit)) dMul = 1.0; // ÃÑ·®°è»ê
-						if("Y".equalsIgnoreCase(calUnit)) dMul = 1.0; // ÃÑ·®°è»ê
-						if("N".equalsIgnoreCase(calUnit)) dMul = 10.0; // °¢·®°è»ê
-						if("X".equalsIgnoreCase(calUnit)) dMul = 100.0; // °¢·®°è»ê
-						if("T".equalsIgnoreCase(calUnit)) dMul = 1000.0; // °¢·®°è»ê
-						if("U".equalsIgnoreCase(calUnit)) dMul = 10000.0; // °¢·®°è»ê
-						if("Z".equalsIgnoreCase(calUnit)) dMul = 2.0; // 0.5 ´ÜÀ§
+						if("".equalsIgnoreCase(calUnit)) dMul = 1.0; // ì´ëŸ‰ê³„ì‚°
+						if("Y".equalsIgnoreCase(calUnit)) dMul = 1.0; // ì´ëŸ‰ê³„ì‚°
+						if("N".equalsIgnoreCase(calUnit)) dMul = 10.0; // ê°ëŸ‰ê³„ì‚°
+						if("X".equalsIgnoreCase(calUnit)) dMul = 100.0; // ê°ëŸ‰ê³„ì‚°
+						if("T".equalsIgnoreCase(calUnit)) dMul = 1000.0; // ê°ëŸ‰ê³„ì‚°
+						if("U".equalsIgnoreCase(calUnit)) dMul = 10000.0; // ê°ëŸ‰ê³„ì‚°
+						if("Z".equalsIgnoreCase(calUnit)) dMul = 2.0; // 0.5 ë‹¨ìœ„
 						//new LogWrite().debugWrite(getClass().getSimpleName(), "getBiDongValue", "dMul=" + dMul);
 						if(dMul!=0){
 							int iSign = e01_oqty < 0 ? -1 : 1;
@@ -1280,7 +1288,7 @@ public class MFGetCcfValues implements MFGet {
 							tot_qty = e01_oqty * e01_odaycnt;
 						}
 					}else{
-						// ±âº»
+						// ê¸°ë³¸
 						tot_qty = e01_oqty * e01_odaycnt;
 					}
 				}
@@ -1288,7 +1296,7 @@ public class MFGetCcfValues implements MFGet {
 				//new LogWrite().debugWrite(getClass().getSimpleName(), "getBiDongValue", "a18_pricd=" + a18_pricd);
 				
 				if(a18_pricd.startsWith("X")==false){
-					// ´ÜÀÏ¼ö°¡
+					// ë‹¨ì¼ìˆ˜ê°€
 					sql = "";
 					sql += "select a02.ialwf, isnull(a02.ipamt,0) ipamt, isnull(a02.gpamt,0) gpamt" + "\n";
 					sql += "  from ta02 a02" + "\n";
@@ -1317,7 +1325,7 @@ public class MFGetCcfValues implements MFGet {
 						new LogWrite().debugWrite(getClass().getSimpleName(), "getBiDongValue", "    e01_odt="+e01_odt+",gumak="+gumak+",e01_alwfg="+e01_alwfg+",a02_alwfg="+a02_alwfg+",chrlt="+chrlt+",tot_qty=" +tot_qty);
 					}
 				}else{
-					// ±×·ì¼ö°¡ TA02A->TA02
+					// ê·¸ë£¹ìˆ˜ê°€ TA02A->TA02
 					int grp_gumak = 0;
 					sql = "";
 					sql += "select a02a.spcd, isnull(a02a.dqty,0) dqty, a02a.awlfg, a02a.agedv" + "\n";
@@ -1343,17 +1351,17 @@ public class MFGetCcfValues implements MFGet {
 							if(a02a_dqty==0) a02a_dqty=1;
 							
 							boolean bOK = false;
-							if("0".equalsIgnoreCase(a02a_agedv)) bOK=true; // °øÅë
+							if("0".equalsIgnoreCase(a02a_agedv)) bOK=true; // ê³µí†µ
 							if("1".equalsIgnoreCase(a02a_agedv) && age>=8) bOK = true;
 							if("2".equalsIgnoreCase(a02a_agedv) && age<8) bOK = true;
-							if("3".equalsIgnoreCase(a02a_agedv) && babyFg==true) bOK = true; //½Å»ı¾Æ(28ÀÏ ÀÌÇÏ)
-							if("4".equalsIgnoreCase(a02a_agedv) && babyFg==false && age<1) bOK = true; // 28ÀÏ ÃÊ°ú ¸¸1¼¼ ¹Ì¸¸
-							if("5".equalsIgnoreCase(a02a_agedv) && age>=1 && age<6) bOK = true; //¸¸1¼¼ ÀÌ»ó ¸¸6¼¼ ¹Ì¸¸
-							if("6".equalsIgnoreCase(a02a_agedv) && age>=6) bOK = true; //¸¸6¼¼ ÀÌ»ó
+							if("3".equalsIgnoreCase(a02a_agedv) && babyFg==true) bOK = true; //ì‹ ìƒì•„(28ì¼ ì´í•˜)
+							if("4".equalsIgnoreCase(a02a_agedv) && babyFg==false && age<1) bOK = true; // 28ì¼ ì´ˆê³¼ ë§Œ1ì„¸ ë¯¸ë§Œ
+							if("5".equalsIgnoreCase(a02a_agedv) && age>=1 && age<6) bOK = true; //ë§Œ1ì„¸ ì´ìƒ ë§Œ6ì„¸ ë¯¸ë§Œ
+							if("6".equalsIgnoreCase(a02a_agedv) && age>=6) bOK = true; //ë§Œ6ì„¸ ì´ìƒ
 							
 							if(bOK==false) continue;
 							
-							// ´ÜÀÏ¼ö°¡
+							// ë‹¨ì¼ìˆ˜ê°€
 							sql = "";
 							sql += "select a02.ialwf, isnull(a02.ipamt,0) ipamt, isnull(a02.gpamt,0) gpamt" + "\n";
 							sql += "  from ta02 a02" + "\n";
@@ -1378,7 +1386,7 @@ public class MFGetCcfValues implements MFGet {
 							}
 						}
 					}
-					// ±×·ì ¾È¿¡ ÀÖ´Â ÄÚµåÀÇ ÇÕ°è ±İ¾×À» ÀÛ¼ºÇÑ´Ù.
+					// ê·¸ë£¹ ì•ˆì— ìˆëŠ” ì½”ë“œì˜ í•©ê³„ ê¸ˆì•¡ì„ ì‘ì„±í•œë‹¤.
 					if(grp_gumak>0){
 						bi_index++;
 						if(bi_index<=15){
@@ -1463,228 +1471,228 @@ public class MFGetCcfValues implements MFGet {
 	private String getChrlt_Compact(String e01_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(e01_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ¼ö°¡°¡ ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ±Ş¿©    -> ±Ş¿©
-		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ê¸‰ì—¬    -> ê¸‰ì—¬
+		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 30/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ±Ş¿©    -> 30/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 30/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ê¸‰ì—¬    -> 30/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 50/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ±Ş¿©    -> 50/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 50/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ê¸‰ì—¬    -> 50/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 30/100  -> 50/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 80/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ±Ş¿©    -> 80/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 80/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ê¸‰ì—¬    -> 80/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 50/100  -> 80/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 30/100  -> 80/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 90/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ±Ş¿©    -> 90/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 90/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ê¸‰ì—¬    -> 90/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 50/100  -> 90/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 80/100  -> 90/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 30/100  -> 90/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 100/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ±Ş¿©    -> 100/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 100/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ê¸‰ì—¬    -> 100/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 50/100  -> 100/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 100/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 30/100  -> 100/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 90/100  -> 100/100
-		// ¼ö°¡°¡ ºñ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ±Ş¿©    -> ºñº¸Çè
-		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ºñº¸Çè
-		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ºñº¸Çè
-		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ºñº¸Çè
-		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ºñº¸Çè
-		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ºñº¸Çè
-		// ¼ö°¡°¡ ºñº¸Çè
-		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ±Ş¿©    -> ºñº¸Çè
-		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ºñº¸Çè
-		if("5".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ºñº¸Çè
-		if("6".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ºñº¸Çè
-		if("7".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ºñº¸Çè
-		if("8".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ë¹„ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ê¸‰ì—¬    -> ë¹„ë³´í—˜
+		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ë¹„ë³´í—˜
+		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ë¹„ë³´í—˜
+		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ë¹„ë³´í—˜
+		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ë¹„ë³´í—˜
+		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ë¹„ë³´í—˜
+		// ìˆ˜ê°€ê°€ ë¹„ë³´í—˜
+		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ê¸‰ì—¬    -> ë¹„ë³´í—˜
+		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ë¹„ë³´í—˜
+		if("5".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ë¹„ë³´í—˜
+		if("6".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ë¹„ë³´í—˜
+		if("7".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ë¹„ë³´í—˜
+		if("8".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ë¹„ë³´í—˜
 		return "4";
 	}
 	private String getChrlt_New(String e01_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(e01_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ¼ö°¡°¡ ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ±Ş¿©    -> ±Ş¿©
-		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ê¸‰ì—¬    -> ê¸‰ì—¬
+		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 30/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ±Ş¿©    -> 30/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 30/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ê¸‰ì—¬    -> 30/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 50/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ±Ş¿©    -> 50/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 50/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ê¸‰ì—¬    -> 50/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 30/100  -> 50/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 80/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ±Ş¿©    -> 80/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 80/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ê¸‰ì—¬    -> 80/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "5"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 50/100  -> 80/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 30/100  -> 80/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 90/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ±Ş¿©    -> 90/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 90/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ê¸‰ì—¬    -> 90/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 50/100  -> 90/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 80/100  -> 90/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 30/100  -> 90/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 100/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ±Ş¿©    -> 100/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ 100/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ê¸‰ì—¬    -> 100/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 50/100  -> 100/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 100/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 30/100  -> 100/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 90/100  -> 100/100
-		// ¼ö°¡°¡ ºñ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ±Ş¿©    -> ºñ±Ş¿©
-		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ºñ±Ş¿©
-		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ºñ±Ş¿©
-		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ºñ±Ş¿©
-		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ºñ±Ş¿©
-		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ºñ±Ş¿©
-		// ¼ö°¡°¡ ºñº¸Çè
-		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ±Ş¿©    -> ºñº¸Çè
-		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ºñº¸Çè
-		if("5".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ºñº¸Çè
-		if("6".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ºñº¸Çè
-		if("7".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ºñº¸Çè
-		if("8".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ë¹„ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ê¸‰ì—¬    -> ë¹„ê¸‰ì—¬
+		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ë¹„ê¸‰ì—¬
+		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ë¹„ê¸‰ì—¬
+		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ë¹„ê¸‰ì—¬
+		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ë¹„ê¸‰ì—¬
+		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ë¹„ê¸‰ì—¬
+		// ìˆ˜ê°€ê°€ ë¹„ë³´í—˜
+		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ê¸‰ì—¬    -> ë¹„ë³´í—˜
+		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> ë¹„ë³´í—˜
+		if("5".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> ë¹„ë³´í—˜
+		if("6".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> ë¹„ë³´í—˜
+		if("7".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> ë¹„ë³´í—˜
+		if("8".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> ë¹„ë³´í—˜
 		return "4";
 	}
 	private String getChrlt_Default(String e01_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(e01_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ¼ö°¡°¡ ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ±Ş¿©    -> ±Ş¿©
-		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ê¸‰ì—¬    -> ê¸‰ì—¬
+		if("1".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ ºñ±Ş¿©
-		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ±Ş¿©    -> ºñ±Ş¿©
-		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñº¸Çè  -> ºñ±Ş¿©
-		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ºñ±Ş¿©
-		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ºñ±Ş¿©
-		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ºñ±Ş¿©
-		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ºñ±Ş¿©
-		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ºñ±Ş¿©
-		// ¼ö°¡°¡ ºñº¸Çè
-		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ±Ş¿©    -> ºñº¸Çè
-		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ºñº¸Çè  -> ºñº¸Çè
+		// ìˆ˜ê°€ê°€ ë¹„ê¸‰ì—¬
+		if("0".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ê¸‰ì—¬    -> ë¹„ê¸‰ì—¬
+		if("1".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ë³´í—˜  -> ë¹„ê¸‰ì—¬
+		if("4".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ë¹„ê¸‰ì—¬
+		if("5".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ë¹„ê¸‰ì—¬
+		if("6".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ë¹„ê¸‰ì—¬
+		if("7".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ë¹„ê¸‰ì—¬
+		if("8".equalsIgnoreCase(e01_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ë¹„ê¸‰ì—¬
+		// ìˆ˜ê°€ê°€ ë¹„ë³´í—˜
+		if("0".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ê¸‰ì—¬    -> ë¹„ë³´í—˜
+		if("1".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "E"; // 90/100  -> 90/100
-		// ¼ö°¡°¡ 100/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ±Ş¿©    -> 100/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ºñ±Ş¿©  -> 100/100
-		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ºñº¸Çè  -> 100/100
+		// ìˆ˜ê°€ê°€ 100/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ê¸‰ì—¬    -> 100/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ë¹„ê¸‰ì—¬  -> 100/100
+		if("2".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // ë¹„ë³´í—˜  -> 100/100
 		if("4".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 50/100  -> 100/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 100/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 30/100  -> 100/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "6"; // 90/100  -> 100/100
-		// ¼ö°¡°¡ 50/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ±Ş¿©    -> 50/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ºñ±Ş¿©  -> 50/100 ±âÁ¸(ºñ±Ş¿©) 2015.03.16
-		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ºñº¸Çè  -> 50/100 ±âÁ¸(ºñº¸Çè) 2016.09.08
-		if("4".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 100/100 -> 50/100 ±âÁ¸(100/100)2016.09.08
+		// ìˆ˜ê°€ê°€ 50/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ê¸‰ì—¬    -> 50/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ë¹„ê¸‰ì—¬  -> 50/100 ê¸°ì¡´(ë¹„ê¸‰ì—¬) 2015.03.16
+		if("2".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // ë¹„ë³´í—˜  -> 50/100 ê¸°ì¡´(ë¹„ë³´í—˜) 2016.09.08
+		if("4".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 100/100 -> 50/100 ê¸°ì¡´(100/100)2016.09.08
 		if("5".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 80/100  -> 50/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 30/100  -> 50/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "7"; // 90/100  -> 50/100
-		// ¼ö°¡°¡ 80/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ±Ş¿©    -> 80/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ºñ±Ş¿©  -> 80/100 ±âÁ¸(ºñ±Ş¿©) 2015.03.16
-		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ºñº¸Çè  -> 80/100 ±âÁ¸(ºñº¸Çè) 2016.09.08
-		if("4".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 100/100 -> 80/100 ±âÁ¸(100/100)2016.09.08
+		// ìˆ˜ê°€ê°€ 80/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ê¸‰ì—¬    -> 80/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ë¹„ê¸‰ì—¬  -> 80/100 ê¸°ì¡´(ë¹„ê¸‰ì—¬) 2015.03.16
+		if("2".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // ë¹„ë³´í—˜  -> 80/100 ê¸°ì¡´(ë¹„ë³´í—˜) 2016.09.08
+		if("4".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 100/100 -> 80/100 ê¸°ì¡´(100/100)2016.09.08
 		if("5".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 50/100  -> 80/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 30/100  -> 80/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 90/100  -> 80/100
-		// ¼ö°¡°¡ 30/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ±Ş¿©    -> 30/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ºñ±Ş¿©  -> 30/100 ±âÁ¸(ºñ±Ş¿©) 2015.03.16
-		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ºñº¸Çè  -> 30/100 ±âÁ¸(ºñº¸Çè) 2016.09.08
-		if("4".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 100/100 -> 30/100 ±âÁ¸(100/100)2016.09.08
+		// ìˆ˜ê°€ê°€ 30/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ê¸‰ì—¬    -> 30/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ë¹„ê¸‰ì—¬  -> 30/100 ê¸°ì¡´(ë¹„ê¸‰ì—¬) 2015.03.16
+		if("2".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // ë¹„ë³´í—˜  -> 30/100 ê¸°ì¡´(ë¹„ë³´í—˜) 2016.09.08
+		if("4".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 100/100 -> 30/100 ê¸°ì¡´(100/100)2016.09.08
 		if("5".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 50/100  -> 30/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 80/100  -> 30/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(e01_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "D"; // 90/100  -> 30/100
-		// ¼ö°¡°¡ 90/100
-		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ±Ş¿©    -> 90/100
-		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ºñ±Ş¿©  -> 90/100 ±âÁ¸(ºñ±Ş¿©) 2015.03.16
-		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ºñº¸Çè  -> 90/100 ±âÁ¸(ºñº¸Çè) 2016.09.08
-		if("4".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 100/100 -> 90/100 ±âÁ¸(100/100)2016.09.08
+		// ìˆ˜ê°€ê°€ 90/100
+		if("0".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ê¸‰ì—¬    -> 90/100
+		if("1".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ë¹„ê¸‰ì—¬  -> 90/100 ê¸°ì¡´(ë¹„ê¸‰ì—¬) 2015.03.16
+		if("2".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // ë¹„ë³´í—˜  -> 90/100 ê¸°ì¡´(ë¹„ë³´í—˜) 2016.09.08
+		if("4".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 100/100 -> 90/100 ê¸°ì¡´(100/100)2016.09.08
 		if("5".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 50/100  -> 90/100
 		if("6".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 80/100  -> 90/100
 		if("7".equalsIgnoreCase(e01_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "E"; // 30/100  -> 90/100
@@ -1705,7 +1713,7 @@ public class MFGetCcfValues implements MFGet {
 	private String getAlwfg_Compact(String a02a_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(a02a_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ±×·ìÀÌ ±Ş¿©
+		// ê·¸ë£¹ì´ ê¸‰ì—¬
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2";
@@ -1714,7 +1722,7 @@ public class MFGetCcfValues implements MFGet {
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8";
-		// ±×·ìÀÌ ºñ±Ş¿©
+		// ê·¸ë£¹ì´ ë¹„ê¸‰ì—¬
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "1";
@@ -1723,7 +1731,7 @@ public class MFGetCcfValues implements MFGet {
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1";
-		// ±×·ìÀÌ ºñº¸Çè
+		// ê·¸ë£¹ì´ ë¹„ë³´í—˜
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2";
@@ -1732,7 +1740,7 @@ public class MFGetCcfValues implements MFGet {
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "2";
-		// ±×·ìÀÌ 100/100
+		// ê·¸ë£¹ì´ 100/100
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4";
@@ -1741,7 +1749,7 @@ public class MFGetCcfValues implements MFGet {
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4";
-		// ±×·ìÀÌ 50/100
+		// ê·¸ë£¹ì´ 50/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 0
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 2
@@ -1750,7 +1758,7 @@ public class MFGetCcfValues implements MFGet {
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 6
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "5"; // 2018.03.13 By Moon 7
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "5"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 80/100
+		// ê·¸ë£¹ì´ 80/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 0
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 2
@@ -1759,7 +1767,7 @@ public class MFGetCcfValues implements MFGet {
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 6
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "6"; // 2018.03.13 By Moon 7
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "6"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 30/100
+		// ê·¸ë£¹ì´ 30/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 0
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 2
@@ -1768,7 +1776,7 @@ public class MFGetCcfValues implements MFGet {
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 6
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // 2018.03.13 By Moon 7
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "7"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 90/100
+		// ê·¸ë£¹ì´ 90/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 2017.02.13 WOOIL 0
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "8"; // 2017.02.13 WOOIL 2
@@ -1783,73 +1791,73 @@ public class MFGetCcfValues implements MFGet {
 	private String getAlwfg_New(String a02a_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(a02a_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ½Ì±ÛÀÌ ±Ş¿©
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ±Ş¿©    -> ±Ş¿©    
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©  
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè  
+		// ì‹±ê¸€ì´ ê¸‰ì—¬
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0"; // ê¸‰ì—¬    -> ê¸‰ì—¬    
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬  
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜  
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100 
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "5"; // 50/100  -> 50/100  
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 80/100  
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 30/100  -> 30/100  
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 90/100  -> 90/100  
-		// ½Ì±ÛÀÌ ºñ±Ş¿©
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ±Ş¿©    -> ºñ±Ş¿©
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ºñ±Ş¿©
-		if("5".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ºñ±Ş¿©
-		if("6".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ºñ±Ş¿©
-		if("7".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ºñ±Ş¿©
-		if("8".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ºñ±Ş¿©
-		// ½Ì±ÛÀÌ ºñº¸Çè
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ±Ş¿©    -> ºñº¸Çè
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñ±Ş¿©  -> ºñº¸Çè
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
-		if("4".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 100/100 -> ºñº¸Çè
-		if("5".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 50/100  -> ºñº¸Çè
-		if("6".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 80/100  -> ºñº¸Çè
-		if("7".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 30/100  -> ºñº¸Çè
-		if("8".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 90/100  -> ºñº¸Çè
-		// ½Ì±ÛÀÌ 100/100
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ±Ş¿©    -> 100/100
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
+		// ì‹±ê¸€ì´ ë¹„ê¸‰ì—¬
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ê¸‰ì—¬    -> ë¹„ê¸‰ì—¬
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 100/100 -> ë¹„ê¸‰ì—¬
+		if("5".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 50/100  -> ë¹„ê¸‰ì—¬
+		if("6".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 80/100  -> ë¹„ê¸‰ì—¬
+		if("7".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 30/100  -> ë¹„ê¸‰ì—¬
+		if("8".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 90/100  -> ë¹„ê¸‰ì—¬
+		// ì‹±ê¸€ì´ ë¹„ë³´í—˜
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ê¸‰ì—¬    -> ë¹„ë³´í—˜
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ê¸‰ì—¬  -> ë¹„ë³´í—˜
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
+		if("4".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 100/100 -> ë¹„ë³´í—˜
+		if("5".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 50/100  -> ë¹„ë³´í—˜
+		if("6".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 80/100  -> ë¹„ë³´í—˜
+		if("7".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 30/100  -> ë¹„ë³´í—˜
+		if("8".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2"; // 90/100  -> ë¹„ë³´í—˜
+		// ì‹±ê¸€ì´ 100/100
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // ê¸‰ì—¬    -> 100/100
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // 50/100  -> 100/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // 80/100  -> 100/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // 30/100  -> 100/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"4".equalsIgnoreCase(a02_alwfg)) return "4"; // 90/100  -> 100/100
-		// ½Ì±ÛÀÌ 50/100
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "5"; // ±Ş¿©    -> 50/100
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
+		// ì‹±ê¸€ì´ 50/100
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "5"; // ê¸‰ì—¬    -> 50/100
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "5"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "5"; // 30/100  -> 50/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"5".equalsIgnoreCase(a02_alwfg)) return "8"; // 90/100  -> 90/100
-		// ½Ì±ÛÀÌ 80/100
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // ±Ş¿©    -> 80/100
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
+		// ì‹±ê¸€ì´ 80/100
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // ê¸‰ì—¬    -> 80/100
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 50/100  -> 80/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 30/100  -> 80/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "8"; // 90/100  -> 90/100
-		// ½Ì±ÛÀÌ 30/100
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // ±Ş¿©    -> 30/100
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
+		// ì‹±ê¸€ì´ 30/100
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // ê¸‰ì—¬    -> 30/100
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "5"; // 50/100  -> 50/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "6"; // 80/100  -> 80/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // 30/100  -> 30/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "8"; // 90/100  -> 90/100
-		// ½Ì±ÛÀÌ 90/100
-		if("0".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8"; // ±Ş¿©    -> 90/100
-		if("1".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1"; // ºñ±Ş¿©  -> ºñ±Ş¿©
-		if("2".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "2"; // ºñº¸Çè  -> ºñº¸Çè
+		// ì‹±ê¸€ì´ 90/100
+		if("0".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8"; // ê¸‰ì—¬    -> 90/100
+		if("1".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1"; // ë¹„ê¸‰ì—¬  -> ë¹„ê¸‰ì—¬
+		if("2".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "2"; // ë¹„ë³´í—˜  -> ë¹„ë³´í—˜
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4"; // 100/100 -> 100/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8"; // 50/100  -> 90/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8"; // 80/100  -> 90/100
@@ -1861,7 +1869,7 @@ public class MFGetCcfValues implements MFGet {
 	private String getAlwfg_Default(String a02a_alwfg, String a02_alwfg){
 		if("3".equalsIgnoreCase(a02a_alwfg)) return "3";
 		if("3".equalsIgnoreCase(a02_alwfg)) return "3";
-		// ±×·ìÀÌ ±Ş¿©
+		// ê·¸ë£¹ì´ ê¸‰ì—¬
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "0";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2";
@@ -1870,7 +1878,7 @@ public class MFGetCcfValues implements MFGet {
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7";
 		if("0".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "8";
-		// ±×·ìÀÌ ºñ±Ş¿©
+		// ê·¸ë£¹ì´ ë¹„ê¸‰ì—¬
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "1";
@@ -1879,7 +1887,7 @@ public class MFGetCcfValues implements MFGet {
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("1".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "1";
-		// ±×·ìÀÌ ºñº¸Çè
+		// ê·¸ë£¹ì´ ë¹„ë³´í—˜
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "2";
@@ -1888,7 +1896,7 @@ public class MFGetCcfValues implements MFGet {
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "2";
 		if("2".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "2";
-		// ±×·ìÀÌ 100/100
+		// ê·¸ë£¹ì´ 100/100
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "4";
@@ -1897,7 +1905,7 @@ public class MFGetCcfValues implements MFGet {
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "4";
 		if("4".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "4";
-		// ±×·ìÀÌ 50/100
+		// ê·¸ë£¹ì´ 50/100
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 0
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 2
@@ -1906,7 +1914,7 @@ public class MFGetCcfValues implements MFGet {
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "5"; // 2017.02.13 WOOIL 6
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "5"; // 2018.03.13 By Moon 7
 		if("5".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "5"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 80/100
+		// ê·¸ë£¹ì´ 80/100
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 0
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 2
@@ -1915,7 +1923,7 @@ public class MFGetCcfValues implements MFGet {
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "6"; // 2017.02.13 WOOIL 6
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "6"; // 2018.03.13 By Moon 7
 		if("6".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "6"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 30/100
+		// ê·¸ë£¹ì´ 30/100
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 0
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 2
@@ -1924,7 +1932,7 @@ public class MFGetCcfValues implements MFGet {
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"6".equalsIgnoreCase(a02_alwfg)) return "7"; // 2017.02.13 WOOIL 6
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"7".equalsIgnoreCase(a02_alwfg)) return "7"; // 2018.03.13 By Moon 7
 		if("7".equalsIgnoreCase(a02a_alwfg)&&"8".equalsIgnoreCase(a02_alwfg)) return "7"; // 2018.03.13 By Moon 8
-		// ±×·ìÀÌ 90/100
+		// ê·¸ë£¹ì´ 90/100
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"0".equalsIgnoreCase(a02_alwfg)) return "8"; // 2017.02.13 WOOIL 0
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"1".equalsIgnoreCase(a02_alwfg)) return "1"; // 2017.02.13 WOOIL 1
 		if("8".equalsIgnoreCase(a02a_alwfg)&&"2".equalsIgnoreCase(a02_alwfg)) return "8"; // 2017.02.13 WOOIL 2
