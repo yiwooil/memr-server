@@ -90,7 +90,7 @@ public class CommonCodeServlet extends HttpServlet {
 	}
 
 	private String getStructedText(HttpServletRequest request) {
-		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt","bdiv","wdate","wtime","currenttext"};
+		String paraKeys[] = new String[] {"hospitalid","userid","pid","bededt","bdiv","wdate","wtime","currenttext","docu_type"};
 		MFGet instance = MFGetStructedText.getInstance();
 		try {
 			return instance.getData(Utility.getParaMap(paraKeys, request));
